@@ -1,0 +1,3803 @@
+{
+ "url": "index.html",
+ "at": "2026-11-30T18:44:03.793Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 10,
+   "filled": [
+    0.28,
+    0.33,
+    0.72,
+    0.45,
+    0.25,
+    0.3,
+    0.59,
+    0.43,
+    0.48,
+    0.79
+   ],
+   "motion": {
+    "elements": 82,
+    "css": 42,
+    "transitions": 40,
+    "scripted": 0,
+    "videos": 1,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 8444,
+     "screens": 9.4,
+     "words": 947,
+     "img": 17,
+     "video": 1,
+     "canvas": 0,
+     "svg": 52,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 10,
+     "videoCount": 1,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "logo-poster.webp",
+      "tirania.webp",
+      "astrodash.webp",
+      "idle.webp",
+      "astrodash-curso-online.webp",
+      "astrodash-capa.webp",
+      "game-lab-turma.jpg",
+      "milan.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 1
+    },
+    "hero": {
+     "text": "Scorpion Bits.",
+     "words": 2,
+     "chars": 14,
+     "lines": 2,
+     "size": 121.6,
+     "vw": 8.4,
+     "font": "Grotesk",
+     "weight": 700,
+     "tracking": -0.05,
+     "leading": 0.92,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.82,
+     "top": 189,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Scorpion Bits.",
+     "words": 2,
+     "lines": 2,
+     "size": 121.6,
+     "font": "Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Scorpion Bits.",
+      "words": 2,
+      "chars": 14,
+      "lines": 2,
+      "size": 121.6,
+      "vw": 8.4,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.05,
+      "leading": 0.92,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.82,
+      "top": 189,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "7",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 49.6,
+      "vw": 3.4,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 836,
+      "gradientText": true,
+      "tag": "b",
+      "kind": "statement"
+     },
+     {
+      "text": "O que traz você aqui?",
+      "words": 5,
+      "chars": 21,
+      "lines": 1,
+      "size": 46.4,
+      "vw": 3.2,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.37,
+      "top": 1017,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Quero contratar",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.21,
+      "top": 1203,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Quero jogar",
+      "words": 2,
+      "chars": 11,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.21,
+      "top": 1228,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Quero aprender",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.21,
+      "top": 1228,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Escolha um e jogue agora",
+      "words": 5,
+      "chars": 24,
+      "lines": 2,
+      "size": 46.4,
+      "vw": 3.2,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.37,
+      "top": 1679,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Tirania",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.36,
+      "top": 2337,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "AstroDash",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.36,
+      "top": 2337,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Idle Bits",
+      "words": 2,
+      "chars": 9,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.36,
+      "top": 2699,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Contrate o estúdio para o seu projeto",
+      "words": 7,
+      "chars": 37,
+      "lines": 2,
+      "size": 46.4,
+      "vw": 3.2,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 3708,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Ensinamos game dev do zero",
+      "words": 5,
+      "chars": 26,
+      "lines": 2,
+      "size": 46.4,
+      "vw": 3.2,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 4499,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "AstroDash: seu primeiro jogo na Godot 4",
+      "words": 7,
+      "chars": 39,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.45,
+      "top": 4857,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Quero aprender",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.14,
+      "top": 6016,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Quero levar para minha escola ou empresa",
+      "words": 7,
+      "chars": 40,
+      "lines": 2,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.35,
+      "top": 6016,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Nossa equipe",
+      "words": 2,
+      "chars": 12,
+      "lines": 1,
+      "size": 46.4,
+      "vw": 3.2,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.4,
+      "top": 6528,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Milan Bahrami",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.54,
+      "top": 6941,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Giovane Sotratto",
+      "words": 2,
+      "chars": 16,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.54,
+      "top": 6941,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Thales Hajes",
+      "words": 2,
+      "chars": 12,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.54,
+      "top": 6941,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Christian Amancio",
+      "words": 2,
+      "chars": 17,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.54,
+      "top": 6941,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Milan",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 176,
+      "vw": 12.2,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.06,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.28,
+      "top": 7122,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Vamos conversar",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 46.4,
+      "vw": 3.2,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 7670,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 22,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 2,
+     "centered": 2,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Body",
+       "share": 0.68,
+       "mono": false
+      },
+      {
+       "family": "ui-monospace",
+       "share": 0.18,
+       "mono": false
+      },
+      {
+       "family": "Grotesk",
+       "share": 0.15,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      20,
+      28,
+      46,
+      50,
+      122,
+      176
+     ],
+     "sizeCount": 13,
+     "notLoaded": [],
+     "body": {
+      "font": "Body",
+      "size": 15,
+      "leading": 1.62,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": null
+     },
+     "measureChars": 68,
+     "max": {
+      "size": 176,
+      "vw": 12.2,
+      "font": "Grotesk",
+      "text": "Milan"
+     },
+     "monoShare": 0.18,
+     "monoProseShare": 0.18,
+     "monoFamilies": [
+      "ui-monospace"
+     ],
+     "monoSamples": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06"
+     ],
+     "microLabels": 43,
+     "microLabelShare": 0.095,
+     "microSamples": [
+      "criamos jogos",
+      "ensinamos a criar",
+      "módulos no curso online",
+      "Stack",
+      "GODOT",
+      "GDSCRIPT"
+     ],
+     "upperShare": 0.12,
+     "centerShare": 0.06,
+     "smallText": 19
+    },
+    "eyebrows": [
+     {
+      "text": "02 / 06 — Por onde começar",
+      "above": "O que traz você aqui?",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 978
+     },
+     {
+      "text": "02 — Contratar",
+      "above": "Quero contratar",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 1158
+     },
+     {
+      "text": "01 — Jogar",
+      "above": "Quero jogar",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 1158
+     },
+     {
+      "text": "03 — Aprender",
+      "above": "Quero aprender",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 1158
+     },
+     {
+      "text": "03 / 06 — Jogos",
+      "above": "Escolha um e jogue agora",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 1640
+     },
+     {
+      "text": "No ar",
+      "above": "Tirania",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": true,
+      "size": 10.6,
+      "top": 2296
+     },
+     {
+      "text": "No ar",
+      "above": "AstroDash",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": true,
+      "size": 10.6,
+      "top": 2296
+     },
+     {
+      "text": "No ar",
+      "above": "Idle Bits",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": true,
+      "size": 10.6,
+      "top": 2658
+     },
+     {
+      "text": "04 / 06 — Serviços",
+      "above": "Contrate o estúdio para o seu projeto",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 3669
+     },
+     {
+      "text": "05 / 06 — Cursos",
+      "above": "Ensinamos game dev do zero",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 4460
+     },
+     {
+      "text": "Inscrições abertas",
+      "above": "AstroDash: seu primeiro jogo na Godot 4",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": true,
+      "size": 10.6,
+      "top": 4816
+     },
+     {
+      "text": "Para você",
+      "above": "Quero aprender",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 5980
+     },
+     {
+      "text": "Para escolas, empresas e eventos",
+      "above": "Quero levar para minha escola ou empresa",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 5980
+     },
+     {
+      "text": "06 / 06 — Equipe",
+      "above": "Nossa equipe",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 6489
+     },
+     {
+      "text": "Integrante 01",
+      "above": "Milan Bahrami",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 6908
+     },
+     {
+      "text": "Integrante 02",
+      "above": "Giovane Sotratto",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 6908
+     },
+     {
+      "text": "Integrante 03",
+      "above": "Thales Hajes",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 6908
+     },
+     {
+      "text": "Integrante 04",
+      "above": "Christian Amancio",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 6908
+     },
+     {
+      "text": "Arquitetura",
+      "above": "Milan",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": true,
+      "size": 10.9,
+      "top": 7087
+     },
+     {
+      "text": "Contato",
+      "above": "Vamos conversar",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 7631
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 10.9,
+      "top": 402
+     },
+     {
+      "text": "02",
+      "size": 10.9,
+      "top": 442
+     },
+     {
+      "text": "03",
+      "size": 10.9,
+      "top": 474
+     },
+     {
+      "text": "04",
+      "size": 10.9,
+      "top": 506
+     },
+     {
+      "text": "05",
+      "size": 10.9,
+      "top": 537
+     },
+     {
+      "text": "06",
+      "size": 10.9,
+      "top": 569
+     },
+     {
+      "text": "02 / 06 — Por onde começar",
+      "size": 13,
+      "top": 978
+     },
+     {
+      "text": "01 — Jogar",
+      "size": 13,
+      "top": 1158
+     },
+     {
+      "text": "02 — Contratar",
+      "size": 13,
+      "top": 1158
+     },
+     {
+      "text": "03 — Aprender",
+      "size": 13,
+      "top": 1158
+     },
+     {
+      "text": "03 / 06 — Jogos",
+      "size": 13,
+      "top": 1640
+     },
+     {
+      "text": "04 / 06 — Serviços",
+      "size": 13,
+      "top": 3669
+     }
+    ],
+    "color": {
+     "bodyBg": "#05090f",
+     "bodyBgHsl": {
+      "h": 216,
+      "s": 0.5,
+      "l": 0.04
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#05090f",
+       "top": 0,
+       "hsl": {
+        "h": 216,
+        "s": 0.5,
+        "l": 0.04
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#b4c6d7",
+       "share": 0.45
+      },
+      {
+       "color": "#7d94aa",
+       "share": 0.24
+      },
+      {
+       "color": "#eef5fb",
+       "share": 0.11
+      },
+      {
+       "color": "#55697d",
+       "share": 0.1
+      },
+      {
+       "color": "#6ad8fe",
+       "share": 0.04
+      }
+     ],
+     "button": {
+      "bg": "#6ad8fe",
+      "hsl": {
+       "h": 195,
+       "s": 0.99,
+       "l": 0.71
+      },
+      "fg": "#03101c"
+     },
+     "lowContrast": [
+      {
+       "text": "02 / 06 — Por onde começar",
+       "ratio": 3.5,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#55697d",
+       "bg": "#05090f"
+      },
+      {
+       "text": "03 / 06 — Jogos",
+       "ratio": 3.5,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#55697d",
+       "bg": "#05090f"
+      },
+      {
+       "text": "04 / 06 — Serviços",
+       "ratio": 3.5,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#55697d",
+       "bg": "#05090f"
+      },
+      {
+       "text": "05 / 06 — Cursos",
+       "ratio": 3.5,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#55697d",
+       "bg": "#05090f"
+      },
+      {
+       "text": "Curso online",
+       "ratio": 3.5,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#55697d",
+       "bg": "#05090f"
+      },
+      {
+       "text": "Formato",
+       "ratio": 3.5,
+       "need": 4.5,
+       "size": 11.5,
+       "fg": "#55697d",
+       "bg": "#05090f"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 28,
+     "inHero": 5,
+     "radius": "pill",
+     "height": 58,
+     "withShadow": 11,
+     "withGradient": 11,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Pular para o conteúdo",
+      "Solicitar serviço",
+      "Jogar",
+      "Contratar",
+      "Aprender"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 11,
+     "shadowOverlay": 2,
+     "shadowSamples": [
+      "a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px",
+      "a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px",
+      "a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px",
+      "a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px"
+     ],
+     "gradients": 9,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.backdrop-grid → repeating-linear-gradient(30deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 77px, rgba(106, 216, 254, 0.055) 77px,",
+      "div.backdrop-grid.backdrop-grid--perto → repeating-linear-gradient(30deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 155px, rgba(106, 216, 254, 0.086) 155p",
+      "div.backdrop-stars → radial-gradient(1.6px 1.6px at 45.2% 56%, rgba(160, 226, 255, 0.55), rgba(0, 0, 0, 0) 100%), radial-gradient(1",
+      "a.work-item.path → linear-gradient(160deg, color(srgb 0.415686 0.847059 0.996078 / 0.14), rgba(0, 0, 0, 0) 58%), none"
+     ],
+     "gradientText": 0,
+     "hairlines": 7,
+     "hairlineSamples": [
+      "div.hero-base 1180px",
+      "div.game-cover 576px",
+      "div.game-cover 576px",
+      "div.game-cover 603px",
+      "ul.regua 556px"
+     ],
+     "outlinedBoxes": 24,
+     "dashed": 1,
+     "blurred": 0,
+     "roundedBoxes": 24,
+     "boxRadius": 14,
+     "squareMedia": 6,
+     "roundedMedia": 4,
+     "mediaRadius": 14,
+     "textShadow": 3,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 3057
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 3941
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 5465
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "svg",
+      "ratio": 0.17
+     }
+    ],
+    "nav": {
+     "links": 11,
+     "fixed": true,
+     "height": 58,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "grotesk",
+     "body"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 8444,
+    "margins": {
+     "left": 92,
+     "right": 156
+    },
+    "sections": [
+     {
+      "sel": "section#topo.wrap.hero",
+      "tag": "section",
+      "top": 72,
+      "height": 845,
+      "words": 43,
+      "media": 2,
+      "middle": 115,
+      "heading": {
+       "text": "Scorpion",
+       "size": 122,
+       "tag": "h1"
+      },
+      "left": 92,
+      "right": 151,
+      "textLeft": 92,
+      "textRight": 151,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#caminhos.wrap.bay",
+      "tag": "section",
+      "top": 917,
+      "height": 601,
+      "words": 74,
+      "media": 0,
+      "middle": 88,
+      "heading": {
+       "text": "O que traz você aqui?",
+       "size": 46,
+       "tag": "h2"
+      },
+      "left": 130,
+      "right": 157,
+      "textLeft": 130,
+      "textRight": 189,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.games.reveal",
+      "tag": "div",
+      "top": 1943,
+      "height": 662,
+      "words": 74,
+      "media": 2,
+      "middle": 26,
+      "heading": {
+       "text": "Tirania",
+       "size": 28,
+       "tag": "h3"
+      },
+      "left": 131,
+      "right": 131,
+      "textLeft": 159,
+      "textRight": 266,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.games.games--stack",
+      "tag": "div",
+      "top": 2629,
+      "height": 338,
+      "words": 35,
+      "media": 1,
+      "middle": 29,
+      "heading": {
+       "text": "Idle Bits",
+       "size": 28,
+       "tag": "h3"
+      },
+      "left": 131,
+      "right": 258,
+      "textLeft": 762,
+      "textRight": 258,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.games.games--trio",
+      "tag": "div",
+      "top": 3057,
+      "height": 263,
+      "words": 73,
+      "media": 0,
+      "middle": 152,
+      "heading": {
+       "text": "Tower Defence",
+       "size": 20,
+       "tag": "h3"
+      },
+      "left": 167,
+      "right": 189,
+      "textLeft": 167,
+      "textRight": 189,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#servicos.wrap.bay",
+      "tag": "section",
+      "top": 3547,
+      "height": 791,
+      "words": 94,
+      "media": 0,
+      "middle": 104,
+      "heading": {
+       "text": "Contrate o estúdio",
+       "size": 46,
+       "tag": "h2"
+      },
+      "left": 130,
+      "right": 182,
+      "textLeft": 130,
+      "textRight": 182,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.course.reveal",
+      "tag": "div",
+      "top": 4812,
+      "height": 516,
+      "words": 95,
+      "media": 1,
+      "middle": 85,
+      "heading": {
+       "text": "AstroDash: seu primeiro jogo na Godot 4",
+       "size": 28,
+       "tag": "h3"
+      },
+      "left": 159,
+      "right": 226,
+      "textLeft": 226,
+      "textRight": 226,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.cursos-feitos.reveal",
+      "tag": "div",
+      "top": 5465,
+      "height": 357,
+      "words": 93,
+      "media": 2,
+      "middle": 59,
+      "heading": {
+       "text": "Mini curso AstroDash no IFSP",
+       "size": 20,
+       "tag": "h3"
+      },
+      "left": 149,
+      "right": 164,
+      "textLeft": 317,
+      "textRight": 164,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.duo.reveal",
+      "tag": "div",
+      "top": 5943,
+      "height": 302,
+      "words": 54,
+      "media": 0,
+      "middle": 220,
+      "heading": {
+       "text": "Quero aprender",
+       "size": 28,
+       "tag": "h3"
+      },
+      "left": 167,
+      "right": 238,
+      "textLeft": 167,
+      "textRight": 238,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#equipe.wrap.bay",
+      "tag": "section",
+      "top": 6367,
+      "height": 1089,
+      "words": 63,
+      "media": 4,
+      "middle": 2273,
+      "heading": {
+       "text": "Nossa equipe",
+       "size": 46,
+       "tag": "h2"
+      },
+      "left": 130,
+      "right": 0,
+      "textLeft": 130,
+      "textRight": 186,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contato.wrap.bay",
+      "tag": "section",
+      "top": 7456,
+      "height": 615,
+      "words": 33,
+      "media": 0,
+      "middle": 131,
+      "heading": {
+       "text": "Vamos conversar",
+       "size": 46,
+       "tag": "h2"
+      },
+      "left": 183,
+      "right": 497,
+      "textLeft": 183,
+      "textRight": 497,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 8071,
+      "height": 373,
+      "words": 60,
+      "media": 0,
+      "middle": 169,
+      "heading": {
+       "text": "Jogar",
+       "size": 11,
+       "tag": "h4"
+      },
+      "left": 130,
+      "right": 130,
+      "textLeft": 130,
+      "textRight": 130,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Scorpion Bits.",
+      "size": 122,
+      "top": 189,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 130,
+      "n": 10
+     },
+     {
+      "x": 159,
+      "n": 7
+     },
+     {
+      "x": 761,
+      "n": 7
+     },
+     {
+      "x": 183,
+      "n": 2
+     },
+     {
+      "x": 317,
+      "n": 2
+     },
+     {
+      "x": 488,
+      "n": 2
+     },
+     {
+      "x": 568,
+      "n": 2
+     },
+     {
+      "x": 658,
+      "n": 2
+     },
+     {
+      "x": 716,
+      "n": 2
+     },
+     {
+      "x": 948,
+      "n": 2
+     },
+     {
+      "x": 970,
+      "n": 2
+     },
+     {
+      "x": 460,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 42,
+    "bodySize": 15,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.2,
+    "voidBox": {
+     "x": 960,
+     "y": 300,
+     "w": 480,
+     "h": 540
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 11,
+   "filled": [
+    0.24,
+    0.67,
+    0.84,
+    0.86,
+    0.56,
+    0.39,
+    0.53,
+    0.59,
+    0.5,
+    0.68,
+    0.83
+   ],
+   "motion": {
+    "elements": 55,
+    "css": 15,
+    "transitions": 40,
+    "scripted": 0,
+    "videos": 1,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 10492,
+     "screens": 10.2,
+     "words": 927,
+     "img": 17,
+     "video": 1,
+     "canvas": 0,
+     "svg": 52,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 10,
+     "videoCount": 1,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "logo-poster.webp",
+      "tirania.webp",
+      "astrodash.webp",
+      "idle.webp",
+      "astrodash-curso-online.webp",
+      "astrodash-capa.webp",
+      "game-lab-turma.jpg",
+      "milan.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 1
+    },
+    "hero": {
+     "text": "Scorpion Bits.",
+     "words": 2,
+     "chars": 14,
+     "lines": 2,
+     "size": 69.1,
+     "vw": 9,
+     "font": "Grotesk",
+     "weight": 700,
+     "tracking": -0.05,
+     "leading": 0.92,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.92,
+     "top": 387,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Scorpion Bits.",
+     "words": 2,
+     "lines": 2,
+     "size": 69.1,
+     "font": "Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Scorpion Bits.",
+      "words": 2,
+      "chars": 14,
+      "lines": 2,
+      "size": 69.1,
+      "vw": 9,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.05,
+      "leading": 0.92,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 387,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "7",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 757,
+      "gradientText": true,
+      "tag": "b",
+      "kind": "statement"
+     },
+     {
+      "text": "O que traz você aqui?",
+      "words": 5,
+      "chars": 21,
+      "lines": 1,
+      "size": 35.5,
+      "vw": 4.6,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.67,
+      "top": 1008,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Escolha um e jogue agora",
+      "words": 5,
+      "chars": 24,
+      "lines": 2,
+      "size": 35.5,
+      "vw": 4.6,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.67,
+      "top": 2059,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Contrate o estúdio para o seu projeto",
+      "words": 7,
+      "chars": 37,
+      "lines": 2,
+      "size": 35.5,
+      "vw": 4.6,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.73,
+      "top": 4741,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Ensinamos game dev do zero",
+      "words": 5,
+      "chars": 26,
+      "lines": 2,
+      "size": 35.5,
+      "vw": 4.6,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.73,
+      "top": 5618,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Nossa equipe",
+      "words": 2,
+      "chars": 12,
+      "lines": 1,
+      "size": 35.5,
+      "vw": 4.6,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.73,
+      "top": 8413,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Milan",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 115.2,
+      "vw": 15,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.06,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.35,
+      "top": 8953,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Vamos conversar",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 35.5,
+      "vw": 4.6,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 9469,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 9,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 2,
+     "centered": 3,
+     "medianWords": 5,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Body",
+       "share": 0.68,
+       "mono": false
+      },
+      {
+       "family": "ui-monospace",
+       "share": 0.17,
+       "mono": false
+      },
+      {
+       "family": "Grotesk",
+       "share": 0.15,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      24,
+      32,
+      36,
+      69,
+      115
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": {
+      "font": "Body",
+      "size": 15,
+      "leading": 1.62,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": null
+     },
+     "measureChars": 68,
+     "max": {
+      "size": 115.2,
+      "vw": 15,
+      "font": "Grotesk",
+      "text": "Milan"
+     },
+     "monoShare": 0.17,
+     "monoProseShare": 0.17,
+     "monoFamilies": [
+      "ui-monospace"
+     ],
+     "monoSamples": [
+      "módulos no curso online",
+      "role para baixo",
+      "Stack",
+      "GODOT",
+      "GDSCRIPT",
+      "ASEPRITE"
+     ],
+     "microLabels": 41,
+     "microLabelShare": 0.091,
+     "microSamples": [
+      "módulos no curso online",
+      "Stack",
+      "GODOT",
+      "GDSCRIPT",
+      "ASEPRITE",
+      "FL STUDIO"
+     ],
+     "upperShare": 0.11,
+     "centerShare": 0.07,
+     "smallText": 41
+    },
+    "eyebrows": [
+     {
+      "text": "02 / 06 — Por onde começar",
+      "above": "O que traz você aqui?",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 12.4,
+      "top": 970
+     },
+     {
+      "text": "03 / 06 — Jogos",
+      "above": "Escolha um e jogue agora",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 12.4,
+      "top": 2021
+     },
+     {
+      "text": "04 / 06 — Serviços",
+      "above": "Contrate o estúdio para o seu projeto",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 12.4,
+      "top": 4703
+     },
+     {
+      "text": "05 / 06 — Cursos",
+      "above": "Ensinamos game dev do zero",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 12.4,
+      "top": 5580
+     },
+     {
+      "text": "06 / 06 — Equipe",
+      "above": "Nossa equipe",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 12.4,
+      "top": 8375
+     },
+     {
+      "text": "Arquitetura",
+      "above": "Milan",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": true,
+      "size": 10.9,
+      "top": 8901
+     },
+     {
+      "text": "Contato",
+      "above": "Vamos conversar",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 12.4,
+      "top": 9431
+     }
+    ],
+    "numbered": [
+     {
+      "text": "02 / 06 — Por onde começar",
+      "size": 12.4,
+      "top": 970
+     },
+     {
+      "text": "01 — Jogar",
+      "size": 12.4,
+      "top": 1112
+     },
+     {
+      "text": "02 — Contratar",
+      "size": 12.4,
+      "top": 1324
+     },
+     {
+      "text": "03 — Aprender",
+      "size": 12.4,
+      "top": 1560
+     },
+     {
+      "text": "03 / 06 — Jogos",
+      "size": 12.4,
+      "top": 2021
+     },
+     {
+      "text": "04 / 06 — Serviços",
+      "size": 12.4,
+      "top": 4703
+     },
+     {
+      "text": "05 / 06 — Cursos",
+      "size": 12.4,
+      "top": 5580
+     },
+     {
+      "text": "06 / 06 — Equipe",
+      "size": 12.4,
+      "top": 8375
+     },
+     {
+      "text": "01 / 04",
+      "size": 12.4,
+      "top": 9061
+     }
+    ],
+    "color": {
+     "bodyBg": "#05090f",
+     "bodyBgHsl": {
+      "h": 216,
+      "s": 0.5,
+      "l": 0.04
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#05090f",
+       "top": 0,
+       "hsl": {
+        "h": 216,
+        "s": 0.5,
+        "l": 0.04
+       }
+      },
+      {
+       "color": "#0c141f",
+       "top": 2876,
+       "hsl": {
+        "h": 215,
+        "s": 0.44,
+        "l": 0.08
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#b4c6d7",
+       "share": 0.46
+      },
+      {
+       "color": "#7d94aa",
+       "share": 0.23
+      },
+      {
+       "color": "#eef5fb",
+       "share": 0.11
+      },
+      {
+       "color": "#55697d",
+       "share": 0.1
+      },
+      {
+       "color": "#6ad8fe",
+       "share": 0.04
+      }
+     ],
+     "button": {
+      "bg": "#6ad8fe",
+      "hsl": {
+       "h": 195,
+       "s": 0.99,
+       "l": 0.71
+      },
+      "fg": "#03101c"
+     },
+     "lowContrast": [
+      {
+       "text": "03 / 06 — Jogos",
+       "ratio": 3.5,
+       "need": 4.5,
+       "size": 12.4,
+       "fg": "#55697d",
+       "bg": "#05090f"
+      },
+      {
+       "text": "04 / 06 — Serviços",
+       "ratio": 3.5,
+       "need": 4.5,
+       "size": 12.4,
+       "fg": "#55697d",
+       "bg": "#05090f"
+      },
+      {
+       "text": "05 / 06 — Cursos",
+       "ratio": 3.5,
+       "need": 4.5,
+       "size": 12.4,
+       "fg": "#55697d",
+       "bg": "#05090f"
+      },
+      {
+       "text": "Curso online",
+       "ratio": 3.5,
+       "need": 4.5,
+       "size": 12.4,
+       "fg": "#55697d",
+       "bg": "#05090f"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 27,
+     "inHero": 4,
+     "radius": "pill",
+     "height": 58,
+     "withShadow": 10,
+     "withGradient": 10,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Pular para o conteúdo",
+      "Jogar",
+      "Contratar",
+      "Aprender"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 11,
+     "shadowOverlay": 1,
+     "shadowSamples": [
+      "a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px",
+      "a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px",
+      "a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px",
+      "a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px"
+     ],
+     "gradients": 9,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.backdrop-grid → repeating-linear-gradient(30deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 77px, rgba(106, 216, 254, 0.055) 77px,",
+      "div.backdrop-grid.backdrop-grid--perto → repeating-linear-gradient(30deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 155px, rgba(106, 216, 254, 0.086) 155p",
+      "div.backdrop-stars → radial-gradient(1.6px 1.6px at 45.2% 56%, rgba(160, 226, 255, 0.55), rgba(0, 0, 0, 0) 100%), radial-gradient(1",
+      "a.work-item.path → linear-gradient(160deg, color(srgb 0.415686 0.847059 0.996078 / 0.14), rgba(0, 0, 0, 0) 58%), none"
+     ],
+     "gradientText": 0,
+     "hairlines": 7,
+     "hairlineSamples": [
+      "div.hero-base 707px",
+      "div.game-cover 342px",
+      "div.game-cover 342px",
+      "div.game-cover 705px",
+      "ul.regua 537px"
+     ],
+     "outlinedBoxes": 24,
+     "dashed": 1,
+     "blurred": 0,
+     "roundedBoxes": 24,
+     "boxRadius": 14,
+     "squareMedia": 0,
+     "roundedMedia": 4,
+     "mediaRadius": 14,
+     "textShadow": 3,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 4929
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 6971
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "svg",
+      "ratio": 0.1
+     }
+    ],
+    "nav": {
+     "links": 3,
+     "fixed": true,
+     "height": 58,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "grotesk",
+     "body"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 10492,
+    "margins": {
+     "left": 31,
+     "right": 38
+    },
+    "sections": [
+     {
+      "sel": "section#topo.wrap.hero",
+      "tag": "section",
+      "top": 72,
+      "height": 831,
+      "words": 30,
+      "media": 2,
+      "middle": 37,
+      "heading": {
+       "text": "Scorpion",
+       "size": 69,
+       "tag": "h1"
+      },
+      "left": 76,
+      "right": 55,
+      "textLeft": 76,
+      "textRight": 55,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#caminhos.wrap.bay",
+      "tag": "section",
+      "top": 903,
+      "height": 984,
+      "words": 74,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "O que traz você aqui?",
+       "size": 35,
+       "tag": "h2"
+      },
+      "left": 31,
+      "right": 279,
+      "textLeft": 31,
+      "textRight": 279,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "header.sec-head.reveal",
+      "tag": "header",
+      "top": 2021,
+      "height": 188,
+      "words": 31,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Escolha um",
+       "size": 35,
+       "tag": "h2"
+      },
+      "left": 31,
+      "right": 225,
+      "textLeft": 31,
+      "textRight": 225,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.games.reveal",
+      "tag": "div",
+      "top": 2247,
+      "height": 609,
+      "words": 74,
+      "media": 2,
+      "middle": 21,
+      "heading": {
+       "text": "Tirania",
+       "size": 24,
+       "tag": "h3"
+      },
+      "left": 32,
+      "right": 32,
+      "textLeft": 55,
+      "textRight": 65,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.games.games--stack",
+      "tag": "div",
+      "top": 2875,
+      "height": 720,
+      "words": 35,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Idle Bits",
+       "size": 24,
+       "tag": "h3"
+      },
+      "left": 32,
+      "right": 32,
+      "textLeft": 55,
+      "textRight": 294,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.games.games--trio",
+      "tag": "div",
+      "top": 3671,
+      "height": 667,
+      "words": 73,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Tower Defence",
+       "size": 18,
+       "tag": "h3"
+      },
+      "left": 59,
+      "right": 276,
+      "textLeft": 59,
+      "textRight": 276,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#servicos.wrap.bay",
+      "tag": "section",
+      "top": 4568,
+      "height": 877,
+      "words": 94,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Contrate o estúdio",
+       "size": 35,
+       "tag": "h2"
+      },
+      "left": 31,
+      "right": 117,
+      "textLeft": 31,
+      "textRight": 117,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "header.sec-head.reveal",
+      "tag": "header",
+      "top": 5580,
+      "height": 217,
+      "words": 31,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Ensinamos game dev",
+       "size": 35,
+       "tag": "h2"
+      },
+      "left": 31,
+      "right": 186,
+      "textLeft": 31,
+      "textRight": 186,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.course.reveal",
+      "tag": "div",
+      "top": 5879,
+      "height": 988,
+      "words": 95,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 31,
+      "right": 56,
+      "textLeft": 31,
+      "textRight": 200,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.cursos-feitos.reveal",
+      "tag": "div",
+      "top": 6971,
+      "height": 720,
+      "words": 93,
+      "media": 2,
+      "middle": 57,
+      "heading": {
+       "text": "Mini curso AstroDash no IFSP",
+       "size": 18,
+       "tag": "h3"
+      },
+      "left": 50,
+      "right": 50,
+      "textLeft": 50,
+      "textRight": 50,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.duo.reveal",
+      "tag": "div",
+      "top": 7788,
+      "height": 319,
+      "words": 54,
+      "media": 0,
+      "middle": 94,
+      "heading": {
+       "text": "Quero aprender",
+       "size": 24,
+       "tag": "h3"
+      },
+      "left": 59,
+      "right": 62,
+      "textLeft": 59,
+      "textRight": 62,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#equipe.wrap.bay",
+      "tag": "section",
+      "top": 8241,
+      "height": 1020,
+      "words": 63,
+      "media": 4,
+      "middle": 1408,
+      "heading": {
+       "text": "Nossa equipe",
+       "size": 35,
+       "tag": "h2"
+      },
+      "left": 31,
+      "right": 0,
+      "textLeft": 31,
+      "textRight": 87,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contato.wrap.bay",
+      "tag": "section",
+      "top": 9261,
+      "height": 852,
+      "words": 33,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Vamos conversar",
+       "size": 35,
+       "tag": "h2"
+      },
+      "left": 66,
+      "right": 161,
+      "textLeft": 66,
+      "textRight": 161,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 10112,
+      "height": 379,
+      "words": 60,
+      "media": 0,
+      "middle": 15,
+      "heading": {
+       "text": "Jogar",
+       "size": 11,
+       "tag": "h4"
+      },
+      "left": 31,
+      "right": 31,
+      "textLeft": 31,
+      "textRight": 31,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Scorpion Bits.",
+      "size": 69,
+      "top": 387,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 50,
+      "n": 16
+     },
+     {
+      "x": 31,
+      "n": 12
+     },
+     {
+      "x": 418,
+      "n": 6
+     },
+     {
+      "x": 66,
+      "n": 2
+     },
+     {
+      "x": 218,
+      "n": 2
+     },
+     {
+      "x": 285,
+      "n": 2
+     },
+     {
+      "x": 580,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 42,
+    "bodySize": 15,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.32,
+    0.79,
+    0.65,
+    0.86,
+    0.87,
+    0.56,
+    0.75,
+    0.47,
+    0.42,
+    0.87,
+    0.77,
+    0.54
+   ],
+   "motion": {
+    "elements": 53,
+    "css": 15,
+    "transitions": 38,
+    "scripted": 0,
+    "videos": 1,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 12260,
+     "screens": 14.5,
+     "words": 929,
+     "img": 17,
+     "video": 1,
+     "canvas": 0,
+     "svg": 52,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 2,
+     "videoCount": 1,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "logo-poster.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 1
+    },
+    "hero": {
+     "text": "Ideias que viram jogo.",
+     "words": 4,
+     "chars": 22,
+     "lines": 2,
+     "size": 40,
+     "vw": 10.3,
+     "font": "Grotesk",
+     "weight": 700,
+     "tracking": -0.05,
+     "leading": 0.92,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.91,
+     "top": 352,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Ideias que viram jogo.",
+     "words": 4,
+     "lines": 2,
+     "size": 40,
+     "font": "Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Ideias que viram jogo.",
+      "words": 4,
+      "chars": 22,
+      "lines": 2,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.05,
+      "leading": 0.92,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 352,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "7",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.04,
+      "top": 646,
+      "gradientText": true,
+      "tag": "b",
+      "kind": "statement"
+     },
+     {
+      "text": "O que traz você aqui?",
+      "words": 5,
+      "chars": 21,
+      "lines": 1,
+      "size": 29,
+      "vw": 7.4,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 966,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Escolha um e jogue agora",
+      "words": 5,
+      "chars": 24,
+      "lines": 2,
+      "size": 29,
+      "vw": 7.4,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 1987,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Contrate o estúdio para o seu projeto",
+      "words": 7,
+      "chars": 37,
+      "lines": 2,
+      "size": 29,
+      "vw": 7.4,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 5180,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Ensinamos game dev do zero",
+      "words": 5,
+      "chars": 26,
+      "lines": 2,
+      "size": 29,
+      "vw": 7.4,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 6323,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Nossa equipe",
+      "words": 2,
+      "chars": 12,
+      "lines": 1,
+      "size": 29,
+      "vw": 7.4,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 9612,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Thales",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 85.8,
+      "vw": 22,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.06,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.61,
+      "top": 10409,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Vamos conversar",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 29,
+      "vw": 7.4,
+      "font": "Grotesk",
+      "weight": 700,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.76,
+      "top": 10861,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 9,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 2,
+     "centered": 3,
+     "medianWords": 5,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Body",
+       "share": 0.68,
+       "mono": false
+      },
+      {
+       "family": "ui-monospace",
+       "share": 0.17,
+       "mono": false
+      },
+      {
+       "family": "Grotesk",
+       "share": 0.15,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      21,
+      29,
+      32,
+      40,
+      86
+     ],
+     "sizeCount": 12,
+     "notLoaded": [],
+     "body": {
+      "font": "Body",
+      "size": 15,
+      "leading": 1.62,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": null
+     },
+     "measureChars": 47,
+     "max": {
+      "size": 85.8,
+      "vw": 22,
+      "font": "Grotesk",
+      "text": "Thales"
+     },
+     "monoShare": 0.17,
+     "monoProseShare": 0.17,
+     "monoFamilies": [
+      "ui-monospace"
+     ],
+     "monoSamples": [
+      "módulos no curso online",
+      "role para baixo",
+      "Stack",
+      "GODOT",
+      "GDSCRIPT",
+      "ASEPRITE"
+     ],
+     "microLabels": 41,
+     "microLabelShare": 0.091,
+     "microSamples": [
+      "módulos no curso online",
+      "Stack",
+      "GODOT",
+      "GDSCRIPT",
+      "ASEPRITE",
+      "FL STUDIO"
+     ],
+     "upperShare": 0.11,
+     "centerShare": 0.07,
+     "smallText": 41
+    },
+    "eyebrows": [
+     {
+      "text": "Jogar",
+      "above": "7",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 523
+     },
+     {
+      "text": "02 / 06 — Por onde começar",
+      "above": "O que traz você aqui?",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 11.9,
+      "top": 929
+     },
+     {
+      "text": "03 / 06 — Jogos",
+      "above": "Escolha um e jogue agora",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 11.9,
+      "top": 1949
+     },
+     {
+      "text": "04 / 06 — Serviços",
+      "above": "Contrate o estúdio para o seu projeto",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 11.9,
+      "top": 5143
+     },
+     {
+      "text": "05 / 06 — Cursos",
+      "above": "Ensinamos game dev do zero",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 11.9,
+      "top": 6285
+     },
+     {
+      "text": "06 / 06 — Equipe",
+      "above": "Nossa equipe",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 11.9,
+      "top": 9575
+     },
+     {
+      "text": "Trilha",
+      "above": "Thales",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": true,
+      "size": 10.9,
+      "top": 10325
+     },
+     {
+      "text": "Contato",
+      "above": "Vamos conversar",
+      "upper": false,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 11.9,
+      "top": 10824
+     }
+    ],
+    "numbered": [
+     {
+      "text": "02 / 06 — Por onde começar",
+      "size": 11.9,
+      "top": 929
+     },
+     {
+      "text": "01 — Jogar",
+      "size": 11.9,
+      "top": 1075
+     },
+     {
+      "text": "02 — Contratar",
+      "size": 11.9,
+      "top": 1300
+     },
+     {
+      "text": "03 — Aprender",
+      "size": 11.9,
+      "top": 1549
+     },
+     {
+      "text": "03 / 06 — Jogos",
+      "size": 11.9,
+      "top": 1949
+     },
+     {
+      "text": "04 / 06 — Serviços",
+      "size": 11.9,
+      "top": 5143
+     },
+     {
+      "text": "05 / 06 — Cursos",
+      "size": 11.9,
+      "top": 6285
+     },
+     {
+      "text": "06 / 06 — Equipe",
+      "size": 11.9,
+      "top": 9575
+     },
+     {
+      "text": "01 / 04",
+      "size": 11.9,
+      "top": 10498
+     }
+    ],
+    "color": {
+     "bodyBg": "#05090f",
+     "bodyBgHsl": {
+      "h": 216,
+      "s": 0.5,
+      "l": 0.04
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#05090f",
+       "top": 0,
+       "hsl": {
+        "h": 216,
+        "s": 0.5,
+        "l": 0.04
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#b4c6d7",
+       "share": 0.46
+      },
+      {
+       "color": "#7d94aa",
+       "share": 0.23
+      },
+      {
+       "color": "#eef5fb",
+       "share": 0.11
+      },
+      {
+       "color": "#55697d",
+       "share": 0.1
+      },
+      {
+       "color": "#6ad8fe",
+       "share": 0.04
+      }
+     ],
+     "button": {
+      "bg": "#6ad8fe",
+      "hsl": {
+       "h": 195,
+       "s": 0.99,
+       "l": 0.71
+      },
+      "fg": "#03101c"
+     },
+     "lowContrast": [
+      {
+       "text": "02 / 06 — Por onde começar",
+       "ratio": 3.5,
+       "need": 4.5,
+       "size": 11.9,
+       "fg": "#55697d",
+       "bg": "#05090f"
+      },
+      {
+       "text": "03 / 06 — Jogos",
+       "ratio": 3.5,
+       "need": 4.5,
+       "size": 11.9,
+       "fg": "#55697d",
+       "bg": "#05090f"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 28,
+     "inHero": 5,
+     "radius": "pill",
+     "height": 50,
+     "withShadow": 11,
+     "withGradient": 11,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Pular para o conteúdo",
+      "Jogar",
+      "Contratar",
+      "Aprender"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 11,
+     "shadowOverlay": 1,
+     "shadowSamples": [
+      "a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px",
+      "a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px",
+      "a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px",
+      "a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px"
+     ],
+     "gradients": 18,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.backdrop-grid → repeating-linear-gradient(30deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 77px, rgba(106, 216, 254, 0.055) 77px,",
+      "div.backdrop-grid.backdrop-grid--perto → repeating-linear-gradient(30deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 155px, rgba(106, 216, 254, 0.086) 155p",
+      "div.backdrop-stars → radial-gradient(1.6px 1.6px at 45.2% 56%, rgba(160, 226, 255, 0.55), rgba(0, 0, 0, 0) 100%), radial-gradient(1",
+      "a.work-item.path → linear-gradient(160deg, color(srgb 0.415686 0.847059 0.996078 / 0.14), rgba(0, 0, 0, 0) 58%), none"
+     ],
+     "gradientText": 0,
+     "hairlines": 7,
+     "hairlineSamples": [
+      "div.hero-base 355px",
+      "div.game-cover 353px",
+      "div.game-cover 353px",
+      "div.game-cover 353px",
+      "ul.regua 355px"
+     ],
+     "outlinedBoxes": 24,
+     "dashed": 1,
+     "blurred": 0,
+     "roundedBoxes": 22,
+     "boxRadius": 14,
+     "squareMedia": 0,
+     "roundedMedia": 6,
+     "mediaRadius": 14,
+     "textShadow": 3,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "svg",
+      "ratio": 0.2
+     },
+     {
+      "type": "img",
+      "ratio": 0.1
+     },
+     {
+      "type": "video",
+      "ratio": 0.1
+     }
+    ],
+    "nav": {
+     "links": 3,
+     "fixed": true,
+     "height": 54,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "grotesk",
+     "body"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 12260,
+    "margins": {
+     "left": 18,
+     "right": 18
+    },
+    "sections": [
+     {
+      "sel": "section#topo.wrap.hero",
+      "tag": "section",
+      "top": 68,
+      "height": 783,
+      "words": 28,
+      "media": 2,
+      "middle": 0,
+      "heading": null,
+      "left": 39,
+      "right": 38,
+      "textLeft": 39,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#caminhos.wrap.bay",
+      "tag": "section",
+      "top": 851,
+      "height": 962,
+      "words": 74,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "O que traz você aqui?",
+       "size": 29,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 66,
+      "textLeft": 18,
+      "textRight": 66,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "header.sec-head.reveal",
+      "tag": "header",
+      "top": 1929,
+      "height": 198,
+      "words": 31,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Escolha um",
+       "size": 29,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 42,
+      "textLeft": 18,
+      "textRight": 42,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.games.reveal",
+      "tag": "div",
+      "top": 2163,
+      "height": 1155,
+      "words": 74,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Tirania",
+       "size": 21,
+       "tag": "h3"
+      },
+      "left": 19,
+      "right": 19,
+      "textLeft": 39,
+      "textRight": 45,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.games.games--stack",
+      "tag": "div",
+      "top": 3333,
+      "height": 582,
+      "words": 35,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Idle Bits",
+       "size": 21,
+       "tag": "h3"
+      },
+      "left": 19,
+      "right": 19,
+      "textLeft": 39,
+      "textRight": 54,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.games.games--trio",
+      "tag": "div",
+      "top": 3988,
+      "height": 734,
+      "words": 73,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Tower Defence",
+       "size": 17,
+       "tag": "h3"
+      },
+      "left": 43,
+      "right": 49,
+      "textLeft": 43,
+      "textRight": 49,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.work-cta.reveal",
+      "tag": "div",
+      "top": 4754,
+      "height": 136,
+      "words": 6,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 47,
+      "right": 202,
+      "textLeft": 47,
+      "textRight": 202,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#servicos.wrap.bay",
+      "tag": "section",
+      "top": 5006,
+      "height": 1143,
+      "words": 94,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Contrate o estúdio",
+       "size": 29,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 28,
+      "textLeft": 18,
+      "textRight": 28,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "header.sec-head.reveal",
+      "tag": "header",
+      "top": 6265,
+      "height": 225,
+      "words": 31,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Ensinamos game dev",
+       "size": 29,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 48,
+      "textLeft": 18,
+      "textRight": 48,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.course.reveal",
+      "tag": "div",
+      "top": 6566,
+      "height": 902,
+      "words": 95,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "AstroDash: seu primeiro jogo na Godot 4",
+       "size": 21,
+       "tag": "h3"
+      },
+      "left": 18,
+      "right": 18,
+      "textLeft": 18,
+      "textRight": 18,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.cursos-feitos.reveal",
+      "tag": "div",
+      "top": 7563,
+      "height": 1086,
+      "words": 93,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Mini curso AstroDash no IFSP",
+       "size": 17,
+       "tag": "h3"
+      },
+      "left": 37,
+      "right": 37,
+      "textLeft": 37,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.duo.reveal",
+      "tag": "div",
+      "top": 8736,
+      "height": 586,
+      "words": 54,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Quero aprender",
+       "size": 21,
+       "tag": "h3"
+      },
+      "left": 43,
+      "right": 57,
+      "textLeft": 43,
+      "textRight": 57,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#equipe.wrap.bay",
+      "tag": "section",
+      "top": 9438,
+      "height": 1220,
+      "words": 65,
+      "media": 4,
+      "middle": 715,
+      "heading": {
+       "text": "Nossa equipe",
+       "size": 29,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 0,
+      "textLeft": 18,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contato.wrap.bay",
+      "tag": "section",
+      "top": 10658,
+      "height": 880,
+      "words": 0,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 11538,
+      "height": 722,
+      "words": 60,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Jogar",
+       "size": 11,
+       "tag": "h4"
+      },
+      "left": 18,
+      "right": 72,
+      "textLeft": 18,
+      "textRight": 72,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "",
+      "size": 40,
+      "top": 352,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 37,
+      "n": 28
+     },
+     {
+      "x": 18,
+      "n": 12
+     }
+    ],
+    "leftBlocks": 40,
+    "bodySize": 15,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "20 eyebrow/kicker label(s) above headings: \"02 / 06 — Por onde começar\" above \"O que traz você aqui?\"; \"02 — Contratar\" above \"Quero contratar\"; \"01 — Jogar\" above \"Quero jogar\"; \"03 — Aprender\" above \"Quero aprender\"; \"03 / 06 — Jogos\" above \"Escolha um e jogue agora\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "mono",
+   "width": 1440,
+   "message": "Monospace type outside code: ui-monospace — e.g. \"01\", \"02\", \"03\", \"04\"",
+   "fix": "Set it in the text face. Monospace is for literal code inside <pre>/<code> only.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "numbering",
+   "width": 1440,
+   "message": "Decorative index numbers: \"01\", \"02\", \"03\", \"04\", \"05\", \"06\"",
+   "fix": "Remove them. If order truly matters, write it into the words (\"First, …\") or use a real <ol>.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "43 tiny uppercase letter-spaced labels (e.g. \"criamos jogos\", \"ensinamos a criar\", \"módulos no curso online\", \"Stack\").",
+   "fix": "Use sentence-case text at a readable size, or delete the label.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient",
+   "width": 1440,
+   "message": "9 gradient fill(s): div.backdrop-grid → repeating-linear-gradient(30deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 77px, rgba(106, 216, 254, 0.055) 77px, | div.backdrop-grid.backdrop-grid--perto → repeating-linear-gradient(30deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 155px, rgba(106, 216, 254, 0.086) 155p | div.backdrop-stars → radial-gradient(1.6px 1.6px at 45.2% 56%, rgba(160, 226, 255, 0.55), rgba(0, 0, 0, 0) 100%), radial-gradient(1",
+   "fix": "Use a flat colour or a real image. The only gradient allowed by default is a neutral scrim over a photo for legibility.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "shadow",
+   "width": 1440,
+   "message": "11 box-shadow(s) on elements at rest: a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px | a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px | a.btn.btn--solid → rgba(81, 168, 246, 0.9) 0px 10px 30px -12px",
+   "fix": "Remove. Separate surfaces with a tone step or space. Shadows are for things that really float (menus, dialogs, sticky bars).",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "text-shadow",
+   "width": 1440,
+   "message": "3 text-shadow(s).",
+   "fix": "Remove; fix legibility with a scrim or a different crop.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "button-fx",
+   "width": 1440,
+   "message": "Buttons with gradient fill and shadow/glow.",
+   "fix": "Flat fill, one colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "7 thin rule(s)/divider line(s): div.hero-base 1180px | div.game-cover 576px | div.game-cover 576px | div.game-cover 603px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "24 boxes drawn with a 1px outline.",
+   "fix": "Define a surface by its fill (one tone step from the page) or leave the content unboxed.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "dashed",
+   "width": 1440,
+   "message": "1 dashed/dotted border(s).",
+   "fix": "Remove unless it is a real drop zone.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "card-rows",
+   "width": 1440,
+   "message": "3 rows of identical boxed cards.",
+   "fix": "Vary the composition; not every section is a card grid.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "contrast",
+   "width": 1440,
+   "message": "Low-contrast text: \"02 / 06 — Por onde começar\" 3.5:1 needs 4.5:1; \"03 / 06 — Jogos\" 3.5:1 needs 4.5:1; \"04 / 06 — Serviços\" 3.5:1 needs 4.5:1; \"05 / 06 — Cursos\" 3.5:1 needs 4.5:1",
+   "fix": "Darken or lighten the text colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "font-count",
+   "width": 1440,
+   "message": "3 typefaces in use (Body, ui-monospace, Grotesk).",
+   "fix": "Two at most.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "13 different font sizes (11, 12, 13, 14, 15, 16, 17, 20, 28, 46, 50, 122, 176).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "body-size",
+   "width": 1440,
+   "message": "Body text is 15px.",
+   "fix": "Body copy 16–20px.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-poster",
+   "width": 1440,
+   "message": "1 clip(s) without a poster.",
+   "fix": "Give every clip a poster frame: in the study of 100 Sites of the Day only 31% had one, and the blank or grey boxes before the clips played were recorded as faults (references/imagery.md §11).",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "19 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "off-centre",
+   "width": 1440,
+   "message": "The margins differ: 92px on the left, 156px on the right, at 1440px.",
+   "fix": "Put the navigation and the content on one pair of margins; check for padding on one side only, a scrollbar gutter, or a header on another inset than the page."
+  },
+  {
+   "level": "WARN",
+   "id": "empty-middle",
+   "width": 1440,
+   "message": "1 section(s) have content at both edges and 2273px of nothing between: \"Nossa equipe\"",
+   "fix": "Bring the two parts together on the grid, or put the picture or figure of the section in the middle. An empty middle third reads as a hole, the same as an empty half.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "ragged-edges",
+   "width": 1440,
+   "message": "Left-aligned text starts at 12 different lines (130px, 159px, 761px, 183px, 317px, 488px, 568px); the three most used hold only 57% of it.",
+   "fix": "Pick two or three anchor lines from the grid and start every heading and paragraph on one of them."
+  },
+  {
+   "level": "FAIL",
+   "id": "covered-text",
+   "width": 1440,
+   "message": "Large text lies under another element at some scroll position: \"Ideias que\" (screen 1, 75% hidden); \"viram jogo.\" (screen 1, 88% hidden); \"Milan\" (screen 8, 50% hidden)",
+   "fix": "Nothing may sit on top of a headline or statement. Move the picture, shorten the pinned run, or raise the text above it (z-index) and give it a ground.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "name-only-title",
+   "width": 390,
+   "message": "The h1 is a bare name (\"\") and nothing else on the first screen says what this is.",
+   "fix": "Keep the name if it leads, and give the line under it (18px or more) the plain words: what it is, for whom, where or when. In the study of 97 Sites of the Day, first screens that named nothing lost usability and content points."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/home/user/scorpion-bits.github.io/.taste-skill/before/desktop-fold.jpg",
+   "pages": [
+    "/home/user/scorpion-bits.github.io/.taste-skill/before/desktop-page-01.jpg",
+    "/home/user/scorpion-bits.github.io/.taste-skill/before/desktop-page-02.jpg",
+    "/home/user/scorpion-bits.github.io/.taste-skill/before/desktop-page-03.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/home/user/scorpion-bits.github.io/.taste-skill/before/tablet-fold.jpg",
+   "pages": [
+    "/home/user/scorpion-bits.github.io/.taste-skill/before/tablet-page-01.jpg",
+    "/home/user/scorpion-bits.github.io/.taste-skill/before/tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/home/user/scorpion-bits.github.io/.taste-skill/before/mobile-fold.jpg",
+   "pages": [
+    "/home/user/scorpion-bits.github.io/.taste-skill/before/mobile-page-01.jpg",
+    "/home/user/scorpion-bits.github.io/.taste-skill/before/mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}
