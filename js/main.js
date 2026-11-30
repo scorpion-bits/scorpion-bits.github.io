@@ -411,7 +411,6 @@
     {
         const botao = document.querySelector("[data-game-open]");
         const orbe = botao && botao.closest(".hero-orb");
-        const rotulo = botao && botao.querySelector(".hero-play-chip span");
 
         if (botao && orbe) {
             let carga = null;
@@ -463,13 +462,11 @@
                 return { x: r.left + r.width / 2, y: r.top + r.height * 0.52 };
             };
 
-            const desistir = (msg) => {
+            // sem selo visível, a falha só desfaz o "agachar" e libera um
+            // novo clique
+            const desistir = () => {
                 orbe.classList.remove("is-launching");
                 aberto = false;
-                if (rotulo) {
-                    rotulo.textContent = msg;
-                    setTimeout(() => { rotulo.textContent = "jogar"; }, 3500);
-                }
             };
 
             botao.addEventListener("click", async (ev) => {
@@ -492,7 +489,7 @@
                 try {
                     await Promise.all([carregar(), agachar]);
                 } catch (e) {
-                    return desistir("sem conexão");
+                    return desistir();
                 }
 
                 const video = document.querySelector("video[data-anim]");
@@ -513,11 +510,8 @@
                         botao.focus({ preventScroll: true });
                     },
                 }).catch(() => {
-                    // WebGL indisponível: o próprio jogo já se desmontou
-                    if (rotulo) {
-                        rotulo.textContent = "indisponível";
-                        setTimeout(() => { rotulo.textContent = "jogar"; }, 3500);
-                    }
+                    // WebGL indisponível: o próprio jogo já se desmontou e o
+                    // onClose já devolveu o estado da página
                 });
             });
         }
@@ -543,7 +537,7 @@
 
         const FRASES = [
             ["Ideias que", "viram jogo."],
-            ["Criamos e", "ensinamos."],
+            ["Scorpion", "Bits."],
         ];
         const ESCREVE = 46;
         const APAGA = 24;

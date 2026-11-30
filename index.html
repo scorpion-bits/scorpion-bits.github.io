@@ -48,7 +48,7 @@
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/grotesk-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
     <link rel="preload" as="image" href="assets/logo-poster.webp" type="image/webp">
-    <link rel="stylesheet" href="css/style.css?v=97">
+    <link rel="stylesheet" href="css/style.css?v=98">
     <script>
         /* Modo leve: decidido antes da primeira pintura. Níveis: 1 = sem os
            efeitos decorativos; 2 = também sem o vídeo do mascote. Vem de
@@ -435,15 +435,13 @@
                 </svg>
                 <img class="hero-mascot" src="assets/logo-poster.webp" width="456" height="530" fetchpriority="high"
                     alt="Mascote da ScorpionBits: um escorpião montado com cubos isométricos">
-                <video class="hero-mascot hero-mascot--anim" data-anim="assets/logo-anim.webm"
+                <video class="hero-mascot hero-mascot--anim" data-anim="assets/logo-anim.webm?v=2"
                     width="456" height="530" muted loop playsinline preload="none" aria-hidden="true"
                     disablepictureinpicture disableremoteplayback></video>
                 <!-- Link de verdade: sem JS leva ao jogo em jogos.html; com JS,
                      o main.js abre o jogo aqui mesmo, por cima da página. -->
                 <a class="hero-play" href="jogos.html#rabo-de-cubos" data-game-open
-                    aria-label="Jogar Rabo de Cubos, um jogo escondido no escorpião">
-                    <span class="hero-play-chip" aria-hidden="true"><i></i><span>jogar</span></span>
-                </a>
+                    aria-label="Jogar Rabo de Cubos, um jogo escondido no escorpião"></a>
             </div>
 
             <p class="hero-note hero-note--l">
@@ -1225,7 +1223,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=93" defer></script>
+    <script src="js/main.js?v=94" defer></script>
 </body>
 
 </html>
