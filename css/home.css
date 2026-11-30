@@ -21,7 +21,7 @@
     align-items: center;
     column-gap: clamp(1.5rem, 4vw, 4rem);
     text-align: left;
-    --orb-w: clamp(220px, min(28vw, 44vh), 380px);
+    --orb-w: clamp(200px, min(21vw, 34vh), 300px);
 }
 
 .hx-copy {
@@ -65,11 +65,30 @@
     top: auto;
     left: auto;
     transform: none;
-    margin-top: -6%;
+    /* --ped-x/--ped-y: onde o pedestal começa, em % do quadro do vídeo.
+       --chao-y: o centro do topo da laje do meio (o "chão" do escorpião).
+       33.13% é a distância do topo do SVG até esse centro, já convertida
+       para a altura do quadro (o SVG tem 150% da largura do quadro). */
+    --ped-x: 47%;
+    --ped-y: 34%;
+    --chao-y: calc(var(--ped-y) + 33.13%);
+    /* sobe o grupo inteiro para o centro da plataforma ficar no meio do
+       palco, e não o centro do quadro do vídeo */
+    translate: 0 calc(50% - var(--chao-y));
 }
 
+/* órbitas e brilho giram em volta da plataforma, não do corpo do escorpião */
 .hx .orbit {
-    width: 190%;
+    top: var(--chao-y);
+    left: var(--ped-x);
+    width: 200%;
+}
+
+.hx .hero-orb::before {
+    top: var(--chao-y);
+    left: var(--ped-x);
+    width: 170%;
+    transform: translate(-50%, -50%);
 }
 
 /* O escorpião não fica no centro do quadro do vídeo: a cauda puxa a arte
@@ -80,8 +99,8 @@
    qualquer --orb-w. */
 .pedestal {
     position: absolute;
-    top: 42%;
-    left: 47%;
+    top: var(--ped-y);
+    left: var(--ped-x);
     width: 150%;
     max-width: none;
     translate: -50% 0;
