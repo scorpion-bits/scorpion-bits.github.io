@@ -1,0 +1,560 @@
+/* ScorpionBits — o que só a home tem.
+
+   Carrega depois do style.css e usa os mesmos tokens, botões, fundo e
+   dock: a identidade é a do site (espaço escuro, brilho ciano, órbitas e
+   cubos isométricos da logo). O que muda é a composição.
+
+   Peças no desenho da logo: cantos arredondados como os dos cubos,
+   contorno fino e um fio de luz no topo, como o brilho das arestas. */
+
+:root {
+    --face: linear-gradient(180deg, rgba(17, 28, 42, 0.86), rgba(8, 14, 22, 0.92));
+    --aresta: inset 0 1px 0 rgba(192, 240, 255, 0.1);
+    --r-peca: 24px;
+}
+
+/* ================================================================ HERO == */
+.hx {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+    text-align: left;
+    --orb-w: clamp(220px, min(28vw, 44vh), 380px);
+}
+
+.hx-copy {
+    position: relative;
+    z-index: 2;
+    padding-block: clamp(1rem, 4vh, 3rem);
+}
+
+.hx .hero-type {
+    font-size: clamp(3rem, 6.4vw, 6.4rem);
+}
+
+.hx .hero-l1,
+.hx .hero-l3 {
+    text-align: left;
+    margin-top: 0;
+    text-shadow: none;
+}
+
+.hx .hero-lead {
+    max-width: 36ch;
+    margin: clamp(1.25rem, 3vh, 1.9rem) 0 0;
+    text-wrap: pretty;
+}
+
+.hx .hero-actions {
+    justify-content: flex-start;
+    gap: 16px 22px;
+}
+
+/* -- o palco: órbitas atrás, pedestal de cubos, o escorpião em cima ------- */
+.hx-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: clamp(380px, 64vh, 640px);
+}
+
+.hx .hero-orb {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin-top: -6%;
+}
+
+.hx .orbit {
+    width: 190%;
+}
+
+/* O topo da laje do meio fica onde o escorpião pisa: 57% da altura do
+   quadro do vídeo, para qualquer tamanho de --orb-w (as contas estão no
+   commit). */
+.pedestal {
+    position: absolute;
+    top: 57%;
+    left: 50%;
+    width: 150%;
+    max-width: none;
+    translate: -50% 0;
+    overflow: visible;
+    pointer-events: none;
+    filter: drop-shadow(0 0 34px rgba(43, 201, 255, 0.3));
+}
+
+.pedestal polygon {
+    stroke: #0b1f60;
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+}
+
+.pedestal .pt {
+    fill: #17418c;
+}
+
+.pedestal .pt--on {
+    fill: #2c7fe0;
+}
+
+.pedestal .pl {
+    fill: #10306c;
+}
+
+.pedestal .pr {
+    fill: #0b1f60;
+}
+
+.hx .hero-mascot {
+    z-index: 1;
+}
+
+.hx .hero-mascot--anim {
+    z-index: 2;
+}
+
+.hx .hero-play {
+    z-index: 4;
+}
+
+/* cubos da logo soltos no palco */
+.hx-cube {
+    position: absolute;
+    z-index: 3;
+    width: clamp(30px, 3.4vw, 52px);
+    height: auto;
+    pointer-events: none;
+    animation: flutua 7s ease-in-out infinite;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+}
+
+.hx-cube--a {
+    top: 8%;
+    left: 4%;
+}
+
+.hx-cube--b {
+    top: 18%;
+    right: 2%;
+    width: clamp(22px, 2.4vw, 36px);
+    animation-delay: -2.5s;
+    animation-duration: 8.5s;
+}
+
+.hx-cube--c {
+    bottom: 12%;
+    left: 10%;
+    width: clamp(18px, 1.8vw, 28px);
+    animation-delay: -5s;
+}
+
+@keyframes flutua {
+    50% {
+        transform: translateY(-14px) rotate(6deg);
+    }
+}
+
+/* -- o estúdio em números --------------------------------------------------- */
+.hx-hud {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: clamp(0.5rem, 2vh, 1.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hx-hud li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 14px;
+    padding: 14px 18px;
+    border: 1px solid var(--hair);
+    border-radius: 20px;
+    background: rgba(8, 14, 22, 0.62);
+    box-shadow: var(--aresta);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.hx-hud img {
+    grid-row: 1 / span 2;
+    width: 38px;
+    height: auto;
+}
+
+.hx-hud b {
+    font: 700 1.6rem/1 var(--font-display);
+    letter-spacing: -0.03em;
+    background: linear-gradient(120deg, var(--cyan), var(--blue) 60%, var(--indigo));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hx-hud span {
+    font-size: 0.86rem;
+    line-height: 1.35;
+    color: var(--text-soft);
+}
+
+/* ======================================================== JOGOS (menu) == */
+.jx-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.jx-head .sec-title {
+    margin-bottom: 12px;
+}
+
+.jx-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--cyan);
+    text-decoration: none;
+    transition: gap 0.25s var(--ease);
+}
+
+.jx-all:hover {
+    gap: 12px;
+}
+
+.jx-select {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.38fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+}
+
+.jx-tabs {
+    display: grid;
+    gap: 10px;
+}
+
+.jx-tab {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 10px 14px 10px 10px;
+    border: 1px solid var(--hair);
+    border-radius: 18px;
+    background: rgba(8, 14, 22, 0.6);
+    box-shadow: var(--aresta);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.25s, background-color 0.25s, box-shadow 0.3s, transform 0.25s var(--ease);
+}
+
+.jx-tab img {
+    width: 104px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.jx-tab span {
+    display: grid;
+    gap: 2px;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+}
+
+.jx-tab b {
+    font: 600 1rem/1.2 var(--font-display);
+    color: var(--text);
+}
+
+.jx-tab:hover {
+    border-color: var(--hair-lit);
+    transform: translateX(3px);
+}
+
+.jx-tab[aria-pressed="true"] {
+    border-color: var(--c, var(--cyan));
+    background: rgba(106, 216, 254, 0.07);
+    box-shadow: var(--aresta), 0 0 0 3px rgba(106, 216, 254, 0.1),
+        0 14px 40px -20px var(--c, var(--cyan));
+}
+
+.jx-game {
+    display: grid;
+    border: 1px solid var(--hair-lit);
+    border-radius: 28px;
+    background: var(--face);
+    box-shadow: var(--aresta), 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+}
+
+.jx-shot {
+    position: relative;
+}
+
+.jx-shot img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+}
+
+/* a cor do próprio jogo vaza por baixo da tela, como luz de monitor */
+.jx-shot::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 46%;
+    background: linear-gradient(to top, rgba(8, 14, 22, 0.96), transparent);
+    pointer-events: none;
+}
+
+.jx-info {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-areas:
+        "pill pill"
+        "nome tags"
+        "texto acoes";
+    gap: 6px 32px;
+    margin-top: -64px;
+    padding: 0 clamp(22px, 3vw, 34px) clamp(22px, 3vw, 30px);
+}
+
+.jx-info .pill {
+    grid-area: pill;
+    justify-self: start;
+    margin-bottom: 4px;
+}
+
+.jx-info h3 {
+    grid-area: nome;
+    font-size: var(--s-3);
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.jx-info p {
+    grid-area: texto;
+    margin: 6px 0 0;
+    color: var(--text-soft);
+}
+
+.jx-info .tool-list {
+    grid-area: tags;
+    align-self: end;
+    justify-content: flex-end;
+}
+
+.jx-actions {
+    grid-area: acoes;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* com JS, só o jogo escolhido fica à mostra (no celular, todos) */
+@media (min-width: 761px) {
+    .js .jx-select.is-menu .jx-game:not(.is-on) {
+        display: none;
+    }
+
+    .js .jx-select.is-menu .jx-game.is-on {
+        animation: jx-entra 0.45s var(--ease) both;
+    }
+}
+
+@keyframes jx-entra {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+/* -- no forno ----------------------------------------------------------------- */
+.jx-sub {
+    margin: clamp(3rem, 7vw, 4.5rem) 0 clamp(1.25rem, 3vw, 1.75rem);
+    font-size: var(--s-2);
+}
+
+.jx-forno {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.jx-wip {
+    padding: 12px 12px 22px;
+    border: 1px solid var(--hair);
+    border-radius: var(--r-peca);
+    background: var(--face);
+    box-shadow: var(--aresta);
+}
+
+.jx-wip-shot {
+    margin-bottom: 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #0b1f60;
+}
+
+.jx-wip-shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.8);
+    transition: filter 0.3s, transform 0.6s var(--ease);
+}
+
+.jx-wip:hover .jx-wip-shot img {
+    filter: none;
+    transform: scale(1.03);
+}
+
+/* Sitis ainda não tem arte: a peça mostra a mecânica que define o jogo,
+   uma barra só de água que é vida e energia ao mesmo tempo */
+.jx-wip-shot--sitis {
+    display: grid;
+    place-items: center;
+    padding: 0 12%;
+    background: radial-gradient(circle at 50% 120%, rgba(43, 201, 255, 0.28), transparent 60%), #0b1f60;
+}
+
+.jx-wip-shot--sitis svg {
+    width: 100%;
+}
+
+.jx-wip-shot--sitis .agua {
+    fill: #5de1ff;
+}
+
+.jx-wip-shot--sitis .seco {
+    fill: rgba(192, 240, 255, 0.14);
+}
+
+.jx-wip .pill,
+.jx-wip h4,
+.jx-wip p {
+    margin-inline: 10px;
+}
+
+.jx-wip h4 {
+    margin-bottom: 8px;
+    font: 600 1.15rem/1.2 var(--font-display);
+}
+
+.jx-wip p {
+    font-size: 0.92rem;
+    color: var(--text-soft);
+}
+
+/* ============================================================ TABLET === */
+@media (max-width: 1080px) {
+    .jx-info {
+        grid-template-columns: 1fr;
+        grid-template-areas: "pill" "nome" "texto" "tags" "acoes";
+    }
+
+    .jx-info .tool-list,
+    .jx-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 960px) {
+    .hx {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        text-align: left;
+        --orb-w: clamp(200px, 52vw, 320px);
+    }
+
+    .hx-copy {
+        padding-bottom: 0;
+    }
+
+    .hx-stage {
+        min-height: calc(var(--orb-w) * 1.9);
+    }
+
+    .hx-hud {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================== CELULAR === */
+@media (max-width: 760px) {
+    .jx-select {
+        grid-template-columns: 1fr;
+    }
+
+    .jx-tabs {
+        display: none;
+    }
+
+    .jx-game + .jx-game {
+        margin-top: 6px;
+    }
+
+    .jx-info {
+        margin-top: -36px;
+    }
+
+    .jx-forno {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .hx-hud li {
+        padding: 12px 14px;
+        column-gap: 10px;
+    }
+
+    .hx-hud img {
+        width: 30px;
+    }
+
+    .hx-hud b {
+        font-size: 1.3rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hx-cube {
+        animation: none;
+    }
+}
+
+.lite .hx-cube {
+    animation: none;
+}
+
+.lite .hx-hud li {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
