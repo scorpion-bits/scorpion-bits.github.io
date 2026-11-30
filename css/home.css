@@ -1,0 +1,1908 @@
+/* ScorpionBits — home.
+
+   A home é um quadro de peças encaixadas: o escorpião da marca é feito de
+   bits (cubos), e a página é feita de peças. Cada peça guarda uma coisa
+   verdadeira do estúdio: um jogo, uma turma, um número, uma pessoa.
+
+   Regras do sistema, para manter o quadro arrumado:
+   - uma grade de 12 colunas, 8px entre as peças e as mesmas margens laterais
+     do começo ao fim;
+   - peças preenchidas, nunca contornadas; sem sombra, sem degradê, sem brilho;
+   - cantos retos em tudo (peças e botões);
+   - cinco tamanhos de texto: --t1 (o nome), --t2 (palavras gigantes),
+     --t3 (títulos e frases), --t4 (texto) e --t5 (notas);
+   - cores da logo nova: fundo quase preto, tinta clara, ciano de destaque e
+     uma escada de azuis para os campos de cor.
+
+   As outras páginas continuam no style.css. */
+
+/* --------------------------------------------------------------- fontes -- */
+@font-face {
+    font-family: "Grotesk";
+    src: url("../assets/fonts/grotesk-latin.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+        U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+        U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Body";
+    src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+        U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+        U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --------------------------------------------------------------- tokens -- */
+:root {
+    /* chão, peças e tinta */
+    --ground: #05090f;
+    --tile: #0c141f;
+    --tile-2: #121d2c;
+    --ink: #eef5fb;
+    --ink-soft: #b4c6d7;
+    --ink-dark: #05090f;
+
+    /* destaque: só na ação e em poucas peças */
+    --accent: #6ad8fe;
+
+    /* escada de azuis da logo, do claro ao escuro */
+    --pale: #d8f3ff;
+    --pale-2: #c2e8fa;
+    --sky: #8fd8ff;
+    --blue: #2f86ea;
+    --royal: #1747a6;
+    --royal-2: #1d53bd;
+    --navy: #0b1f60;
+    --deep: #0a1a3c;
+    --deep-2: #10244d;
+
+    /* tipografia */
+    --display: "Grotesk", "Segoe UI", system-ui, sans-serif;
+    --text: "Body", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --t2: clamp(56px, 9vw, 136px);
+    --t3: clamp(24px, 2.5vw, 36px);
+    --t4: 18px;
+    --t5: 14px;
+
+    /* espaço */
+    --m: clamp(16px, 1.7vw, 24px); /* margem lateral */
+    --g: 8px;                      /* entre as peças */
+    --pad: clamp(18px, 1.7vw, 24px);
+    --sec: clamp(88px, 11vw, 176px);
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* O jogo escondido (game.css) foi escrito para os tokens do style.css.
+       Estes nomes existem só para ele continuar funcionando aqui. */
+    --cyan: #6ad8fe;
+    --amber: #ffc46b;
+    --text-soft: #b4c6d7;
+    --text-dim: #7d94aa;
+    --text-faint: #55697d;
+    --hair: rgba(126, 190, 232, 0.14);
+    --hair-lit: rgba(126, 190, 232, 0.34);
+    --grid-line: rgba(106, 216, 254, 0.055);
+    --font-display: var(--display);
+    --font-body: var(--text);
+    --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace; /* taste-skill-ignore: só o placar do jogo escondido usa */
+    --r-sm: 10px;
+    --r-lg: 26px;
+    --r-pill: 999px;
+}
+
+@media (max-width: 759px) {
+    :root {
+        --t4: 17px;
+        --g: 6px;
+    }
+}
+
+/* ---------------------------------------------------------------- reset -- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 var(--t4)/1.55 var(--text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+}
+
+img,
+video,
+svg,
+canvas {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+    margin: 0;
+}
+
+ul,
+ol {
+    padding: 0;
+    list-style: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--ink-dark);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: fixed;
+    left: var(--m);
+    top: var(--m);
+    z-index: 300;
+    padding: 12px 18px;
+    background: var(--accent);
+    color: var(--ink-dark);
+    font-weight: 600;
+    text-decoration: none;
+    translate: 0 -200%;
+    transition: translate 0.2s var(--ease);
+}
+
+.skip-link:focus-visible {
+    translate: 0 0;
+}
+
+/* --------------------------------------------------------- texto comum -- */
+.giant {
+    font: 700 var(--t2)/0.9 var(--display);
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+}
+
+.h2,
+.h3 {
+    font: 600 var(--t3)/1.1 var(--display);
+    letter-spacing: -0.02em;
+}
+
+.text-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.text-link:hover {
+    text-decoration-color: var(--accent);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px 22px;
+    border: 0;
+    font: 600 var(--t4)/1.2 var(--text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.15s var(--ease);
+}
+
+.btn:active {
+    transform: translateY(2px);
+}
+
+.btn--ink {
+    background: var(--ink-dark);
+    color: var(--ink);
+}
+
+.btn--ink:hover {
+    background: var(--tile-2);
+}
+
+.arrow {
+    width: 48px;
+    height: 48px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: square;
+    transition: transform 0.35s var(--ease);
+}
+
+/* --------------------------------------------------------------- quadro -- */
+.board {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--g);
+    padding-inline: var(--m);
+}
+
+.tile {
+    background: var(--tile);
+    padding: var(--pad);
+    min-width: 0;
+}
+
+.tile--photo {
+    padding: 0;
+    overflow: hidden;
+    background: var(--tile-2);
+}
+
+.tile--photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.section {
+    margin-top: var(--sec);
+}
+
+/* ================================================================= HERO == */
+.hero {
+    height: max(100svh, 700px);
+    padding-block: var(--m);
+    grid-template-rows: auto 64px minmax(0, 1fr);
+}
+
+.tile--band {
+    grid-column: 1 / -1;
+    padding: clamp(10px, 1.2vw, 18px) clamp(14px, 1.7vw, 24px) clamp(4px, 0.6vw, 10px);
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+/* O nome ocupa a faixa de ponta a ponta. A medida vem da largura da própria
+   faixa (cqw), então ele nunca quebra nem vaza, em qualquer tela. */
+.name {
+    font: 700 16.6cqw/0.9 var(--display);
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+}
+
+.hero-links {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--g);
+}
+
+.tile--link {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px var(--pad);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.tile--link {
+    flex-wrap: wrap;
+}
+
+.tile--link span {
+    font-weight: 400;
+    color: var(--ink-soft);
+    white-space: nowrap;
+}
+
+.tile--link:hover {
+    background: var(--accent);
+    color: var(--ink-dark);
+}
+
+.tile--link:hover span {
+    color: var(--ink-dark);
+}
+
+.hero-left {
+    grid-column: 1 / span 2;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--g);
+    min-height: 0;
+}
+
+.hero-photo {
+    min-height: 0;
+}
+
+.hero-facts li {
+    line-height: 1.35;
+}
+
+.hero-facts li + li {
+    margin-top: 6px;
+}
+
+.hero-facts b {
+    font-family: var(--display);
+    font-weight: 700;
+}
+
+.hero-centre {
+    grid-column: 3 / span 8;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--g);
+    min-height: 0;
+}
+
+.hero-stage {
+    position: relative;
+    min-height: 300px;
+    padding: 0;
+    overflow: hidden;
+    transition: background-color 0.3s;
+}
+
+.mascot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 92%;
+    width: auto;
+    aspect-ratio: 456 / 530;
+    translate: -50% -50%;
+    object-fit: contain;
+}
+
+.mascot--anim {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.mascot--anim.is-on {
+    opacity: 1;
+}
+
+.mascot.is-off {
+    opacity: 0;
+}
+
+/* o escorpião inteiro é o botão do jogo escondido */
+.hero-play {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hero-play:focus-visible {
+    outline-offset: -6px;
+}
+
+.hero-stage:has(.hero-play:hover) {
+    background: var(--tile-2);
+}
+
+.hero-stage.is-launching .mascot {
+    animation: agacha 0.6s var(--ease) both;
+}
+
+@keyframes agacha {
+    28% {
+        transform: scale(1.08, 0.88) translateY(4%);
+    }
+    62% {
+        transform: scale(0.95, 1.08) translateY(-5%);
+    }
+    100% {
+        transform: scale(1.04);
+    }
+}
+
+.hero-statement {
+    font: 500 var(--t3)/1.15 var(--display);
+    letter-spacing: -0.015em;
+    background: var(--tile-2);
+    padding-block: clamp(18px, 1.8vw, 26px);
+}
+
+.hero-rail {
+    grid-column: 11 / span 2;
+    display: grid;
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: var(--g);
+}
+
+.rail {
+    line-height: 1.3;
+    padding: 14px 18px;
+}
+
+.rail b {
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 650;
+}
+
+.rail--1 {
+    background: var(--pale);
+    color: var(--ink-dark);
+}
+
+.rail--2 {
+    background: var(--sky);
+    color: var(--ink-dark);
+}
+
+.rail--3 {
+    background: var(--blue);
+    color: var(--ink-dark);
+}
+
+.rail--4 {
+    background: var(--royal);
+    color: var(--ink);
+}
+
+.rail-action {
+    display: grid;
+}
+
+.rail--go {
+    display: flex;
+    align-items: flex-end;
+    background: var(--accent);
+    color: var(--ink-dark);
+    font: 650 var(--t4)/1.2 var(--text);
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.rail--go:hover {
+    background: var(--ink);
+}
+
+.rail--go:focus-visible,
+.serv-go:focus-visible,
+.foot-go:focus-visible,
+.ensino-head :focus-visible {
+    outline-color: var(--ink);
+}
+
+/* ============================================================== FAIXA == */
+.marquee {
+    margin-top: var(--sec);
+    overflow: hidden;
+    padding-block: 4px;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: passa 48s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee span {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    padding-right: 0.4em;
+    font: 700 var(--t2)/1.05 var(--display);
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+}
+
+/* entre uma frase e outra, o próprio escorpião da marca */
+.marquee span::after {
+    content: "";
+    width: 0.62em;
+    height: 0.68em;
+    background: url("../assets/logo-glyph.png") center / contain no-repeat;
+}
+
+@keyframes passa {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ============================================================== JOGOS == */
+.section--jogos {
+    background: var(--deep);
+    padding: clamp(48px, 6vw, 96px) var(--m);
+    margin-top: calc(var(--sec) * 0.6);
+}
+
+.wall-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+}
+
+.wall {
+    display: grid;
+    gap: var(--g);
+    margin-top: 32px;
+}
+
+.wall-row {
+    display: flex;
+    gap: var(--g);
+}
+
+.game {
+    flex: var(--r) 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--deep-2);
+    text-decoration: none;
+    transition: opacity 0.3s, background-color 0.2s;
+}
+
+.game img {
+    width: 100%;
+    aspect-ratio: var(--r);
+    object-fit: cover;
+}
+
+.game-cap {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    gap: 2px 16px;
+    padding: 14px 16px 18px;
+}
+
+.game-cap b {
+    font-weight: 650;
+}
+
+.game-cap i {
+    font-style: normal;
+    font-size: var(--t5);
+    color: var(--ink-soft);
+    padding-top: 3px;
+}
+
+.game-cap span {
+    grid-column: 1 / -1;
+    line-height: 1.45;
+    color: var(--ink-soft);
+}
+
+a.game:hover {
+    background: var(--royal);
+}
+
+a.game:hover .game-cap i,
+a.game:hover .game-cap span {
+    color: var(--ink);
+}
+
+.wall:has(a.game:hover) .game:not(:hover) {
+    opacity: 0.55;
+}
+
+/* Sitis ainda não tem arte final. A peça mostra a mecânica que define o
+   jogo: uma barra só, de água, que é vida e energia ao mesmo tempo. */
+.game-card {
+    display: grid;
+    align-content: end;
+    aspect-ratio: var(--r);
+    padding: clamp(14px, 1.6vw, 22px);
+    background: var(--royal);
+}
+
+.game-card svg {
+    width: 100%;
+    height: auto;
+}
+
+.game-card .agua {
+    fill: var(--sky);
+}
+
+.game-card .seco {
+    fill: var(--royal-2);
+}
+
+/* ========================================================== GAME FEEL == */
+.feel {
+    grid-template-rows: minmax(clamp(440px, 40vw, 580px), auto);
+}
+
+.feel-copy {
+    grid-column: 1 / span 4;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: var(--tile);
+}
+
+.feel-copy .text-link {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.feel-how {
+    color: var(--ink-soft);
+    font-size: var(--t5);
+}
+
+.feel-panel {
+    grid-column: 5 / span 8;
+    display: grid;
+    grid-template-columns: 62fr 38fr;
+    padding: 0;
+    background: var(--tile-2);
+}
+
+.feel-stage {
+    position: relative;
+    min-height: 320px;
+    background: var(--deep);
+}
+
+.feel-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.feel-canvas:focus-visible {
+    outline-offset: -4px;
+}
+
+.feel-pad {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    gap: 6px;
+}
+
+.feel-pad button {
+    display: grid;
+    place-items: center;
+    min-width: 52px;
+    height: 48px;
+    padding: 0 16px;
+    border: 0;
+    background: rgba(5, 9, 15, 0.72);
+    color: var(--ink);
+    font-size: var(--t5);
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.feel-pad button.is-down,
+.feel-pad button:hover {
+    background: var(--accent);
+    color: var(--ink-dark);
+}
+
+.feel-pad svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+}
+
+.feel-pad .feel-jump {
+    margin-left: auto;
+    min-width: 96px;
+}
+
+.feel-noscript {
+    position: absolute;
+    inset: auto 16px 16px;
+    font-size: var(--t5);
+}
+
+.feel-controls {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px;
+}
+
+.feel-presets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.feel-presets button {
+    min-height: 44px;
+    padding: 8px;
+    border: 0;
+    background: var(--tile);
+    font-size: var(--t5);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.feel-presets button:hover {
+    background: var(--deep-2);
+}
+
+.feel-presets button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--ink-dark);
+}
+
+.knob {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 46%;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font-size: var(--t5);
+    font-weight: 500;
+}
+
+.knob input[type="range"] {
+    width: 100%;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* interruptor quadrado, no mesmo desenho das peças */
+.knob--toggle input {
+    justify-self: end;
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 48px;
+    height: 26px;
+    margin: 0;
+    background: var(--tile);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.knob--toggle input::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    background: var(--ink-soft);
+    transition: transform 0.2s var(--ease), background-color 0.2s;
+}
+
+.knob--toggle input:checked {
+    background: var(--accent);
+}
+
+.knob--toggle input:checked::after {
+    transform: translateX(22px);
+    background: var(--ink-dark);
+}
+
+/* no celular, os ajustes menos óbvios ficam guardados; no resto, abertos */
+.feel-more summary {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    font-size: var(--t5);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    cursor: pointer;
+}
+
+@media (min-width: 760px) {
+    .js .feel-more summary {
+        display: none;
+    }
+}
+
+/* ============================================================= ENSINO == */
+.ensino {
+    grid-auto-rows: minmax(clamp(210px, 18vw, 270px), auto);
+}
+
+.ensino-head {
+    grid-column: 1 / span 6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--accent);
+    color: var(--ink-dark);
+}
+
+.ensino-head p {
+    max-width: 46ch;
+}
+
+.ensino-head .btn {
+    margin-top: auto;
+}
+
+.ensino-place {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ensino-place p {
+    color: var(--ink-soft);
+    line-height: 1.5;
+}
+
+.ensino-photo {
+    grid-column: span 3;
+}
+
+.ensino-figure {
+    grid-column: span 3;
+    line-height: 1.45;
+    background: var(--royal);
+}
+
+.ensino-figure b {
+    display: block;
+    margin-bottom: 10px;
+    font: 700 var(--t2)/0.85 var(--display);
+    letter-spacing: -0.04em;
+}
+
+.ensino-figure--alt {
+    background: var(--navy);
+}
+
+/* ============================================================== CURSO == */
+.section--curso {
+    background: var(--pale);
+    color: var(--ink-dark);
+    padding: clamp(48px, 6vw, 96px) var(--m);
+}
+
+.curso-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--g);
+    align-items: start;
+}
+
+.curso-ementa {
+    grid-column: 1 / span 6;
+    container-type: inline-size;
+}
+
+/* "Curso" preenche a coluna de ponta a ponta */
+.giant--fit {
+    font-size: 33cqw;
+    line-height: 0.8;
+    letter-spacing: -0.045em;
+    margin-left: -0.04em;
+}
+
+.bars {
+    display: grid;
+    gap: 6px;
+    margin-top: 20px;
+}
+
+.bar {
+    background: var(--pale-2);
+}
+
+.bar summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 56px;
+    padding: 0 18px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s;
+}
+
+.bar summary::-webkit-details-marker {
+    display: none;
+}
+
+.bar summary:hover {
+    background: var(--sky);
+}
+
+.bar summary span {
+    flex: 1;
+}
+
+.bar summary i {
+    font-style: normal;
+    font-size: var(--t5);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.bar summary::after {
+    content: "+";
+    width: 1ch;
+    font: 500 26px/1 var(--display);
+    text-align: center;
+    transition: transform 0.25s var(--ease);
+}
+
+.bar[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.bar summary:focus-visible {
+    outline-color: var(--royal);
+    outline-offset: -3px;
+}
+
+.bar ol {
+    display: grid;
+    gap: 14px;
+    padding: 6px 18px 20px;
+}
+
+.bar li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.bar li em {
+    font-style: normal;
+    font-size: var(--t5);
+    font-weight: 600;
+    color: var(--royal);
+}
+
+.bar li span {
+    margin-left: auto;
+    font-size: var(--t5);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.curso-info {
+    grid-column: 7 / span 6;
+    display: grid;
+    gap: var(--g);
+}
+
+.curso-cover {
+    aspect-ratio: 16 / 9;
+}
+
+.curso-card {
+    display: grid;
+    gap: 18px;
+    background: var(--pale-2);
+    color: var(--ink-dark);
+}
+
+.curso-facts {
+    display: grid;
+    gap: 8px;
+}
+
+.curso-facts div {
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    gap: 12px;
+}
+
+.curso-facts dt {
+    font-size: var(--t5);
+    font-weight: 650;
+    padding-top: 3px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    margin-top: 6px;
+}
+
+.section--curso .text-link:hover {
+    text-decoration-color: var(--royal);
+}
+
+.section--curso :focus-visible {
+    outline-color: var(--royal);
+}
+
+/* =========================================================== SERVIÇOS == */
+.servicos {
+    grid-template-rows: repeat(8, minmax(clamp(76px, 6.6vw, 96px), auto));
+    grid-template-areas:
+        "h h h h h h p p p p p p"
+        "h h h h h h p p p p p p"
+        "h h h h h h p p p p p p"
+        "l l l l l l p p p p p p"
+        "l l l l l l p p p p p p"
+        "l l l l l l f f f g g g"
+        "l l l l l l f f f g g g"
+        "l l l l l l f f f g g g";
+}
+
+.serv-head {
+    grid-area: h;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.serv-head p {
+    max-width: 44ch;
+}
+
+.serv-photo {
+    grid-area: p;
+}
+
+.serv-list {
+    grid-area: l;
+    display: grid;
+    grid-auto-rows: 1fr;
+    padding: 0;
+    background: var(--navy);
+}
+
+.serv-list a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    height: 100%;
+    padding: 14px var(--pad);
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.serv-list a:hover {
+    background: var(--royal);
+}
+
+.serv-list b {
+    font: 600 var(--t3)/1.1 var(--display);
+    letter-spacing: -0.02em;
+}
+
+.serv-list span {
+    color: var(--ink-soft);
+}
+
+.serv-list a:hover span {
+    color: var(--ink);
+}
+
+.serv-figure {
+    grid-area: f;
+    background: var(--sky);
+    color: var(--ink-dark);
+}
+
+.serv-figure b {
+    display: block;
+    margin-bottom: 8px;
+    font: 700 var(--t2)/0.85 var(--display);
+    letter-spacing: -0.04em;
+}
+
+.serv-go {
+    grid-area: g;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--ink-dark);
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.serv-go .arrow,
+.foot-go .arrow {
+    position: absolute;
+    right: var(--pad);
+    bottom: var(--pad);
+}
+
+.serv-go:hover,
+.foot-go:hover {
+    background: var(--ink);
+}
+
+.serv-go:hover .arrow,
+.foot-go:hover .arrow {
+    transform: translate(4px, -4px);
+}
+
+/* ============================================================= EQUIPE == */
+.equipe {
+    padding-inline: var(--m);
+}
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px var(--g);
+    margin-top: 40px;
+}
+
+.member-photo {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--pale);
+}
+
+.member:nth-child(2) .member-photo {
+    background: var(--sky);
+}
+
+.member:nth-child(3) .member-photo {
+    background: var(--accent);
+}
+
+.member:nth-child(4) .member-photo {
+    background: var(--blue);
+}
+
+/* retratos diferentes viram um conjunto: cinza, contraste e o tom da peça */
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
+    transition: transform 0.6s var(--ease);
+}
+
+.member:hover .member-photo img {
+    transform: scale(1.03);
+}
+
+.member-name {
+    margin-top: 14px;
+    font: 600 var(--t4)/1.3 var(--text);
+}
+
+.member-role {
+    font-weight: 600;
+    color: var(--accent);
+    font-size: var(--t5);
+}
+
+.member p:not(.member-role) {
+    margin-top: 6px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.member .text-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: var(--t5);
+}
+
+/* ============================================================ CONTATO == */
+.contato {
+    background: var(--royal);
+    padding-bottom: clamp(48px, 6vw, 88px);
+    overflow: hidden;
+}
+
+.strip {
+    padding-top: 48px;
+    overflow: hidden;
+}
+
+.strip-track {
+    display: flex;
+    gap: var(--g);
+    width: max-content;
+    animation: passa 90s linear infinite;
+}
+
+.strip:hover .strip-track {
+    animation-play-state: paused;
+}
+
+.strip img {
+    height: 150px;
+    width: auto;
+    background: var(--royal-2);
+}
+
+.contato-body {
+    padding-inline: var(--m);
+    margin-top: 72px;
+}
+
+.giant--contato {
+    text-transform: none;
+    line-height: 0.95;
+}
+
+.pedido {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--g);
+    margin-top: 40px;
+}
+
+.pedido-cell {
+    min-height: 96px;
+    border: 0;
+    font: 600 var(--t4)/1.2 var(--text);
+}
+
+.pedido-cell--select {
+    grid-column: span 2;
+    position: relative;
+    display: grid;
+    background: var(--royal-2);
+    transition: background-color 0.2s;
+}
+
+.pedido-cell--select:focus-within,
+.pedido-cell--select:hover {
+    background: #2a62cf;
+}
+
+.pedido-cell--select::after {
+    content: "";
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    border-right: 3px solid currentColor;
+    border-bottom: 3px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
+.pedido select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 100%;
+    padding: 0 64px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    text-align: center;
+    text-align-last: center;
+    cursor: pointer;
+}
+
+.pedido select:focus-visible {
+    outline-color: var(--ink);
+    outline-offset: -6px;
+}
+
+.pedido option {
+    background: var(--ground);
+    color: var(--ink);
+}
+
+.pedido-cell--go {
+    background: var(--ink);
+    color: var(--ink-dark);
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s var(--ease);
+}
+
+.pedido-cell--go:hover {
+    background: var(--accent);
+}
+
+.pedido-cell--go:active {
+    transform: translateY(2px);
+}
+
+.pedido-cell--go:focus-visible {
+    outline-color: var(--accent);
+}
+
+.pedido-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 32px;
+    margin-top: 14px;
+    font-size: var(--t5);
+}
+
+.pedido-notes a {
+    font-weight: 600;
+}
+
+/* ============================================================= RODAPÉ == */
+.footer {
+    margin-top: var(--g);
+    padding-bottom: var(--m);
+    grid-template-rows: 220px 320px;
+}
+
+.foot-statement {
+    grid-column: 1 / span 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.foot-statement p {
+    font: 500 var(--t3)/1.15 var(--display);
+    letter-spacing: -0.015em;
+    max-width: 18ch;
+}
+
+.foot-statement small {
+    font-size: var(--t5);
+    color: var(--ink-soft);
+}
+
+.foot-nav {
+    grid-column: 5 / span 3;
+}
+
+.foot-redes {
+    grid-column: 8 / span 2;
+}
+
+.foot-nav li + li,
+.foot-redes li + li {
+    margin-top: 6px;
+}
+
+.foot-nav a,
+.foot-redes a {
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.foot-nav a:hover,
+.foot-redes a:hover,
+.foot-mail a:hover {
+    color: var(--accent);
+}
+
+.foot-mail {
+    grid-column: 10 / span 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.foot-mail p {
+    color: var(--ink-soft);
+}
+
+.foot-mail a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    transition: color 0.2s;
+}
+
+.foot-mark {
+    grid-column: 1 / span 8;
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(12px, 2vw, 32px);
+    background: var(--ink);
+    color: var(--ink-dark);
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+.foot-mark img {
+    width: 13cqw;
+    flex: none;
+}
+
+.foot-word {
+    font: 700 10.4cqw/0.82 var(--display);
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+}
+
+.foot-go {
+    grid-column: 9 / span 4;
+    position: relative;
+    background: var(--accent);
+    color: var(--ink-dark);
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+/* ========================================================== ENTRADAS == */
+/* Só esconde depois que o home.js confirmou que vai mostrar: se o script
+   falhar, nada fica invisível. */
+.reveal-ready .rise {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    transition-delay: calc(var(--i, 0) * 65ms);
+}
+
+.reveal-ready .rise.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* ========================================================= TABLET ==== */
+@media (max-width: 1099px) {
+    .hero {
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
+        height: auto;
+    }
+
+    .tile--link {
+        flex-direction: column;
+        gap: 2px;
+        padding-block: 14px;
+    }
+
+    .hero-left {
+        grid-column: 1 / span 3;
+    }
+
+    .hero-centre {
+        grid-column: 4 / -1;
+        min-height: 520px;
+    }
+
+    /* duas fileiras desiguais: duas peças largas em cima, três embaixo */
+    .hero-rail {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows: auto;
+    }
+
+    .rail--1,
+    .rail--2 {
+        grid-column: span 3;
+    }
+
+    .rail--3,
+    .rail--4,
+    .rail-action {
+        grid-column: span 2;
+    }
+
+    .rail--go {
+        min-height: 88px;
+    }
+
+    .feel {
+        grid-template-rows: none;
+    }
+
+    .feel-copy {
+        grid-column: 1 / -1;
+    }
+
+    .feel-copy .text-link {
+        margin-top: 4px;
+    }
+
+    .feel-panel {
+        grid-column: 1 / -1;
+        min-height: 520px;
+    }
+
+    .ensino-head {
+        grid-column: 1 / -1;
+    }
+
+    .ensino-place {
+        grid-column: span 6;
+    }
+
+    /* fotos e números em larguras alternadas, para não virar grade */
+    .ensino-photo {
+        grid-column: span 7;
+    }
+
+    .ensino-figure {
+        grid-column: span 5;
+    }
+
+    .ensino-figure--alt {
+        order: 1;
+    }
+
+    .curso-ementa,
+    .curso-info {
+        grid-column: 1 / -1;
+    }
+
+    .curso-info {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+
+    .servicos {
+        grid-template-rows: none;
+        grid-auto-rows: auto;
+        grid-template-areas:
+            "h h h h h h h h h h h h"
+            "p p p p p p p p p p p p"
+            "l l l l l l l l l l l l"
+            "f f f f f f g g g g g g";
+    }
+
+    .serv-photo {
+        aspect-ratio: 16 / 9;
+    }
+
+    .serv-list {
+        grid-auto-rows: auto;
+    }
+
+    .serv-list a {
+        padding-block: 22px;
+    }
+
+    .serv-figure,
+    .serv-go {
+        min-height: 240px;
+    }
+
+    .footer {
+        grid-template-rows: auto;
+    }
+
+    .foot-statement {
+        grid-column: 1 / span 6;
+    }
+
+    .foot-nav {
+        grid-column: 7 / span 3;
+    }
+
+    .foot-redes {
+        grid-column: 10 / span 3;
+    }
+
+    .foot-mail {
+        grid-column: 1 / -1;
+    }
+
+    .foot-mark {
+        grid-column: 1 / -1;
+        min-height: 240px;
+    }
+
+    .foot-go {
+        grid-column: 1 / -1;
+        min-height: 200px;
+    }
+}
+
+/* =========================================================== CELULAR === */
+@media (max-width: 759px) {
+    .board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        grid-template-rows: none;
+    }
+
+    .hero > *,
+    .feel > *,
+    .ensino-head,
+    .footer > * {
+        grid-column: 1 / -1;
+    }
+
+    .hero-links {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tile--link {
+        min-height: 56px;
+    }
+
+    .hero-centre {
+        order: 2;
+        min-height: 0;
+    }
+
+    .hero-stage {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+    }
+
+    .hero-left {
+        order: 3;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: none;
+    }
+
+    .hero-photo {
+        aspect-ratio: 3 / 4;
+    }
+
+    .hero-rail {
+        order: 4;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rail-action {
+        grid-column: 1 / -1;
+    }
+
+    .rail--go {
+        min-height: 72px;
+    }
+
+    /* no celular a parede vira lista: miniatura ao lado do texto */
+    .wall-row {
+        flex-direction: column;
+    }
+
+    .game {
+        flex: none;
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: stretch;
+    }
+
+    .game img,
+    .game--text .game-card {
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        min-height: 128px;
+        aspect-ratio: auto;
+    }
+
+    .game--text .game-card {
+        align-content: center;
+        padding: 12px;
+    }
+
+    .game-cap {
+        grid-template-columns: 1fr;
+        padding: 12px 12px 14px;
+    }
+
+    .feel-panel {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .feel-stage {
+        display: grid;
+        min-height: 0;
+    }
+
+    .feel-canvas {
+        position: relative;
+        inset: auto;
+        aspect-ratio: 4 / 3;
+        height: auto;
+    }
+
+    .feel-pad {
+        position: static;
+        padding: 8px;
+        background: var(--tile-2);
+    }
+
+    .feel-controls {
+        padding: 16px;
+    }
+
+    .knob {
+        min-height: 52px;
+    }
+
+    .ensino-place {
+        grid-column: 1 / -1;
+    }
+
+    .ensino-photo,
+    .ensino-figure {
+        grid-column: span 1;
+    }
+
+    .ensino-photo {
+        aspect-ratio: 3 / 4;
+    }
+
+    .curso-info {
+        grid-template-columns: 1fr;
+    }
+
+    .curso-facts div {
+        grid-template-columns: 6.2em minmax(0, 1fr);
+    }
+
+    .servicos {
+        grid-template-areas:
+            "h h"
+            "p p"
+            "f g"
+            "l l";
+    }
+
+    .serv-figure,
+    .serv-go {
+        min-height: 200px;
+    }
+
+    .serv-go .arrow,
+    .foot-go .arrow {
+        width: 36px;
+        height: 36px;
+    }
+
+    .team {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px var(--g);
+    }
+
+    .strip {
+        padding-top: 32px;
+    }
+
+    .strip img {
+        height: 110px;
+    }
+
+    .contato-body {
+        margin-top: 48px;
+    }
+
+    .pedido {
+        grid-template-columns: 1fr;
+    }
+
+    .pedido-cell--select {
+        grid-column: auto;
+    }
+
+    .pedido-cell {
+        min-height: 64px;
+    }
+
+    .foot-nav,
+    .foot-redes {
+        grid-column: span 1;
+    }
+
+    .foot-mark {
+        order: -2;
+        min-height: 160px;
+    }
+
+    .foot-go {
+        order: -1;
+        min-height: 150px;
+    }
+}
+
+/* ======================================================= MOVIMENTO ==== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .marquee-track,
+    .strip-track {
+        animation: none;
+    }
+
+    .strip {
+        overflow-x: auto;
+    }
+
+    .reveal-ready .rise {
+        transform: none;
+        transition: opacity 0.4s linear;
+    }
+}
+
+/* modo leve: sem as faixas andando */
+.lite .marquee-track,
+.lite .strip-track {
+    animation: none;
+}
+
+.lite .strip {
+    overflow-x: auto;
+}
