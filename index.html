@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#05090f">
     <title>ScorpionBits — Estúdio que cria jogos e ensina a criar jogos</title>
     <meta name="description"
-        content="Estúdio de jogos de Araraquara. Jogue de graça no navegador, aprenda Godot no curso AstroDash ou contrate o estúdio para o seu jogo.">
+        content="A ScorpionBits é um estúdio que cria jogos e ensina a criar jogos. Jogue de graça, contrate o estúdio para o seu jogo ou aprenda Godot nos nossos cursos.">
     <link rel="canonical" href="https://scorpionbits.com/">
 
     <meta property="og:type" content="website">
@@ -33,12 +33,6 @@
         "image": "https://scorpionbits.com/assets/og-cover.png",
         "description": "Estúdio que cria jogos e ensina a criar jogos.",
         "email": "scorpionbits.contato@gmail.com",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Araraquara",
-            "addressRegion": "SP",
-            "addressCountry": "BR"
-        },
         "sameAs": [
             "https://github.com/scorpion-bits",
             "https://instagram.com/scorpionbits_",
@@ -54,12 +48,12 @@
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/grotesk-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
     <link rel="preload" as="image" href="assets/logo-poster.webp" type="image/webp">
-    <link rel="stylesheet" href="css/home.css?v=1">
+    <link rel="stylesheet" href="css/style.css?v=98">
     <script>
         /* Modo leve: decidido antes da primeira pintura. Níveis: 1 = sem os
            efeitos decorativos; 2 = também sem o vídeo do mascote. Vem de
-           (a) decisão guardada por 14 dias pelo detector de lentidão das
-           outras páginas, (b) máquina com 2 núcleos ou 2 GB, (c) economia de
+           (a) decisão guardada por 14 dias pelo detector de lentidão em
+           js/main.js, (b) máquina com 2 núcleos ou 2 GB, (c) economia de
            dados, (d) ?leve=0|1|2 para forçar — 0 desliga e apaga o guardado. */
         (function () {
             var d = document.documentElement, n = 0;
@@ -90,547 +84,1146 @@
 <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- =================================================================
-         A home é um quadro de peças: cada bit do escorpião vira uma peça,
-         e cada peça carrega uma coisa verdadeira do estúdio. Mesma grade de
-         12 colunas, 8px entre as peças e as mesmas margens do começo ao fim.
-         ================================================================= -->
-
-    <header class="board hero" id="topo">
-        <div class="tile tile--band">
-            <h1 class="name">ScorpionBits</h1>
+    <div class="backdrop" aria-hidden="true">
+        <div class="backdrop-grid"></div>
+        <div class="backdrop-grid backdrop-grid--perto"></div>
+        <div class="backdrop-stars backdrop-stars--far"></div>
+        <div class="backdrop-stars"></div>
+        <div class="backdrop-cubes">
+        <svg class="orbit-mini" style="top:9vh;left:3%;--s:320px;--o:.34" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor"
+                    stroke-width="1" opacity="0.3" stroke-dasharray="1 8" stroke-linecap="round"/>
+            <g class="orbit-spin" style="--dur:58s">
+                <circle cx="100" cy="100" r="46" fill="none" stroke="currentColor"
+                        stroke-width="1" opacity="0.45"/>
+                <use href="#orb-cube" transform="translate(68.5 133.5) scale(0.8)"/>
+                <circle cx="110.5" cy="55.2" r="2.4" fill="currentColor" opacity="0.6"/>
+            </g>
+            <g class="orbit-spin" style="--dur:26s" data-rev>
+                <circle cx="100" cy="100" r="20" fill="none" stroke="currentColor"
+                        stroke-width="1" opacity="0.28" stroke-dasharray="14 8"/>
+                <use href="#orb-cube" transform="translate(84.1 87.8) scale(0.6)"/>
+            </g>
+        </svg>
+        <svg class="orbit-mini" style="top:34vh;right:2%;--s:240px;--o:.26" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor"
+                    stroke-width="1" opacity="0.3" stroke-dasharray="1 8" stroke-linecap="round"/>
+            <g class="orbit-spin" style="--dur:46s">
+                <circle cx="100" cy="100" r="46" fill="none" stroke="currentColor"
+                        stroke-width="1" opacity="0.45"/>
+                <use href="#orb-cube" transform="translate(116.1 143.1) scale(0.8)"/>
+                <circle cx="64.5" cy="70.7" r="2.4" fill="currentColor" opacity="0.6"/>
+            </g>
+            <g class="orbit-spin" style="--dur:26s" data-rev>
+                <circle cx="100" cy="100" r="24" fill="none" stroke="currentColor"
+                        stroke-width="1" opacity="0.28" stroke-dasharray="14 8"/>
+                <use href="#orb-cube" transform="translate(123.1 106.5) scale(0.6)"/>
+            </g>
+        </svg>
+        <svg class="orbit-mini" style="top:62vh;left:7%;--s:265px;--o:.3" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor"
+                    stroke-width="1" opacity="0.3" stroke-dasharray="1 8" stroke-linecap="round"/>
+            <g class="orbit-spin" style="--dur:58s">
+                <circle cx="100" cy="100" r="46" fill="none" stroke="currentColor"
+                        stroke-width="1" opacity="0.45"/>
+                <use href="#orb-cube" transform="translate(144.8 110.4) scale(0.8)"/>
+                <circle cx="56.0" cy="113.4" r="2.4" fill="currentColor" opacity="0.6"/>
+            </g>
+            <g class="orbit-spin" style="--dur:50s" data-rev>
+                <circle cx="100" cy="100" r="30" fill="none" stroke="currentColor"
+                        stroke-width="1" opacity="0.28" stroke-dasharray="14 8"/>
+                <use href="#orb-cube" transform="translate(125.6 84.4) scale(0.6)"/>
+            </g>
+        </svg>
+        <svg class="orbit-mini" style="top:80vh;right:11%;--s:350px;--o:.24" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor"
+                    stroke-width="1" opacity="0.3" stroke-dasharray="1 8" stroke-linecap="round"/>
+            <g class="orbit-spin" style="--dur:58s">
+                <circle cx="100" cy="100" r="46" fill="none" stroke="currentColor"
+                        stroke-width="1" opacity="0.45"/>
+                <use href="#orb-cube" transform="translate(69.6 65.5) scale(0.8)"/>
+                <circle cx="143.6" cy="114.7" r="2.4" fill="currentColor" opacity="0.6"/>
+            </g>
+            <g class="orbit-spin" style="--dur:38s" data-rev>
+                <circle cx="100" cy="100" r="24" fill="none" stroke="currentColor"
+                        stroke-width="1" opacity="0.28" stroke-dasharray="14 8"/>
+                <use href="#orb-cube" transform="translate(76.2 103.1) scale(0.6)"/>
+            </g>
+        </svg>
+        <svg class="orbit-mini" style="top:20vh;right:26%;--s:200px;--o:.2" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor"
+                    stroke-width="1" opacity="0.3" stroke-dasharray="1 8" stroke-linecap="round"/>
+            <g class="orbit-spin" style="--dur:58s">
+                <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor"
+                        stroke-width="1" opacity="0.45"/>
+                <use href="#orb-cube" transform="translate(138.7 41.7) scale(0.8)"/>
+                <circle cx="95.6" cy="169.9" r="2.4" fill="currentColor" opacity="0.6"/>
+            </g>
+            <g class="orbit-spin" style="--dur:26s" data-rev>
+                <circle cx="100" cy="100" r="48" fill="none" stroke="currentColor"
+                        stroke-width="1" opacity="0.28" stroke-dasharray="14 8"/>
+                <use href="#orb-cube" transform="translate(138.6 71.5) scale(0.6)"/>
+            </g>
+        </svg>
+        <svg class="orbit-mini" style="top:52vh;left:38%;--s:225px;--o:.16" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <circle cx="100" cy="100" r="72" fill="none" stroke="currentColor"
+                    stroke-width="1" opacity="0.3" stroke-dasharray="1 8" stroke-linecap="round"/>
+            <g class="orbit-spin" style="--dur:46s">
+                <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor"
+                        stroke-width="1" opacity="0.45"/>
+                <use href="#orb-cube" transform="translate(44.4 116.6) scale(0.8)"/>
+                <circle cx="139.8" cy="57.8" r="2.4" fill="currentColor" opacity="0.6"/>
+            </g>
+            <g class="orbit-spin" style="--dur:50s" data-rev>
+                <circle cx="100" cy="100" r="42" fill="none" stroke="currentColor"
+                        stroke-width="1" opacity="0.28" stroke-dasharray="14 8"/>
+                <use href="#orb-cube" transform="translate(76.7 135.0) scale(0.6)"/>
+            </g>
+        </svg>
         </div>
+        <div class="backdrop-mist"></div>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
-        <nav class="hero-links" aria-label="Nesta página">
-            <a class="tile tile--link" href="#jogos">Jogos <span>5 no ar</span></a>
-            <a class="tile tile--link" href="#curso">Curso <span>25 aulas</span></a>
-            <a class="tile tile--link" href="#servicos">Serviços <span>4 tipos</span></a>
-            <a class="tile tile--link" href="#equipe">Equipe <span>4 sócios</span></a>
-        </nav>
+    <!-- Sprite de ícones inline: zero requisições, zero CDN.
+         Marcas de simple-icons (CC0) e Font Awesome Free (CC BY 4.0). -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="i-mail" viewBox="0 0 24 24">
+                <rect x="3" y="5.5" width="18" height="13" rx="2" />
+                <path d="m4 7 8 5.5L20 7" />
+            </symbol>
+            <symbol id="i-arrow-right" viewBox="0 0 24 24">
+                <path d="M4.5 12h14M12.5 6l6 6-6 6" />
+            </symbol>
+            <symbol id="i-arrow-left" viewBox="0 0 24 24">
+                <path d="M19.5 12h-14M11.5 18l-6-6 6-6" />
+            </symbol>
+            <symbol id="i-arrow-down" viewBox="0 0 24 24">
+                <path d="M12 4.5v14M6 12.5l6 6 6-6" />
+            </symbol>
+            <symbol id="i-external" viewBox="0 0 24 24">
+                <path d="M14 4h6v6M20 4 11 13" />
+                <path d="M19 14.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4.5" />
+            </symbol>
+            <symbol id="i-menu" viewBox="0 0 24 24">
+                <path d="M4 8h16M4 16h16" />
+            </symbol>
+            <symbol id="i-close" viewBox="0 0 24 24">
+                <path d="m6 6 12 12M18 6 6 18" />
+            </symbol>
+            <symbol id="i-code" viewBox="0 0 24 24">
+                <path d="m9 8-4.5 4L9 16M15 8l4.5 4L15 16" />
+            </symbol>
+            <symbol id="i-music" viewBox="0 0 24 24">
+                <path d="M9 18V5.5l11-2V16" />
+                <circle cx="6.5" cy="18" r="2.5" />
+                <circle cx="17.5" cy="16" r="2.5" />
+            </symbol>
+            <symbol id="i-github" viewBox="0 0 24 24">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+            </symbol>
+            <symbol id="i-instagram" viewBox="0 0 24 24">
+                <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" />
+            </symbol>
+            <symbol id="i-linkedin" viewBox="0 0 448 512">
+                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z" />
+            </symbol>
+            <symbol id="i-itch" viewBox="0 0 24 24">
+                <path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z" />
+            </symbol>
+            <symbol id="i-godot" viewBox="0 0 24 24">
+                <path d="M9.5598.683c-1.096.244-2.1812.5831-3.1983 1.0951.023.8981.081 1.7582.199 2.6323-.395.253-.81.47-1.178.766-.375.288-.7581.564-1.0971.9011-.6781-.448-1.3962-.869-2.1352-1.2411C1.3532 5.6934.608 6.6186 0 7.6546c.458.7411.936 1.4352 1.4521 2.0942h.014v6.3565c.012 0 .023 0 .035.003l3.8963.376c.204.02.364.184.378.3891l.12 1.7201 3.3994.242.234-1.587c.03-.206.207-.358.415-.358h4.1114c.208 0 .385.152.415.358l.234 1.587 3.3993-.242.12-1.72a.4196.4196 0 01.378-.3891l3.8954-.376c.012 0 .023-.003.035-.003v-.5071h.002V9.7498h.014c.516-.659.994-1.3531 1.4521-2.0942-.608-1.036-1.3541-1.9611-2.1512-2.8192-.739.372-1.4571.793-2.1352 1.2411-.339-.337-.721-.613-1.096-.901-.369-.296-.7841-.5131-1.1781-.7661.117-.8741.175-1.7342.199-2.6323-1.0171-.512-2.1012-.851-3.1983-1.095-.438.736-.838 1.533-1.1871 2.3121-.414-.069-.829-.094-1.2461-.099h-.016c-.417.005-.832.03-1.2461.099-.349-.779-.749-1.576-1.1881-2.3121l.001-.001zM6.4765 9.9889c1.2971 0 2.3492 1.0511 2.3492 2.3482s-1.052 2.3482-2.3492 2.3482c-1.296 0-2.3482-1.051-2.3482-2.3482 0-1.297 1.0511-2.3482 2.3482-2.3482zm11.049 0c1.296 0 2.3482 1.0511 2.3482 2.3482s-1.0511 2.3482-2.3482 2.3482-2.3492-1.051-2.3492-2.3482c0-1.297 1.051-2.3482 2.3492-2.3482zm-10.824.9301c-.861 0-1.559.698-1.559 1.5591s.698 1.5582 1.559 1.5582c.8611 0 1.5592-.698 1.5592-1.5582 0-.86-.697-1.559-1.5591-1.559zm10.598 0c-.8611 0-1.5582.698-1.5582 1.5591s.697 1.5582 1.5581 1.5582c.8611 0 1.5592-.698 1.5592-1.5582 0-.86-.697-1.559-1.5592-1.559zm-5.2985.453c.417 0 .757.308.757.6871v2.1622c0 .379-.339.687-.757.687s-.756-.308-.756-.687V12.059c0-.379.339-.687.756-.687zM1.4601 16.9464c.002.377.006.789.006.871 0 3.7014 4.6944 5.4795 10.5269 5.5005h.014c5.8325-.02 10.5259-1.7991 10.5259-5.5004 0-.084.005-.495.007-.871l-3.5023.338-.121 1.729a.421.421 0 01-.389.3901l-4.1814.296a.4203.4203 0 01-.415-.358l-.238-1.6141h-3.3863l-.238 1.6141a.4192.4192 0 01-.4451.357l-4.1513-.296c-.208-.015-.375-.181-.389-.389l-.12-1.7292-3.5044-.337z" />
+            </symbol>
+            <symbol id="i-aseprite" viewBox="0 0 24 24">
+                <path d="M8 0v4H4v4H0v16h16v-4h4v-4h4V0Zm4 8h4v4h-4v4H8v-4h4Z" />
+            </symbol>
 
-        <div class="hero-left">
-            <figure class="tile tile--photo hero-photo">
-                <img src="assets/gamelab/aula-pixel-art.webp" width="800" height="1421" fetchpriority="high"
-                    alt="Aula de pixel art do GameLab no SESC Araraquara: a turma desenha nos notebooks enquanto a espada é projetada na parede.">
-            </figure>
-            <ul class="tile hero-facts" aria-label="O estúdio em números">
-                <li><b>4</b> sócios</li>
-                <li><b>5</b> jogos no ar</li>
-                <li><b>3</b> em produção</li>
-                <li><b>45h</b> de aula no SESC</li>
-                <li>Desde maio de 2026</li>
-            </ul>
-        </div>
+            <!-- Fusão gosmenta (metaball) dos botões.
 
-        <div class="hero-centre">
-            <div class="tile hero-stage">
-                <img class="mascot" src="assets/logo-poster.webp" width="456" height="530" fetchpriority="high"
-                    alt="Mascote da ScorpionBits: um escorpião montado com cubos isométricos azuis.">
-                <video class="mascot mascot--anim" data-anim="assets/logo-anim.webm?v=2" poster="assets/logo-poster.webp"
-                    width="456" height="530" muted loop playsinline preload="none" aria-hidden="true"
-                    disablepictureinpicture disableremoteplayback></video>
-                <!-- Sem JS, leva ao jogo em jogos.html; com JS, o jogo abre aqui
-                     mesmo, por cima da página. É o jogo escondido no escorpião. -->
-                <a class="hero-play" href="jogos.html#rabo-de-cubos" data-game-open
-                    aria-label="Jogar Rabo de Cubos, um jogo escondido no escorpião"></a>
+                 Trocou o `feDisplacementMap`, que era a técnica anterior e
+                 NÃO tinha conserto: ele reamostra por vizinho mais próximo
+                 — copia o pixel de origem por deslocamento inteiro — e ao
+                 fazer isso joga fora o antisserrilhado que a borda tinha.
+                 Não existe atributo para pedir amostragem suave. Suavizar
+                 o campo de ruído reduziu o degrau mas não eliminou, e
+                 borrar a imagem depois só trocou escadinha por borrão.
+
+                 Aqui nada é reamostrado. Duas formas vetoriais (a pílula
+                 do botão e uma bola que segue o cursor) são borradas
+                 juntas e a matriz devolve o alfa ao contraste. Onde as
+                 duas quase se encostam, os borrões somam e passam do
+                 limiar — então elas se fundem por uma ponte curva, como
+                 gota. A borda final é uma rampa de alfa contínua, ou seja,
+                 antisserrilhada por construção.
+
+                 Também é o que o Milan pediu: a bola EXPANDE o botão para
+                 fora, em vez de amassar o que já existe.
+
+                 O 20/-10 da última linha é o contraste do alfa: multiplica
+                 por 20 e desloca -10, então o limiar cai em 0.5. Valor
+                 maior deixa a borda mais dura e volta a serrilhar; menor
+                 deixa a forma derretida demais. -->
+            <filter id="goo" x="-50%" y="-160%" width="200%" height="420%"
+                    color-interpolation-filters="sRGB">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="borrado"/>
+                <feColorMatrix in="borrado" type="matrix"
+                               values="1 0 0 0 0
+                                       0 1 0 0 0
+                                       0 0 1 0 0
+                                       0 0 0 20 -10"/>
+            </filter>
+        </defs>
+    </svg>
+
+    <span data-dock-sentinel aria-hidden="true"></span>
+
+    <header class="dock">
+        <div class="dock-inner">
+            <a href="#topo" class="dock-brand">
+                <img src="assets/logo-glyph.png" width="25" height="28" alt="">
+                <span>Scorpion<em>Bits</em></span>
+            </a>
+
+            <div class="dock-panel" id="dock-panel">
+                <nav class="dock-nav" aria-label="Principal">
+                    <a class="dock-link" href="jogos.html">Jogos</a>
+                    <a class="dock-link" href="servicos.html">Serviços</a>
+                    <a class="dock-link" href="#curso">Cursos</a>
+                    <a class="dock-link" href="sobre.html">Sobre</a>
+                    <a class="dock-link" href="contato.html">Contato</a>
+                </nav>
+
+                <div class="dock-social">
+                    <a class="icon-btn" data-brand="github" href="https://github.com/scorpion-bits" target="_blank"
+                        rel="noopener" aria-label="GitHub">
+                        <svg class="icon icon--brand">
+                            <use href="#i-github" />
+                        </svg>
+                    </a>
+                    <a class="icon-btn" data-brand="instagram" href="https://instagram.com/scorpionbits_"
+                        target="_blank" rel="noopener" aria-label="Instagram">
+                        <svg class="icon icon--brand">
+                            <use href="#i-instagram" />
+                        </svg>
+                    </a>
+                    <a class="icon-btn" data-brand="linkedin" href="https://www.linkedin.com/company/scorpionbits"
+                        target="_blank" rel="noopener" aria-label="LinkedIn">
+                        <svg class="icon icon--brand">
+                            <use href="#i-linkedin" />
+                        </svg>
+                    </a>
+                    <a class="icon-btn" data-brand="itch" href="https://scorpionbits.itch.io/" target="_blank"
+                        rel="noopener" aria-label="itch.io">
+                        <svg class="icon icon--brand">
+                            <use href="#i-itch" />
+                        </svg>
+                    </a>
+                </div>
+
+                <a class="btn btn--solid btn--sm dock-cta" href="solicitar.html">Solicitar serviço</a>
             </div>
-            <p class="tile hero-statement">Criamos jogos e ensinamos a criar jogos, em Araraquara.</p>
-        </div>
 
-        <ul class="hero-rail" aria-label="Para quem">
-            <li class="tile rail rail--1"><b>Para jogar</b> 5 jogos grátis, 3 no navegador</li>
-            <li class="tile rail rail--2"><b>Para aprender</b> Curso de Godot a R$&nbsp;24,90</li>
-            <li class="tile rail rail--3"><b>Para escolas</b> Oficinas e game jams</li>
-            <li class="tile rail rail--4"><b>Para empresas</b> Jogos sob medida</li>
-            <li class="rail-action"><a class="tile rail rail--go" href="solicitar.html">Solicitar serviço</a></li>
-        </ul>
+            <button class="dock-toggle" data-dock-toggle aria-label="Abrir menu" aria-expanded="false"
+                aria-controls="dock-panel">
+                <svg class="icon icon--lg">
+                    <use href="#i-menu" />
+                </svg>
+            </button>
+        </div>
     </header>
 
     <main id="conteudo">
 
-        <!-- Faixa que passa: o lema antigo da home, agora em movimento -->
-        <div class="marquee" aria-hidden="true">
-            <div class="marquee-track">
-                <span>Ideias que viram jogo</span><span>Ideias que viram jogo</span>
-                <span>Ideias que viram jogo</span><span>Ideias que viram jogo</span>
+        <!-- =============================================================
+             HERO — tipografia gigante em camadas com o mascote no meio
+             ============================================================= -->
+        <section class="wrap hero" id="topo">
+            <nav class="hero-rail hero-rail--l" aria-label="Seções">
+                <a href="#topo" class="is-on" aria-label="Seção 01: início">01</a>
+                <a href="#caminhos" aria-label="Seção 02: por onde começar">02</a>
+                <a href="#jogos" aria-label="Seção 03: jogos">03</a>
+                <a href="#servicos" aria-label="Seção 04: serviços">04</a>
+                <a href="#curso" aria-label="Seção 05: cursos">05</a>
+                <a href="#equipe" aria-label="Seção 06: equipe">06</a>
+            </nav>
+
+            <div class="hero-rail hero-rail--r">
+                <a class="icon-btn" data-brand="github" href="https://github.com/scorpion-bits" target="_blank"
+                    rel="noopener" aria-label="GitHub">
+                    <svg class="icon icon--brand">
+                        <use href="#i-github" />
+                    </svg>
+                </a>
+                <a class="icon-btn" data-brand="instagram" href="https://instagram.com/scorpionbits_" target="_blank"
+                    rel="noopener" aria-label="Instagram">
+                    <svg class="icon icon--brand">
+                        <use href="#i-instagram" />
+                    </svg>
+                </a>
+                <a class="icon-btn" data-brand="itch" href="https://scorpionbits.itch.io/" target="_blank"
+                    rel="noopener" aria-label="itch.io">
+                    <svg class="icon icon--brand">
+                        <use href="#i-itch" />
+                    </svg>
+                </a>
             </div>
-        </div>
 
-        <!-- ============================================================= JOGOS -->
-        <section class="section section--jogos" id="jogos" aria-labelledby="t-jogos">
-            <div class="wall-head">
-                <h2 class="giant" id="t-jogos">Jogos</h2>
-                <a class="text-link" href="jogos.html">Todos os jogos</a>
+
+            <div class="hero-mid">
+            <div class="hero-stage">
+                <!-- O nome acessível vem do aria-label: as duas linhas visíveis são
+                     aria-hidden porque a máquina de escrever muda o texto delas. -->
+                <h1 class="hero-type" aria-label="ScorpionBits: ideias que viram jogo">
+                    <span class="hero-l1" aria-hidden="true"><span class="hero-ln">Ideias que</span></span>
+                    <span class="hero-l3" aria-hidden="true"><span class="hero-ln">viram jogo<em>.</em></span></span>
+                </h1>
+
+            <div class="hero-orb" aria-hidden="true">
+                <svg class="orbit" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+                    <defs>
+                        <g id="orb-cube">
+                            <path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z
+                                     M0 0 L0 -9 M0 0 L-7.8 4.5 M0 0 L7.8 4.5"
+                                  fill="none" stroke="currentColor" stroke-width="0.9"
+                                  stroke-linejoin="round"/>
+                        </g>
+                        <path id="orb-spark"
+                              d="M0 -7 Q1 -1 7 0 Q1 1 0 7 Q-1 1 -7 0 Q-1 -1 0 -7 Z"
+                              fill="currentColor"/>
+                    </defs>
+
+                    <g class="orbit-static">
+                        <circle cx="300" cy="300" r="296" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.24"/>
+                        <circle cx="300" cy="300" r="258" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.3" stroke-dasharray="2 16"/>
+                        <circle cx="300" cy="300" r="160" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.16"/>
+                        <circle cx="300" cy="300" r="102" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.2" stroke-dasharray="16 12"/>
+                        <use href="#orb-spark" transform="translate(520.6 371.7) scale(1.0)" opacity="0.5"/>
+                        <use href="#orb-spark" transform="translate(130.1 517.5) scale(0.7)" opacity="0.4"/>
+                        <use href="#orb-spark" transform="translate(393.0 138.9) scale(0.85)" opacity="0.45"/>
+                        <use href="#orb-spark" transform="translate(313.6 429.3) scale(0.6)" opacity="0.35"/>
+                        <use href="#orb-spark" transform="translate(88.0 167.5) scale(0.75)" opacity="0.4"/>
+                    </g>
+
+                    <g class="orbit-spin orbit-spin--a">
+                        <circle cx="300" cy="300" r="212" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.4" stroke-dasharray="0.1 13" stroke-linecap="round"/>
+                        <use href="#orb-cube" transform="translate(512.0 300.0) scale(1.0)"/>
+                        <use href="#orb-cube" transform="translate(158.1 457.5) scale(0.72)"/>
+                        <circle cx="248.7" cy="94.3" r="3.2" fill="currentColor" opacity="0.6"/>
+                    </g>
+
+                    <g class="orbit-spin orbit-spin--b">
+                        <circle cx="300" cy="300" r="160" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.22" stroke-dasharray="26 14"/>
+                        <use href="#orb-cube" transform="translate(359.9 448.3) scale(0.85)"/>
+                        <circle cx="155.0" cy="232.4" r="2.6" fill="currentColor" opacity="0.5"/>
+                        <circle cx="422.6" cy="197.2" r="2.1" fill="currentColor" opacity="0.4"/>
+                    </g>
+
+                    <g class="orbit-spin orbit-spin--c">
+                        <circle cx="300" cy="300" r="296" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.16" stroke-dasharray="1 11" stroke-linecap="round"/>
+                        <use href="#orb-cube" transform="translate(593.1 341.2) scale(0.65)"/>
+                        <circle cx="5.6" cy="269.1" r="2.5" fill="currentColor" opacity="0.45"/>
+                        <circle cx="448.0" cy="43.7" r="2" fill="currentColor" opacity="0.35"/>
+                    </g>
+
+                    <g class="orbit-spin orbit-spin--d">
+                        <circle cx="300" cy="300" r="258" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.2" stroke-dasharray="34 16"/>
+                        <circle cx="485.6" cy="479.2" r="2.8" fill="currentColor" opacity="0.5"/>
+                        <use href="#orb-cube" transform="translate(102.4 134.2) scale(0.6)"/>
+                    </g>
+                </svg>
+                <img class="hero-mascot" src="assets/logo-poster.webp" width="456" height="530" fetchpriority="high"
+                    alt="Mascote da ScorpionBits: um escorpião montado com cubos isométricos">
+                <video class="hero-mascot hero-mascot--anim" data-anim="assets/logo-anim.webm?v=2"
+                    width="456" height="530" muted loop playsinline preload="none" aria-hidden="true"
+                    disablepictureinpicture disableremoteplayback></video>
+                <!-- Link de verdade: sem JS leva ao jogo em jogos.html; com JS,
+                     o main.js abre o jogo aqui mesmo, por cima da página. -->
+                <a class="hero-play" href="jogos.html#rabo-de-cubos" data-game-open
+                    aria-label="Jogar Rabo de Cubos, um jogo escondido no escorpião"></a>
             </div>
 
-            <div class="wall">
-                <div class="wall-row">
-                    <a class="game" href="jogo/" style="--r:1.778">
-                        <img src="assets/projetos/idle.webp" width="1440" height="810" loading="lazy" decoding="async"
-                            alt="Idle Bits: um cubo isométrico sobre um pedestal, com o contador de bits no topo e os painéis de melhorias nas laterais.">
-                        <span class="game-cap">
-                            <b>Idle Bits</b><i>Navegador, grátis</i>
-                            <span>Clicker isométrico com uma árvore de 100 habilidades.</span>
-                        </span>
-                    </a>
-                    <a class="game" href="loja/" style="--r:1.778">
-                        <img src="assets/projetos/loja.webp" width="1440" height="810" loading="lazy" decoding="async"
-                            alt="Loja do Aventureiro: o aldeão Tobias no balcão, as prateleiras com comida, poções e armas, e os três preços para escolher.">
-                        <span class="game-cap">
-                            <b>Loja do Aventureiro</b><i>Navegador, grátis</i>
-                            <span>Escolha o preço, produza os itens e atenda os aventureiros.</span>
-                        </span>
-                    </a>
-                </div>
+            <p class="hero-note hero-note--l">
+                <i></i>
+                <span><b>Estúdio</b>criamos jogos</span>
+            </p>
 
-                <div class="wall-row">
-                    <a class="game" href="jogos.html#rabo-de-cubos" data-game-open style="--r:1.778">
-                        <img src="assets/projetos/rabo-de-cubos.webp" width="1440" height="810" loading="lazy" decoding="async"
-                            alt="Rabo de Cubos: uma cauda de cubos azuis serpenteia pelo tabuleiro isométrico até um cubo vermelho.">
-                        <span class="game-cap">
-                            <b>Rabo de Cubos</b><i>Navegador, grátis</i>
-                            <span>A cobrinha isométrica: cada bit vira um cubo na cauda.</span>
-                        </span>
-                    </a>
-                    <a class="game" href="https://scorpionbits.itch.io/tirania" target="_blank" rel="noopener" style="--r:1.694">
-                        <img src="assets/projetos/tirania.webp" width="1023" height="604" loading="lazy" decoding="async"
-                            alt="Tirania: um homem de capa vermelha e gola de pelo, ajoelhado sob um foco de luz, segurando uma coroa.">
-                        <span class="game-cap">
-                            <b>Tirania</b><i>itch.io, grátis</i>
-                            <span>Feito pela turma do GameLab. Aurora sobe ao trono para enfrentar o rei.</span>
-                        </span>
-                    </a>
-                    <a class="game" href="https://scorpionbits.itch.io/astrodash" target="_blank" rel="noopener" style="--r:1.778">
-                        <img src="assets/projetos/astrodash.webp" width="1440" height="810" loading="lazy" decoding="async"
-                            alt="Tela de título do AstroDash em pixel art: o nome do jogo cruzando um céu estrelado entre dois meteoros.">
-                        <span class="game-cap">
-                            <b>AstroDash</b><i>itch.io, grátis</i>
-                            <span>Arcade espacial em pixel art. É o jogo que você faz no curso.</span>
-                        </span>
-                    </a>
-                </div>
+            <p class="hero-note hero-note--r">
+                <i></i>
+                <span><b>Escola</b>ensinamos a criar</span>
+            </p>
+            </div>
 
-                <div class="wall-row">
-                    <div class="game game--wip" style="--r:1.778">
-                        <img src="assets/projetos/tower-defence.webp" width="960" height="540" loading="lazy" decoding="async"
-                            alt="Árvore de habilidades do Tower Defence: oito ícones de torres em círculo, cercados por nós ainda vazios.">
-                        <span class="game-cap">
-                            <b>Tower Defence</b><i>Em desenvolvimento</i>
-                            <span>Você fabrica as próprias torres. Oito tipos já configurados.</span>
-                        </span>
-                    </div>
-                    <div class="game game--wip" style="--r:1.776">
-                        <img src="assets/projetos/noir.webp" width="1172" height="660" loading="lazy" decoding="async"
-                            alt="Projeto noir: um detetive de cabelo claro no escritório, com mapa da cidade, relógio, luminária e telefone, em pixel art.">
-                        <span class="game-cap">
-                            <b>Projeto noir</b><i>Pré-produção</i>
-                            <span>Investigação em pixel art. Personagem e escritório já desenhados.</span>
-                        </span>
-                    </div>
-                    <div class="game game--wip game--text" style="--r:1.25">
-                        <span class="game-card" aria-hidden="true"><svg viewBox="0 0 227 40"><rect class="agua" x="0" y="0" width="20" height="40"/><rect class="agua" x="23" y="0" width="20" height="40"/><rect class="agua" x="46" y="0" width="20" height="40"/><rect class="agua" x="69" y="0" width="20" height="40"/><rect class="agua" x="92" y="0" width="20" height="40"/><rect class="agua" x="115" y="0" width="20" height="40"/><rect class="seco" x="138" y="0" width="20" height="40"/><rect class="seco" x="161" y="0" width="20" height="40"/><rect class="seco" x="184" y="0" width="20" height="40"/><rect class="seco" x="207" y="0" width="20" height="40"/></svg></span>
-                        <span class="game-cap">
-                            <b>Sitis</b><i>Pré-produção</i>
-                            <span>Presa numa dungeon sem água, Iris luta com poderes que gastam a própria hidratação.</span>
-                        </span>
-                    </div>
+            <p class="hero-lead">
+                A <strong>ScorpionBits</strong> é um estúdio que cria jogos e ensina a criar jogos.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn btn--solid btn--lg" href="#jogos">
+                    Jogar
+                    <svg class="icon">
+                        <use href="#i-arrow-right" />
+                    </svg>
+                </a>
+                <a class="btn btn--wire btn--lg" href="servicos.html">Contratar</a>
+                <a class="btn btn--wire btn--lg" href="#curso">Aprender</a>
+            </div>
+            </div>
+
+            <div class="hero-base">
+                <p class="hero-stat">
+                    <b>7</b>
+                    <span>módulos no curso online</span>
+                </p>
+
+                <a class="hero-cue" href="#caminhos">
+                    <i>
+                        <svg class="icon">
+                            <use href="#i-arrow-down" />
+                        </svg>
+                    </i>
+                    role para baixo
+                </a>
+
+                <div class="hero-stack">
+                    <span class="hero-stack-label">Stack</span>
+                    <ul class="hero-strip">
+                        <li>
+                            <svg class="icon icon--brand">
+                                <use href="#i-godot" />
+                            </svg> GODOT
+                        </li>
+                        <li>
+                            <svg class="icon">
+                                <use href="#i-code" />
+                            </svg> GDSCRIPT
+                        </li>
+                        <li>
+                            <svg class="icon icon--brand">
+                                <use href="#i-aseprite" />
+                            </svg> ASEPRITE
+                        </li>
+                        <li>
+                            <svg class="icon">
+                                <use href="#i-music" />
+                            </svg> FL STUDIO
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <!-- ======================================================= GAME FEEL -->
-        <section class="section board feel" id="game-feel" aria-labelledby="t-feel">
-            <div class="tile feel-copy">
-                <h2 class="h2" id="t-feel">Mexa no game feel</h2>
-                <p>
-                    Peso, aceleração, pausa de impacto. É o que separa um comando
-                    que funciona de um comando que dá vontade de repetir.
-                </p>
-                <p class="feel-how" id="feel-how">
-                    Setas ou A e D para andar, espaço para pular. No celular, use os
-                    botões embaixo do cubo.
-                </p>
-                <a class="text-link" href="#curso">Isso se aprende no curso</a>
-            </div>
+        <!-- =============================================================
+             OS TRÊS CAMINHOS — cada público acha o seu logo abaixo do hero
+             ============================================================= -->
+        <section class="wrap bay bay--tight" id="caminhos">
+            <header class="sec-head reveal" style="max-width:52ch">
+                <span class="sec-index">02 / 06 — Por onde começar</span>
+                <h2 class="sec-title">O que traz você aqui?</h2>
+            </header>
 
-            <div class="tile feel-panel" data-feel>
-                <div class="feel-stage">
-                    <canvas class="feel-canvas" tabindex="0" role="img" aria-describedby="feel-how"
-                        aria-label="Demonstração: um cubo da ScorpionBits que anda e pula num chão de blocos"></canvas>
-                    <div class="feel-pad" aria-label="Controles do cubo">
-                        <button type="button" data-hold="left" aria-label="Andar para a esquerda">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-                        </button>
-                        <button type="button" data-hold="right" aria-label="Andar para a direita">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-                        </button>
-                        <button type="button" data-hold="jump" class="feel-jump">Pular</button>
-                    </div>
-                    <noscript><p class="feel-noscript">A demonstração precisa de JavaScript ligado.</p></noscript>
-                </div>
-
-                <form class="feel-controls" aria-label="Ajustes de game feel">
-                    <div class="feel-presets" role="group" aria-label="Predefinições">
-                        <button type="button" data-preset="cru">Sem ajuste</button>
-                        <button type="button" data-preset="bom" aria-pressed="true">Com game feel</button>
-                    </div>
-                    <label class="knob">Velocidade
-                        <input type="range" name="velocidade" min="120" max="520" step="10" value="330">
-                    </label>
-                    <label class="knob">Gravidade
-                        <input type="range" name="gravidade" min="800" max="4200" step="50" value="2600">
-                    </label>
-                    <label class="knob">Pausa de impacto
-                        <input type="range" name="pausa" min="0" max="140" step="10" value="60">
-                    </label>
-                    <label class="knob knob--toggle">Tremor de tela
-                        <input type="checkbox" name="tremor" checked>
-                    </label>
-                    <label class="knob knob--toggle">Esticar e achatar
-                        <input type="checkbox" name="esticar" checked>
-                    </label>
-                    <details class="feel-more" data-feel-more>
-                        <summary>Mais ajustes</summary>
-                        <label class="knob">Aceleração
-                            <input type="range" name="aceleracao" min="300" max="4000" step="50" value="2600">
-                        </label>
-                        <label class="knob">Atrito
-                            <input type="range" name="atrito" min="200" max="4000" step="50" value="2400">
-                        </label>
-                        <label class="knob">Força do pulo
-                            <input type="range" name="pulo" min="400" max="1300" step="10" value="860">
-                        </label>
-                        <label class="knob knob--toggle">Poeira ao pousar
-                            <input type="checkbox" name="poeira" checked>
-                        </label>
-                    </details>
-                </form>
-            </div>
+            <ul class="paths reveal stagger">
+                <li>
+                    <a class="work-item path" href="#jogos">
+                        <span class="path-num">01 — Jogar</span>
+                        <svg class="path-cube" viewBox="-11 -11 22 22" aria-hidden="true" focusable="false">
+                            <path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z M0 0 L0 -9 M0 0 L-7.8 4.5 M0 0 L7.8 4.5"
+                                fill="none" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round" />
+                        </svg>
+                        <h3>Quero jogar</h3>
+                        <p>Jogos gratuitos para abrir agora, no navegador ou no itch.io.</p>
+                        <span class="path-go">
+                            Ver os jogos
+                            <svg class="icon">
+                                <use href="#i-arrow-right" />
+                            </svg>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="work-item path path--blue" href="servicos.html">
+                        <span class="path-num">02 — Contratar</span>
+                        <svg class="path-cube" viewBox="-11 -11 22 22" aria-hidden="true" focusable="false">
+                            <path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z M0 0 L0 -9 M0 0 L-7.8 4.5 M0 0 L7.8 4.5"
+                                fill="none" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round" />
+                        </svg>
+                        <h3>Quero contratar</h3>
+                        <p>Um jogo, a arte de um jogo ou um treinamento gamificado para a sua empresa.</p>
+                        <span class="path-go">
+                            Ver os serviços
+                            <svg class="icon">
+                                <use href="#i-arrow-right" />
+                            </svg>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="work-item path path--violet" href="#curso">
+                        <span class="path-num">03 — Aprender</span>
+                        <svg class="path-cube" viewBox="-11 -11 22 22" aria-hidden="true" focusable="false">
+                            <path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z M0 0 L0 -9 M0 0 L-7.8 4.5 M0 0 L7.8 4.5"
+                                fill="none" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round" />
+                        </svg>
+                        <h3>Quero aprender</h3>
+                        <p>Cursos online para você e oficinas para escolas, empresas e eventos.</p>
+                        <span class="path-go">
+                            Ver os cursos
+                            <svg class="icon">
+                                <use href="#i-arrow-right" />
+                            </svg>
+                        </span>
+                    </a>
+                </li>
+            </ul>
         </section>
 
-        <!-- ========================================================== ENSINO -->
-        <section class="section board ensino" id="ensino" aria-labelledby="t-ensino">
-            <div class="tile ensino-head">
-                <h2 class="h2" id="t-ensino">Onde já demos aula</h2>
-                <p>
-                    Cada turma sai com um jogo pronto, feito por ela. O material
-                    é nosso, do plano de ensino aos códigos.
+        <!-- =============================================================
+             JOGOS — no ar com "Jogar agora"; os do forno ficam separados. A lista completa é o jogos.html.
+             ============================================================= -->
+        <section class="wrap bay" id="jogos">
+            <header class="sec-head reveal" style="max-width:52ch">
+                <span class="sec-index">03 / 06 — Jogos</span>
+                <h2 class="sec-title">Escolha um<br>e jogue agora</h2>
+                <p class="sec-lead">
+                    Todos de graça. Os de navegador abrem direto aqui no site, no
+                    computador e no celular; os outros estão no itch.io.
                 </p>
-                <a class="btn btn--ink" href="solicitar.html?servico=oficinas">Levar para a minha escola</a>
-            </div>
+            </header>
 
-            <article class="tile ensino-place">
-                <h3 class="h3">SESC Araraquara</h3>
-                <p>
-                    GameLab, de 4 de agosto a 22 de setembro de 2026: 15 aulas
-                    de 3 horas. A turma criou e publicou o Tirania.
-                </p>
-            </article>
-
-            <article class="tile ensino-place">
-                <h3 class="h3">IFSP Araraquara</h3>
-                <p>
-                    Semana da Informática, outubro de 2026: minicurso em que a
-                    turma fez o AstroDash e palestra sobre o mercado de jogos no Brasil.
-                </p>
-            </article>
-
-            <figure class="tile tile--photo ensino-photo">
-                <img src="assets/game-lab-turma.jpg" width="1200" height="900" loading="lazy" decoding="async"
-                    alt="Foto de grupo da turma do GameLab no fim do primeiro encontro, no SESC Araraquara.">
-            </figure>
-
-            <p class="tile ensino-figure"><b>17</b> alunos na primeira turma do GameLab. Os 13 que responderam à pesquisa fariam outra edição.</p>
-
-            <figure class="tile tile--photo ensino-photo">
-                <img src="assets/ifsp/palestra-plateia.webp" width="1280" height="721" loading="lazy" decoding="async"
-                    alt="O auditório do IFSP Araraquara cheio durante a palestra da ScorpionBits, visto do fundo da plateia.">
-            </figure>
-
-            <p class="tile ensino-figure ensino-figure--alt"><b>45h</b> de aula no GameLab, com plano de ensino e material próprios.</p>
-        </section>
-
-        <!-- =========================================================== CURSO -->
-        <section class="section section--curso" id="curso" aria-labelledby="t-curso">
-            <div class="curso-grid">
-                <div class="curso-ementa">
-                    <h2 class="giant giant--fit" id="t-curso"><span>Curso</span></h2>
-
-                    <div class="bars">
-                        <details class="bar" open>
-                            <summary><span>Introdução e configuração</span><i>6 aulas, 30 min</i></summary>
-                            <ol>
-                                <li>Apresentação do projeto <em>grátis</em><span>2 min</span></li>
-                                <li>Instalando o Godot <em>grátis</em><span>4 min</span></li>
-                                <li>Criando o projeto <em>grátis</em><span>5 min</span></li>
-                                <li>Apresentando a ferramenta <em>grátis</em><span>5 min</span></li>
-                                <li>Configurando o projeto <em>grátis</em><span>9 min</span></li>
-                                <li>Organizando o FileSystem <em>grátis</em><span>5 min</span></li>
-                            </ol>
-                        </details>
-                        <details class="bar">
-                            <summary><span>O Player</span><i>2 aulas, 21 min</i></summary>
-                            <ol>
-                                <li>Criando a cena do Player<span>7 min</span></li>
-                                <li>Programando o Player<span>14 min</span></li>
-                            </ol>
-                        </details>
-                        <details class="bar">
-                            <summary><span>Cena do jogo e asteroides</span><i>5 aulas, 43 min</i></summary>
-                            <ol>
-                                <li>Criando a cena do Game<span>9 min</span></li>
-                                <li>Criando a cena do Asteroide<span>9 min</span></li>
-                                <li>Programando o Asteroide<span>7 min</span></li>
-                                <li>Criando a cena do Asteroide Spawner<span>4 min</span></li>
-                                <li>Programando o Spawner<span>14 min</span></li>
-                            </ol>
-                        </details>
-                        <details class="bar">
-                            <summary><span>Game Manager e HUD</span><i>3 aulas, 29 min</i></summary>
-                            <ol>
-                                <li>Programando o Game Manager<span>20 min</span></li>
-                                <li>Adicionando o script da cena Game<span>2 min</span></li>
-                                <li>Criando o HUD<span>7 min</span></li>
-                            </ol>
-                        </details>
-                        <details class="bar">
-                            <summary><span>Componentes e efeitos</span><i>4 aulas, 27 min</i></summary>
-                            <ol>
-                                <li>Criando os componentes<span>13 min</span></li>
-                                <li>Adicionando os componentes no Player<span>4 min</span></li>
-                                <li>Configurando as partículas<span>5 min</span></li>
-                                <li>Atualizando o código do Player<span>5 min</span></li>
-                            </ol>
-                        </details>
-                        <details class="bar">
-                            <summary><span>Telas do jogo</span><i>2 aulas, 26 min</i></summary>
-                            <ol>
-                                <li>Tela de Game Over<span>16 min</span></li>
-                                <li>Criando o Menu Inicial<span>10 min</span></li>
-                            </ol>
-                        </details>
-                        <details class="bar">
-                            <summary><span>Dificuldade e acabamento</span><i>3 aulas, 34 min</i></summary>
-                            <ol>
-                                <li>Colocando a curva de dificuldade<span>22 min</span></li>
-                                <li>Fundo animado<span>8 min</span></li>
-                                <li>Como alterar as imagens<span>4 min</span></li>
-                            </ol>
-                        </details>
+            <div class="games reveal stagger">
+                <article class="work-item game">
+                    <div class="game-cover">
+                        <img src="assets/projetos/tirania.webp" width="1023" height="604"
+                            loading="lazy" decoding="async"
+                            alt="Ilustração de um homem de capa vermelha e gola de pelo, ajoelhado sob um foco de luz e segurando uma coroa.">
                     </div>
-                </div>
-
-                <div class="curso-info">
-                    <figure class="tile tile--photo curso-cover">
-                        <img src="assets/astrodash-curso-online.webp" width="1280" height="720" loading="lazy" decoding="async"
-                            alt="Capa do curso AstroDash: o mascote da ScorpionBits entre asteroides, com o texto Crie seu jogo na Godot, do zero ao jogo pronto.">
-                    </figure>
-                    <div class="tile curso-card">
-                        <h3 class="h3">AstroDash: seu primeiro jogo na Godot&nbsp;4</h3>
+                    <div class="game-body">
+                        <span class="pill pill--live">No ar</span>
+                        <h3>Tirania</h3>
                         <p>
-                            Você cria do zero um jogo de sobrevivência no espaço: nave
-                            em 8 direções, asteroides que passam a mirar em você,
-                            explosões, recorde salvo e tela de Game Over. Não precisa
-                            saber programar; começamos pelo básico de nós e cenas.
+                            A nobreza fugiu levando a comida e a água do reino. Como
+                            Aurora, você resgata provisões nas ruelas esquecidas e sobe
+                            ao trono para um duelo decisivo com o rei.
                         </p>
-                        <dl class="curso-facts">
-                            <div><dt>Nível</dt><dd>Iniciante</dd></div>
-                            <div><dt>Aulas</dt><dd>25 em vídeo, 3h30</dd></div>
-                            <div><dt>Engine</dt><dd>Godot 4.7 e GDScript</dd></div>
-                            <div><dt>Preço</dt><dd>R$&nbsp;24,90, no PIX ou cartão</dd></div>
-                            <div><dt>Garantia</dt><dd>7 dias para pedir o reembolso</dd></div>
-                        </dl>
-                        <div class="actions">
-                            <a class="btn btn--ink" href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=home_curso">Começar o curso</a>
-                            <a class="text-link" href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=home_aula_gratis">Assistir as 6 aulas grátis</a>
+                        <ul class="tool-list">
+                            <li>Web</li>
+                            <li>Windows</li>
+                            <li>Linux</li>
+                            <li>Grátis</li>
+                        </ul>
+                        <div class="game-actions">
+                            <a class="btn btn--solid" href="https://scorpionbits.itch.io/tirania" target="_blank" rel="noopener">
+                                Jogar agora
+                                <svg class="icon">
+                                    <use href="#i-external" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
-                </div>
+                </article>
+
+                <article class="work-item game">
+                    <div class="game-cover">
+                        <img src="assets/projetos/astrodash.webp" width="1440" height="810"
+                            loading="lazy" decoding="async"
+                            alt="Tela de título do AstroDash, em pixel art: o nome do jogo cruzando um céu estrelado entre dois meteoros.">
+                    </div>
+                    <div class="game-body">
+                        <span class="pill pill--live">No ar</span>
+                        <h3>AstroDash</h3>
+                        <p>
+                            Pilote entre meteoros e obstáculos num jogo de gameplay
+                            direto e rápido. O Modo História, com fases e chefes, está
+                            em desenvolvimento.
+                        </p>
+                        <ul class="tool-list">
+                            <li>Web</li>
+                            <li>Windows</li>
+                            <li>Grátis</li>
+                        </ul>
+                        <div class="game-actions">
+                            <a class="btn btn--solid" href="https://scorpionbits.itch.io/astrodash" target="_blank" rel="noopener">
+                                Jogar agora
+                                <svg class="icon">
+                                    <use href="#i-external" />
+                                </svg>
+                            </a>
+                            <a class="btn btn--wire" href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=projetos">Aprenda a criar este jogo</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Idle Bits: roda aqui mesmo no site (jogo/). Em formato "feature" porque a grade
+                 acima tem 2 colunas e um terceiro cartão sobraria sozinho na linha de baixo. -->
+            <div class="games games--stack reveal stagger" style="margin-top:clamp(1rem,2.5vw,1.5rem)">
+                <article class="work-item game game--feature">
+                    <div class="game-cover">
+                        <img src="assets/projetos/idle.webp" width="1440" height="810"
+                            loading="lazy" decoding="async"
+                            alt="Tela do Idle Bits: um cubo isométrico sobre um pedestal, com o contador de bits no topo e painéis de upgrades nas laterais.">
+                    </div>
+                    <div class="game-body">
+                        <span class="pill pill--live">No ar</span>
+                        <h3>Idle Bits</h3>
+                        <p>
+                            Um clicker isométrico que roda direto no navegador: clique no
+                            cubo, monte seu estúdio, evolua e explore uma árvore com 100
+                            habilidades. Sem instalar nada.
+                        </p>
+                        <ul class="tool-list">
+                            <li>Navegador</li>
+                            <li>Computador</li>
+                            <li>Celular</li>
+                            <li>Grátis</li>
+                        </ul>
+                        <div class="game-actions">
+                            <a class="btn btn--solid" href="jogo/">
+                                Jogar agora
+                                <svg class="icon">
+                                    <use href="#i-arrow-right" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <p class="tag work-label">No forno</p>
+
+            <div class="games games--trio reveal stagger">
+                <article class="work-item work-item--sm">
+                    <span class="pill pill--wip">Em desenvolvimento</span>
+                    <h3>Tower Defence</h3>
+                    <p>
+                        Defesa de torres com árvore de habilidades e crafting: você
+                        fabrica as próprias torres. Oito tipos já estão configurados.
+                    </p>
+                </article>
+
+                <article class="work-item work-item--sm">
+                    <span class="pill pill--wip">Pré-produção</span>
+                    <h3>Sitis</h3>
+                    <p>
+                        Ação top-down em pixel art. Presa numa dungeon sem água, Iris
+                        luta para chegar à superfície com poderes que gastam a própria
+                        hidratação.
+                    </p>
+                </article>
+
+                <article class="work-item work-item--sm">
+                    <span class="pill pill--wip">Pré-produção</span>
+                    <h3>Projeto noir</h3>
+                    <p>
+                        Jogo de investigação com estética noir. Personagem e cenário
+                        em pixel art já desenhados; as mecânicas ainda estão em
+                        planejamento.
+                    </p>
+                </article>
+            </div>
+
+            <div class="work-cta reveal">
+                <a class="btn btn--solid btn--lg" href="jogos.html">
+                    Ver todos os jogos
+                    <svg class="icon">
+                        <use href="#i-arrow-right" />
+                    </svg>
+                </a>
+                <a class="btn btn--wire btn--lg" href="portfolio.html">Portfólio completo</a>
             </div>
         </section>
 
-        <!-- ======================================================== SERVIÇOS -->
-        <section class="section board servicos" id="servicos" aria-labelledby="t-servicos">
-            <div class="tile serv-head">
-                <h2 class="h2" id="t-servicos">Contrate o estúdio</h2>
-                <p>
-                    Código, arte, game design e música são feitos aqui dentro,
-                    pelos quatro sócios. Você conta a ideia e a gente volta com
-                    uma proposta.
+        <!-- =============================================================
+             SERVIÇOS — resumo. A versão completa é o servicos.html.
+             ============================================================= -->
+        <section class="wrap bay" id="servicos">
+            <header class="sec-head reveal" style="max-width:56ch">
+                <span class="sec-index">04 / 06 — Serviços</span>
+                <h2 class="sec-title">Contrate o estúdio<br>para o seu projeto</h2>
+                <p class="sec-lead">
+                    Programação, arte, game design e áudio ficam dentro de casa.
+                    Você conta a ideia e a gente volta com uma proposta.
                 </p>
+            </header>
+
+            <div class="tool-groups reveal stagger">
+                <a class="tool-group tool-group--link" href="servicos.html#jogos">
+                    <h3>Desenvolvimento de jogos</h3>
+                    <p>Jogos sob medida para web, computador e celular, feitos na Godot.</p>
+                </a>
+                <a class="tool-group tool-group--link" href="servicos.html#arte">
+                    <h3>Arte para jogos</h3>
+                    <p>Pixel art, arte 2D, arte isométrica, animação e áudio para o seu jogo.</p>
+                </a>
+                <a class="tool-group tool-group--link" href="servicos.html#gamificacao">
+                    <h3>Gamificação para empresas</h3>
+                    <p>Jogos e experiências interativas para treinamento, lançamento ou engajamento.</p>
+                </a>
+                <a class="tool-group tool-group--link" href="servicos.html#oficinas">
+                    <h3>Cursos e oficinas</h3>
+                    <p>Oficinas, cursos presenciais, extracurricular e game jams para instituições.</p>
+                </a>
             </div>
 
-            <figure class="tile tile--photo serv-photo">
-                <img src="assets/gamelab/aula-godot.webp" width="1280" height="721" loading="lazy" decoding="async"
-                    alt="Aula do GameLab no SESC Araraquara: o instrutor apresenta o slide Por quê o Godot? para a turma com notebooks.">
-            </figure>
-
-            <ul class="tile serv-list">
-                <li>
-                    <a href="servicos.html#jogos">
-                        <b>Jogos sob medida</b>
-                        <span>Para web, computador e celular, feitos na Godot.</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="servicos.html#arte">
-                        <b>Arte para jogos</b>
-                        <span>Pixel art, arte 2D e isométrica, animação e trilha sonora.</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="servicos.html#gamificacao">
-                        <b>Gamificação para empresas</b>
-                        <span>Jogos para treinar equipes, lançar produtos ou engajar clientes.</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="servicos.html#oficinas">
-                        <b>Oficinas e cursos</b>
-                        <span>Presenciais, extracurriculares e game jams para escolas e eventos.</span>
-                    </a>
-                </li>
-            </ul>
-
-            <p class="tile serv-figure"><b>5</b> jogos no ar, para você jogar antes de contratar.</p>
-
-            <a class="tile serv-go" href="solicitar.html">
-                <span class="h3">Solicitar serviço</span>
-                <span>Abre o formulário do pedido.</span>
-                <svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 38 10M16 10h22v22"/></svg>
-            </a>
+            <div class="work-cta reveal">
+                <a class="btn btn--solid btn--lg" href="solicitar.html">
+                    Solicitar serviço
+                    <svg class="icon">
+                        <use href="#i-arrow-right" />
+                    </svg>
+                </a>
+                <a class="btn btn--wire btn--lg" href="servicos.html">Ver todos os serviços</a>
+            </div>
         </section>
 
-        <!-- ========================================================== EQUIPE -->
-        <section class="section equipe" id="equipe" aria-labelledby="t-equipe">
-            <h2 class="h2" id="t-equipe">Os quatro sócios</h2>
-            <ul class="team">
-                <li class="member">
-                    <div class="member-photo">
-                        <img src="assets/equipe/thales.webp" width="536" height="700" loading="lazy" decoding="async" alt="Thales Hajes">
-                    </div>
-                    <h3 class="member-name">Thales Hajes</h3>
-                    <p class="member-role">Música e sound design</p>
-                    <p>Compõe a trilha e desenha os efeitos, da gravação à mixagem.</p>
-                    <a class="text-link" href="https://github.com/thalesmiguelhajes" target="_blank" rel="noopener">GitHub de Thales</a>
-                </li>
-                <li class="member">
-                    <div class="member-photo">
-                        <img src="assets/equipe/giovane.webp" width="441" height="700" loading="lazy" decoding="async" alt="Giovane Sotratto">
-                    </div>
-                    <h3 class="member-name">Giovane Sotratto</h3>
-                    <p class="member-role">Programação de gameplay</p>
-                    <p>Controle, câmera e a interação do jogador com o mundo.</p>
-                    <a class="text-link" href="https://github.com/gisotra" target="_blank" rel="noopener">GitHub de Giovane</a>
-                </li>
-                <li class="member">
-                    <div class="member-photo">
-                        <img src="assets/equipe/milan.webp" width="346" height="700" loading="lazy" decoding="async" alt="Milan Bahrami">
-                    </div>
-                    <h3 class="member-name">Milan Bahrami</h3>
-                    <p class="member-role">Programação de sistemas</p>
-                    <p>Arquitetura, inventário, progressão e ferramentas internas.</p>
-                    <a class="text-link" href="https://github.com/neverevis" target="_blank" rel="noopener">GitHub de Milan</a>
-                </li>
-                <li class="member">
-                    <div class="member-photo">
-                        <img src="assets/equipe/christian.webp" width="514" height="700" loading="lazy" decoding="async" alt="Christian Amancio">
-                    </div>
-                    <h3 class="member-name">Christian Amancio</h3>
-                    <p class="member-role">Arte e animação</p>
-                    <p>Do conceito à arte final; anima personagens, inimigos e efeitos.</p>
-                    <a class="text-link" href="https://github.com/gidessu" target="_blank" rel="noopener">GitHub de Christian</a>
-                </li>
-            </ul>
-        </section>
+        <!-- =============================================================
+             CURSOS — online em destaque, eventos realizados, próximos e as duas chamadas
+             ============================================================= -->
+        <section class="wrap bay" id="curso">
+            <header class="sec-head reveal" style="max-width:56ch">
+                <span class="sec-index">05 / 06 — Cursos</span>
+                <h2 class="sec-title">Ensinamos game dev<br>do zero</h2>
+                <p class="sec-lead">
+                    Curso online e oficinas presenciais para quem nunca programou, com
+                    material feito por nós. Godot do primeiro nó ao jogo pronto.
+                </p>
+            </header>
 
-        <!-- ========================================================= CONTATO -->
-        <section class="section contato" id="contato" aria-labelledby="t-contato">
-            <div class="strip" aria-hidden="true">
-                <div class="strip-track">
-                    <img src="assets/ifsp/palestra-palco.webp" width="1280" height="721" loading="lazy" decoding="async" alt="">
-                    <img src="assets/projetos/idle.webp" width="1440" height="810" loading="lazy" decoding="async" alt="">
-                    <img src="assets/gamelab/aula-programacao.webp" width="800" height="1421" loading="lazy" decoding="async" alt="">
-                    <img src="assets/projetos/tirania.webp" width="1023" height="604" loading="lazy" decoding="async" alt="">
-                    <img src="assets/ifsp/minicurso-laboratorio.webp" width="1280" height="960" loading="lazy" decoding="async" alt="">
-                    <img src="assets/projetos/loja.webp" width="1440" height="810" loading="lazy" decoding="async" alt="">
-                    <img src="assets/game-lab-oficina.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="">
-                    <img src="assets/projetos/rabo-de-cubos.webp" width="1440" height="810" loading="lazy" decoding="async" alt="">
-                    <img src="assets/gamelab/aula-pixel-art.webp" width="800" height="1421" loading="lazy" decoding="async" alt="">
-                    <img src="assets/projetos/noir.webp" width="1172" height="660" loading="lazy" decoding="async" alt="">
-                    <img src="assets/ifsp/palestra-plateia.webp" width="1280" height="721" loading="lazy" decoding="async" alt="">
-                    <img src="assets/projetos/astrodash.webp" width="1440" height="810" loading="lazy" decoding="async" alt="">
+            <p class="cursos-grupo reveal">Curso online</p>
+
+            <div class="course reveal">
+                <div class="course-figure">
+                    <div class="lab-topo">
+                        <p class="lab-legenda">ScorpionBits Learn · aulas em vídeo</p>
+                    </div>
+                    <figure class="lab-shot">
+                        <img src="assets/astrodash-curso-online.webp" width="1280" height="720"
+                            loading="lazy" decoding="async"
+                            alt="Capa do curso AstroDash: o mascote da ScorpionBits entre asteroides, com o texto Crie seu jogo na Godot, do zero ao jogo pronto.">
+                    </figure>
+                </div>
+
+                <div class="course-body">
+                    <span class="pill pill--live">Inscrições abertas</span>
+                    <h3 class="curso-titulo">AstroDash: seu primeiro jogo na Godot 4</h3>
+                    <p>
+                        O curso completo em vídeo, no seu ritmo. Você cria do zero
+                        um jogo de sobrevivência no espaço: nave com movimento em 8
+                        direções, asteroides que passam a mirar em você, explosões,
+                        recorde salvo e tela de Game Over. Não precisa saber
+                        programar: começamos pelo básico de nós e cenas.
+                    </p>
+
+                    <ul class="regua">
+                        <li><b>Formato</b> Online · aulas em vídeo</li>
+                        <li><b>Conteúdo</b> 7 módulos · 25 aulas</li>
+                        <li><b>Duração</b> +3 horas</li>
+                        <li><b>Acesso</b> Imediato · PIX ou cartão</li>
+                        <li><b>Engine</b> Godot 4.7 · GDScript</li>
+                    </ul>
+
+                    <div class="curso-acoes">
+                        <a class="btn btn--solid" href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=secao_cursos">
+                            Começar agora
+                            <svg class="icon">
+                                <use href="#i-arrow-right" />
+                            </svg>
+                        </a>
+                        <a class="btn btn--wire" href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=secao_cursos">Ver todos os cursos</a>
+                    </div>
                 </div>
             </div>
 
-            <div class="contato-body">
-                <h2 class="giant giant--contato" id="t-contato">Conte a sua ideia</h2>
+            <p class="cursos-grupo reveal">Já aconteceram</p>
 
-                <form class="pedido" action="solicitar.html" method="get">
-                    <label class="pedido-cell pedido-cell--select">
-                        <span class="sr-only">O que você precisa?</span>
-                        <select name="servico" required>
-                            <option value="">O que você precisa?</option>
-                            <option value="jogos">Um jogo sob medida</option>
-                            <option value="arte">Arte para o meu jogo</option>
-                            <option value="gamificacao">Um jogo para a minha empresa</option>
-                            <option value="oficinas">Uma oficina ou curso</option>
-                            <option value="outro">Outra coisa</option>
-                        </select>
-                    </label>
-                    <button class="pedido-cell pedido-cell--go" type="submit">Continuar o pedido</button>
-                </form>
-                <div class="pedido-notes">
-                    <p>Abre o formulário completo, com a sua escolha já marcada.</p>
-                    <p>Prefere e-mail? <a href="mailto:scorpionbits.contato@gmail.com">scorpionbits.contato@gmail.com</a></p>
-                </div>
+            <div class="cursos-feitos reveal">
+                <article class="curso-card">
+                    <img class="curso-card-foto" src="assets/astrodash-capa.webp" width="1280" height="720"
+                        loading="lazy" decoding="async"
+                        alt="Tela inicial do AstroDash em pixel art: o título ASTRODASH entre dois asteroides, com os botões Play e Quit.">
+                    <div>
+                        <span class="pill pill--next">Concluído · out/2026</span>
+                        <h3 class="curso-card-titulo">Mini curso AstroDash no IFSP</h3>
+                        <p>
+                            Oficina na Semana da Informática do IFSP Araraquara: em duas
+                            aulas a turma criou do zero, em Godot, o AstroDash. Os
+                            slides e os códigos estão abertos.
+                        </p>
+                        <ul class="curso-card-meta">
+                            <li>IFSP Araraquara</li>
+                            <li>2 aulas</li>
+                            <li>Godot 4.7</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="curso-card">
+                    <img class="curso-card-foto" src="assets/game-lab-turma.jpg" width="1200" height="900"
+                        loading="lazy" decoding="async"
+                        alt="Foto de grupo da turma do GameLab no fim do primeiro encontro, no SESC Araraquara.">
+                    <div>
+                        <span class="pill pill--next">Concluído · 22 set</span>
+                        <h3 class="curso-card-titulo">GameLab no SESC</h3>
+                        <p>
+                            15 encontros presenciais, do zero absoluto até um jogo 2D
+                            top-down completo em Godot.
+                        </p>
+                        <ul class="curso-card-meta">
+                            <li>SESC Araraquara</li>
+                            <li>15 encontros</li>
+                            <li>Godot</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="curso-card curso-card--convite">
+                    <div>
+                        <span class="pill pill--wip">Em breve</span>
+                        <h3 class="curso-card-titulo">Próximos cursos</h3>
+                        <p>
+                            Novos cursos online e novas turmas presenciais estão sendo
+                            preparados. As novidades saem primeiro na ScorpionBits Learn.
+                        </p>
+                        <a class="btn btn--wire" href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=proximos_cursos">Acompanhar na Learn</a>
+                    </div>
+                </article>
+            </div>
+        
+            <p class="cursos-grupo reveal">Por onde seguir</p>
+
+            <div class="duo reveal">
+                <article class="work-item duo-card">
+                    <span class="tag">Para você</span>
+                    <h3>Quero aprender</h3>
+                    <p>
+                        Cursos online gravados, no seu ritmo, na plataforma
+                        ScorpionBits Learn. Comece pelo AstroDash, do zero.
+                    </p>
+                    <a class="btn btn--solid" href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=quero_aprender">
+                        Ver os cursos online
+                        <svg class="icon">
+                            <use href="#i-arrow-right" />
+                        </svg>
+                    </a>
+                </article>
+
+                <article class="work-item duo-card">
+                    <span class="tag">Para escolas, empresas e eventos</span>
+                    <h3>Quero levar para minha escola ou empresa</h3>
+                    <p>
+                        Oficinas, cursos presenciais, extracurricular e game jams,
+                        no formato que a sua instituição precisa.
+                    </p>
+                    <a class="btn btn--solid" href="solicitar.html?servico=oficinas">
+                        Pedir uma proposta
+                        <svg class="icon">
+                            <use href="#i-arrow-right" />
+                        </svg>
+                    </a>
+                </article>
             </div>
         </section>
+
+        <!-- =============================================================
+             EQUIPE — cluster de avatares + palco arrastável
+             ============================================================= -->
+        <section class="wrap bay" id="equipe">
+            <header class="sec-head reveal" style="text-align:center;max-width:56ch;margin-inline:auto">
+                <span class="sec-index">06 / 06 — Equipe</span>
+                <h2 class="sec-title">Nossa equipe</h2>
+                <p class="sec-lead" style="margin-inline:auto">
+                    Programação, arte, game design e música ficam dentro de casa.
+                    Começamos em 6 e hoje somos 4 sócios. Escolha alguém abaixo.
+                </p>
+            </header>
+
+            <div class="reveal" data-roster>
+                <div class="roster" role="tablist" aria-label="Integrantes da ScorpionBits">
+                    <button class="roster-btn" role="tab" aria-selected="false"
+                        aria-label="Thales Hajes">
+                        <img src="assets/equipe/thales-rosto.webp" width="54" height="54" alt=""
+                            decoding="async">
+                    </button>
+                    <button class="roster-btn" role="tab" aria-selected="false"
+                        aria-label="Giovane Sotratto">
+                        <img src="assets/equipe/giovane-rosto.webp" width="54" height="54" alt=""
+                            decoding="async">
+                    </button>
+                    <button class="roster-btn" role="tab" aria-selected="false"
+                        aria-label="Milan Bahrami">
+                        <img src="assets/equipe/milan-rosto.webp" width="54" height="54" alt=""
+                            decoding="async">
+                    </button>
+                    <button class="roster-btn" role="tab" aria-selected="false"
+                        aria-label="Christian Amancio">
+                        <img src="assets/equipe/christian-rosto.webp" width="54" height="54" alt=""
+                            decoding="async">
+                    </button>
+                </div>
+
+                <div class="stage" data-stage>
+                    <p class="stage-ghost" data-ghost-out aria-hidden="true"></p>
+                    <div class="stage-track" data-track>
+                        <article class="slide" data-ghost="Thales">
+                            <div class="slide-retrato">
+                                <img src="assets/equipe/thales.webp" width="536" height="700"
+                                    alt="Thales Hajes" loading="lazy" decoding="async">
+                            </div>
+                            <div class="slide-body">
+                                <p class="slide-no"></p>
+                                <h3>Thales Hajes</h3>
+                                <p class="slide-role">Música & Sound Design</p>
+                                <p class="slide-bio">Compõe a trilha sonora e desenha os efeitos, da gravação à mixagem final.</p>
+                                <ul class="slide-tags">
+                                    <li>Trilha</li>
+                                    <li>Sound design</li>
+                                    <li>Mixagem</li>
+                                </ul>
+                                <a class="slide-link" href="https://github.com/thalesmiguelhajes" target="_blank" rel="noopener">
+                                    <svg class="icon icon--brand">
+                                        <use href="#i-github" />
+                                    </svg> @thalesmiguelhajes
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="slide" data-ghost="Giovane">
+                            <div class="slide-retrato">
+                                <img src="assets/equipe/giovane.webp" width="441" height="700"
+                                    alt="Giovane Sotratto" loading="lazy" decoding="async">
+                            </div>
+                            <div class="slide-body">
+                                <p class="slide-no"></p>
+                                <h3>Giovane Sotratto</h3>
+                                <p class="slide-role">Programação · Gameplay</p>
+                                <p class="slide-bio">Programa controle, câmera e a interação do jogador com o mundo.</p>
+                                <ul class="slide-tags">
+                                    <li>Godot</li>
+                                    <li>Controle & câmera</li>
+                                    <li>Game feel</li>
+                                </ul>
+                                <a class="slide-link" href="https://github.com/gisotra" target="_blank" rel="noopener">
+                                    <svg class="icon icon--brand">
+                                        <use href="#i-github" />
+                                    </svg> @gisotra
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="slide" data-ghost="Milan">
+                            <div class="slide-retrato">
+                                <img src="assets/equipe/milan.webp" width="346" height="700"
+                                    alt="Milan Bahrami" loading="lazy" decoding="async">
+                            </div>
+                            <div class="slide-body">
+                                <p class="slide-no"></p>
+                                <h3>Milan Bahrami</h3>
+                                <p class="slide-role">Programação · Sistemas</p>
+                                <p class="slide-bio">Programa a arquitetura do projeto: componentes, inventário, progressão e ferramentas internas.</p>
+                                <ul class="slide-tags">
+                                    <li>Arquitetura</li>
+                                    <li>Componentes</li>
+                                    <li>Ferramentas</li>
+                                </ul>
+                                <a class="slide-link" href="https://github.com/neverevis" target="_blank" rel="noopener">
+                                    <svg class="icon icon--brand">
+                                        <use href="#i-github" />
+                                    </svg> @neverevis
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="slide" data-ghost="Christian">
+                            <div class="slide-retrato">
+                                <img src="assets/equipe/christian.webp" width="514" height="700"
+                                    alt="Christian Amancio" loading="lazy" decoding="async">
+                            </div>
+                            <div class="slide-body">
+                                <p class="slide-no"></p>
+                                <h3>Christian Amancio</h3>
+                                <p class="slide-role">Arte · Animação</p>
+                                <p class="slide-bio">Leva o conceito até a arte final e anima personagens, inimigos e efeitos.</p>
+                                <ul class="slide-tags">
+                                    <li>Animação</li>
+                                    <li>Ilustração</li>
+                                    <li>Pixel art</li>
+                                </ul>
+                                <a class="slide-link" href="https://github.com/gidessu" target="_blank" rel="noopener">
+                                    <svg class="icon icon--brand">
+                                        <use href="#i-github" />
+                                    </svg> @gidessu
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="stage-bar">
+                    <button class="stage-btn" data-prev aria-label="Integrante anterior">
+                        <svg class="icon">
+                            <use href="#i-arrow-left" />
+                        </svg>
+                    </button>
+                    <div class="stage-rail" aria-hidden="true"><span data-rail></span></div>
+                    <span class="stage-count" data-count>01 / 04</span>
+                    <button class="stage-btn" data-next aria-label="Próximo integrante">
+                        <svg class="icon">
+                            <use href="#i-arrow-right" />
+                        </svg>
+                    </button>
+                </div>
+
+                <span class="stage-hint">clique num rosto ou arraste o painel</span>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             CONTATO
+             ============================================================= -->
+        <section class="wrap bay" id="contato">
+            <div class="contact reveal">
+                <div>
+                    <span class="sec-index">Contato</span>
+                    <h2>Vamos conversar</h2>
+                    <p>
+                        Para pedir um orçamento, o formulário é o caminho mais rápido.
+                        Para parceria, imprensa ou dúvida sobre o curso, escreve pra gente.
+                    </p>
+
+                    <div class="contact-actions">
+                        <a class="btn btn--solid btn--lg" href="solicitar.html">
+                            Solicitar serviço
+                            <svg class="icon">
+                                <use href="#i-arrow-right" />
+                            </svg>
+                        </a>
+                        <a class="email-link" href="mailto:scorpionbits.contato@gmail.com">
+                            <svg class="icon icon--lg">
+                                <use href="#i-mail" />
+                            </svg>
+                            scorpionbits.contato@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <ul class="social-list">
+                    <li>
+                        <a class="social-link" data-brand="github" href="https://github.com/scorpion-bits"
+                            target="_blank" rel="noopener">
+                            <svg class="icon icon--brand">
+                                <use href="#i-github" />
+                            </svg>
+                            GitHub
+                            <svg class="icon go">
+                                <use href="#i-arrow-right" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="social-link" data-brand="instagram" href="https://instagram.com/scorpionbits_"
+                            target="_blank" rel="noopener">
+                            <svg class="icon icon--brand">
+                                <use href="#i-instagram" />
+                            </svg>
+                            Instagram
+                            <svg class="icon go">
+                                <use href="#i-arrow-right" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="social-link" data-brand="linkedin"
+                            href="https://www.linkedin.com/company/scorpionbits" target="_blank" rel="noopener">
+                            <svg class="icon icon--brand">
+                                <use href="#i-linkedin" />
+                            </svg>
+                            LinkedIn
+                            <svg class="icon go">
+                                <use href="#i-arrow-right" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="social-link" data-brand="itch" href="https://scorpionbits.itch.io/" target="_blank"
+                            rel="noopener">
+                            <svg class="icon icon--brand">
+                                <use href="#i-itch" />
+                            </svg>
+                            itch.io
+                            <svg class="icon go">
+                                <use href="#i-arrow-right" />
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
     </main>
 
-    <!-- ============================================================ RODAPÉ -->
-    <footer class="board footer">
-        <div class="tile foot-statement">
-            <p>Ideias que viram jogo, desde maio de 2026.</p>
-            <small>© 2026 ScorpionBits</small>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="dock-brand" style="margin-right:0">
+                        <img src="assets/logo-glyph.png" width="25" height="28" alt="" loading="lazy">
+                        <span>Scorpion<em>Bits</em></span>
+                    </a>
+                    <p>
+                        Estúdio que cria jogos e ensina a criar jogos.
+                        Feito no Brasil, em Godot.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Jogar</h4>
+                    <ul>
+                        <li><a href="jogos.html">Todos os jogos</a></li>
+                        <li><a href="jogo/">Jogar Idle Bits</a></li>
+                        <li><a href="loja/">Jogar Loja do Aventureiro</a></li>
+                        <li><a href="portfolio.html">Portfólio completo</a></li>
+                        <li><a href="https://scorpionbits.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contratar</h4>
+                    <ul>
+                        <li><a href="servicos.html">Serviços</a></li>
+                        <li><a href="solicitar.html">Solicitar serviço</a></li>
+                        <li><a href="sobre.html">Sobre nós</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Aprender</h4>
+                    <ul>
+                        <li><a href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">ScorpionBits Learn</a></li>
+                        <li><a href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">Curso online AstroDash</a></li>
+                        <li><a href="index.html#curso">Cursos e oficinas</a></li>
+                        <li>
+                            <a href="https://scorpionbits.com/mini-curso-astrodash/slides/#1" target="_blank"
+                                rel="noopener">Material do AstroDash</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 ScorpionBits. Todos os direitos reservados.</p>
+                <ul class="footer-redes">
+                    <li><a href="https://github.com/scorpion-bits" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://instagram.com/scorpionbits_" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://www.linkedin.com/company/scorpionbits" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+                <p><a href="mailto:scorpionbits.contato@gmail.com">scorpionbits.contato@gmail.com</a></p>
+            </div>
         </div>
-
-        <nav class="tile foot-nav" aria-label="Páginas do site">
-            <ul>
-                <li><a href="jogos.html">Jogos</a></li>
-                <li><a href="servicos.html">Serviços</a></li>
-                <li><a href="portfolio.html">Portfólio</a></li>
-                <li><a href="sobre.html">Sobre</a></li>
-                <li><a href="contato.html">Contato</a></li>
-            </ul>
-        </nav>
-
-        <div class="tile foot-redes">
-            <ul aria-label="Redes">
-                <li><a href="https://github.com/scorpion-bits" target="_blank" rel="noopener">GitHub</a></li>
-                <li><a href="https://instagram.com/scorpionbits_" target="_blank" rel="noopener">Instagram</a></li>
-                <li><a href="https://www.linkedin.com/company/scorpionbits" target="_blank" rel="noopener">LinkedIn</a></li>
-                <li><a href="https://scorpionbits.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
-            </ul>
-        </div>
-
-        <div class="tile foot-mail">
-            <p>Araraquara, SP</p>
-            <a href="mailto:scorpionbits.contato@gmail.com">scorpionbits.contato@gmail.com</a>
-        </div>
-
-        <div class="tile foot-mark">
-            <img src="assets/logo-mark.webp" width="540" height="594" loading="lazy" decoding="async" alt="">
-            <p class="foot-word">ScorpionBits</p>
-        </div>
-
-        <a class="tile foot-go" href="solicitar.html">
-            <span class="h3">Vamos fazer um jogo</span>
-            <svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 38 10M16 10h22v22"/></svg>
-        </a>
     </footer>
 
-    <script src="js/home.js?v=1" defer></script>
+    <script src="js/main.js?v=94" defer></script>
 </body>
 
 </html>
