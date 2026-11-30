@@ -248,7 +248,7 @@
     }
 
     /* ------------------------------------------- mascote animado -- */
-    /* O poster estático (48 KB) entra no primeiro paint; a animação só
+    /* O poster estático (WebP, ~28 KB) entra no primeiro paint; a animação só
        começa a baixar depois do load e substitui o poster com um fade.
        Assim ela nunca atrasa a renderização inicial.
 
@@ -262,7 +262,7 @@
 
        1. `canPlayType`: o WebKit do iOS não toca VP9 em WebM e devolve
           string vazia. Perguntar ANTES de definir o src é o que evita
-          baixar 3,8 MB no celular para depois jogar fora.
+          baixar o vídeo no celular para depois jogar fora.
        2. Safari, pelo `navigator.vendor`. Ele DECODIFICA VP9 mas ignora o
           canal alpha, e mostraria um retângulo preto sólido no lugar da
           transparência — pior que não animar.
@@ -380,10 +380,9 @@
         }
 
         /* Pausa a decodificação quando o mascote sai da tela e retoma
-           quando volta. O arquivo é grande (o vídeo em si, não algo que dê
-           para adiar) e decodificar quadro a quadro é o tipo de trabalho
-           contínuo que mais pesa num aparelho fraco — pausar fora da tela
-           é a única redução de custo possível sem tocar no arquivo.
+           quando volta. Decodificar quadro a quadro, a 60 fps, é o tipo de
+           trabalho contínuo que mais pesa num aparelho fraco, e fora da
+           tela ele não serve para nada.
            `.play()` sem fonte carregada ainda é inofensivo: a promessa só
            rejeita, e o catch descarta. */
         if (video && "IntersectionObserver" in window) {

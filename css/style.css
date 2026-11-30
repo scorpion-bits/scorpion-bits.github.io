@@ -1293,7 +1293,8 @@ p {
     left: 50%;
     z-index: 2;
     width: var(--orb-w);
-    aspect-ratio: 442 / 588;
+    /* a proporção do poster e do vídeo (456x530), que têm o mesmo quadro */
+    aspect-ratio: 456 / 530;
     transform: translate(-50%, -50%);
     display: grid;
     place-items: center;
@@ -1425,33 +1426,25 @@ p {
 
 /* Mascote animado: vídeo WebM com alpha.
 
-   O WebP animado que morava aqui era menor (1,1 MB contra 3,8 MB) e tinha
-   a vantagem de tocar no Safari, mas travava o iPhone: `<img>` animado é
-   decodificado quadro a quadro na thread principal, sem aceleração. Vídeo
-   vai para o decodificador, e onde não der, cai no poster.
+   Um WebP animado já morou aqui e tinha a vantagem de tocar no Safari,
+   mas travava o iPhone: `<img>` animado é decodificado quadro a quadro na
+   thread principal, sem aceleração. Vídeo vai para o decodificador, e
+   onde não der, cai no poster.
 
-   O quadro veio em 1917x1078 com o logo ocupando só 776x988 — 63% é
-   margem transparente. Como a margem é invisível, compenso ampliando o
-   vídeo até o CONTEÚDO bater com --orb-w: 776/1917 = 40,5%, então a
-   largura precisa ser --orb-w / 0,405 = --orb-w * 2,47.
+   A animação da logo nova veio num quadro 1920x1080 com o escorpião
+   ocupando só ~440x510 no meio. O vídeo foi recortado para 456x530 em
+   volta da união de todos os quadros (o pulo inteiro cabe) e o poster é o
+   quadro 0 com o MESMO recorte. Assim o vídeo só precisa cobrir a caixa
+   do poster, sem conta de ampliação nem margem calculada — e o arquivo
+   caiu de 4 MB para ~300 KB.
 
-   Centralização por margem calculada, não por grid nem por transform:
-   o vídeo é mais largo que a célula, e item de grid que transborda o
-   Chrome ancora no início em vez de centralizar; `translate(-50%)` resolve
-   a porcentagem contra a própria caixa, que muda quando os metadados
-   chegam. Metade da largura = --orb-w * 1.235; metade da altura = * 0.6945.
-
-   `animation: none` porque a flutuação já vem embutida no vídeo — somar a
-   do CSS daria dois balanços fora de fase. */
+   `animation: none` porque o movimento já vem embutido no vídeo — somar a
+   flutuação do CSS daria dois balanços fora de fase. */
 .hero-mascot--anim {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: calc(var(--orb-w) * 2.47);
-    height: auto;
-    max-width: none;
-    margin-left: calc(var(--orb-w) * -1.235);
-    margin-top: calc(var(--orb-w) * -0.6945);
+    inset: 0;
+    width: 100%;
+    height: 100%;
     animation: none;
     opacity: 0;
     transition: opacity 0.5s ease;
