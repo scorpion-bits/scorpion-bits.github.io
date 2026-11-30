@@ -48,7 +48,8 @@
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/grotesk-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
     <link rel="preload" as="image" href="assets/logo-poster.webp" type="image/webp">
-    <link rel="stylesheet" href="css/style.css?v=98">
+    <link rel="stylesheet" href="css/style.css?v=99">
+    <link rel="stylesheet" href="css/home.css?v=2">
     <script>
         /* Modo leve: decidido antes da primeira pintura. Níveis: 1 = sem os
            efeitos decorativos; 2 = também sem o vídeo do mascote. Vem de
@@ -337,42 +338,11 @@
     <main id="conteudo">
 
         <!-- =============================================================
-             HERO — tipografia gigante em camadas com o mascote no meio
+             HERO — o título à esquerda; o mascote num pedestal de cubos à
+             direita, com as órbitas atrás. Embaixo, o estúdio em números.
              ============================================================= -->
-        <section class="wrap hero" id="topo">
-            <nav class="hero-rail hero-rail--l" aria-label="Seções">
-                <a href="#topo" class="is-on" aria-label="Seção 01: início">01</a>
-                <a href="#caminhos" aria-label="Seção 02: por onde começar">02</a>
-                <a href="#jogos" aria-label="Seção 03: jogos">03</a>
-                <a href="#servicos" aria-label="Seção 04: serviços">04</a>
-                <a href="#curso" aria-label="Seção 05: cursos">05</a>
-                <a href="#equipe" aria-label="Seção 06: equipe">06</a>
-            </nav>
-
-            <div class="hero-rail hero-rail--r">
-                <a class="icon-btn" data-brand="github" href="https://github.com/scorpion-bits" target="_blank"
-                    rel="noopener" aria-label="GitHub">
-                    <svg class="icon icon--brand">
-                        <use href="#i-github" />
-                    </svg>
-                </a>
-                <a class="icon-btn" data-brand="instagram" href="https://instagram.com/scorpionbits_" target="_blank"
-                    rel="noopener" aria-label="Instagram">
-                    <svg class="icon icon--brand">
-                        <use href="#i-instagram" />
-                    </svg>
-                </a>
-                <a class="icon-btn" data-brand="itch" href="https://scorpionbits.itch.io/" target="_blank"
-                    rel="noopener" aria-label="itch.io">
-                    <svg class="icon icon--brand">
-                        <use href="#i-itch" />
-                    </svg>
-                </a>
-            </div>
-
-
-            <div class="hero-mid">
-            <div class="hero-stage">
+        <section class="wrap hero hx" id="topo">
+            <div class="hx-copy">
                 <!-- O nome acessível vem do aria-label: as duas linhas visíveis são
                      aria-hidden porque a máquina de escrever muda o texto delas. -->
                 <h1 class="hero-type" aria-label="ScorpionBits: ideias que viram jogo">
@@ -380,7 +350,29 @@
                     <span class="hero-l3" aria-hidden="true"><span class="hero-ln">viram jogo<em>.</em></span></span>
                 </h1>
 
-            <div class="hero-orb" aria-hidden="true">
+                <p class="hero-lead">
+                    Estúdio de jogos de Araraquara. Criamos jogos que rodam no
+                    navegador e ensinamos a criar os seus, na Godot.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="btn btn--solid btn--lg" href="#jogos">
+                        Jogar
+                        <svg class="icon">
+                            <use href="#i-arrow-right" />
+                        </svg>
+                    </a>
+                    <a class="btn btn--wire btn--lg" href="servicos.html">Contratar</a>
+                    <a class="btn btn--wire btn--lg" href="#curso">Aprender</a>
+                </div>
+            </div>
+
+            <div class="hx-stage">
+                <img class="hx-cube hx-cube--a" src="assets/cubo.svg" width="82" height="82" alt="">
+                <img class="hx-cube hx-cube--b" src="assets/cubo.svg" width="82" height="82" alt="">
+                <img class="hx-cube hx-cube--c" src="assets/cubo.svg" width="82" height="82" alt="">
+
+                <div class="hero-orb">
                 <svg class="orbit" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
                     <defs>
                         <g id="orb-cube">
@@ -433,186 +425,164 @@
                         <use href="#orb-cube" transform="translate(102.4 134.2) scale(0.6)"/>
                     </g>
                 </svg>
-                <img class="hero-mascot" src="assets/logo-poster.webp" width="456" height="530" fetchpriority="high"
-                    alt="Mascote da ScorpionBits: um escorpião montado com cubos isométricos">
-                <video class="hero-mascot hero-mascot--anim" data-anim="assets/logo-anim.webm?v=2"
-                    width="456" height="530" muted loop playsinline preload="none" aria-hidden="true"
-                    disablepictureinpicture disableremoteplayback></video>
-                <!-- Link de verdade: sem JS leva ao jogo em jogos.html; com JS,
-                     o main.js abre o jogo aqui mesmo, por cima da página. -->
-                <a class="hero-play" href="jogos.html#rabo-de-cubos" data-game-open
-                    aria-label="Jogar Rabo de Cubos, um jogo escondido no escorpião"></a>
-            </div>
-
-            <p class="hero-note hero-note--l">
-                <i></i>
-                <span><b>Estúdio</b>criamos jogos</span>
-            </p>
-
-            <p class="hero-note hero-note--r">
-                <i></i>
-                <span><b>Escola</b>ensinamos a criar</span>
-            </p>
-            </div>
-
-            <p class="hero-lead">
-                A <strong>ScorpionBits</strong> é um estúdio que cria jogos e ensina a criar jogos.
-            </p>
-
-            <div class="hero-actions">
-                <a class="btn btn--solid btn--lg" href="#jogos">
-                    Jogar
-                    <svg class="icon">
-                        <use href="#i-arrow-right" />
-                    </svg>
-                </a>
-                <a class="btn btn--wire btn--lg" href="servicos.html">Contratar</a>
-                <a class="btn btn--wire btn--lg" href="#curso">Aprender</a>
-            </div>
-            </div>
-
-            <div class="hero-base">
-                <p class="hero-stat">
-                    <b>7</b>
-                    <span>módulos no curso online</span>
-                </p>
-
-                <a class="hero-cue" href="#caminhos">
-                    <i>
-                        <svg class="icon">
-                            <use href="#i-arrow-down" />
-                        </svg>
-                    </i>
-                    role para baixo
-                </a>
-
-                <div class="hero-stack">
-                    <span class="hero-stack-label">Stack</span>
-                    <ul class="hero-strip">
-                        <li>
-                            <svg class="icon icon--brand">
-                                <use href="#i-godot" />
-                            </svg> GODOT
-                        </li>
-                        <li>
-                            <svg class="icon">
-                                <use href="#i-code" />
-                            </svg> GDSCRIPT
-                        </li>
-                        <li>
-                            <svg class="icon icon--brand">
-                                <use href="#i-aseprite" />
-                            </svg> ASEPRITE
-                        </li>
-                        <li>
-                            <svg class="icon">
-                                <use href="#i-music" />
-                            </svg> FL STUDIO
-                        </li>
-                    </ul>
+                    <svg class="pedestal" viewBox="-148 -28 296 172" aria-hidden="true" focusable="false"><polygon class="pl" points="-41.28,0.0 0.0,20.64 0.0,40.64 -41.28,20.0"/><polygon class="pr" points="0.0,20.64 41.28,0.0 41.28,20.0 0.0,40.64"/><polygon class="pt" points="0.0,-20.64 41.28,0.0 0.0,20.64 -41.28,0.0"/><polygon class="pl" points="-89.28,24.0 -48.0,44.64 -48.0,64.64 -89.28,44.0"/><polygon class="pr" points="-48.0,44.64 -6.719999999999999,24.0 -6.719999999999999,44.0 -48.0,64.64"/><polygon class="pt" points="-48.0,3.3599999999999994 -6.719999999999999,24.0 -48.0,44.64 -89.28,24.0"/><polygon class="pl" points="6.719999999999999,24.0 48.0,44.64 48.0,64.64 6.719999999999999,44.0"/><polygon class="pr" points="48.0,44.64 89.28,24.0 89.28,44.0 48.0,64.64"/><polygon class="pt" points="48.0,3.3599999999999994 89.28,24.0 48.0,44.64 6.719999999999999,24.0"/><polygon class="pl" points="-137.28,48.0 -96.0,68.64 -96.0,88.64 -137.28,68.0"/><polygon class="pr" points="-96.0,68.64 -54.72,48.0 -54.72,68.0 -96.0,88.64"/><polygon class="pt" points="-96.0,27.36 -54.72,48.0 -96.0,68.64 -137.28,48.0"/><polygon class="pl" points="-41.28,48.0 0.0,68.64 0.0,88.64 -41.28,68.0"/><polygon class="pr" points="0.0,68.64 41.28,48.0 41.28,68.0 0.0,88.64"/><polygon class="pt pt--on" points="0.0,27.36 41.28,48.0 0.0,68.64 -41.28,48.0"/><polygon class="pl" points="54.72,48.0 96.0,68.64 96.0,88.64 54.72,68.0"/><polygon class="pr" points="96.0,68.64 137.28,48.0 137.28,68.0 96.0,88.64"/><polygon class="pt" points="96.0,27.36 137.28,48.0 96.0,68.64 54.72,48.0"/><polygon class="pl" points="-89.28,72.0 -48.0,92.64 -48.0,112.64 -89.28,92.0"/><polygon class="pr" points="-48.0,92.64 -6.719999999999999,72.0 -6.719999999999999,92.0 -48.0,112.64"/><polygon class="pt" points="-48.0,51.36 -6.719999999999999,72.0 -48.0,92.64 -89.28,72.0"/><polygon class="pl" points="6.719999999999999,72.0 48.0,92.64 48.0,112.64 6.719999999999999,92.0"/><polygon class="pr" points="48.0,92.64 89.28,72.0 89.28,92.0 48.0,112.64"/><polygon class="pt" points="48.0,51.36 89.28,72.0 48.0,92.64 6.719999999999999,72.0"/><polygon class="pl" points="-41.28,96.0 0.0,116.64 0.0,136.64 -41.28,116.0"/><polygon class="pr" points="0.0,116.64 41.28,96.0 41.28,116.0 0.0,136.64"/><polygon class="pt" points="0.0,75.36 41.28,96.0 0.0,116.64 -41.28,96.0"/></svg>
+                    <img class="hero-mascot" src="assets/logo-poster.webp" width="456" height="530" fetchpriority="high"
+                        alt="Mascote da ScorpionBits: um escorpião montado com cubos isométricos">
+                    <video class="hero-mascot hero-mascot--anim" data-anim="assets/logo-anim.webm?v=2"
+                        poster="assets/logo-poster.webp" width="456" height="530" muted loop playsinline
+                        preload="none" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>
+                    <!-- Link de verdade: sem JS leva ao jogo em jogos.html; com JS,
+                         o main.js abre o jogo aqui mesmo, por cima da página. -->
+                    <a class="hero-play" href="jogos.html#rabo-de-cubos" data-game-open
+                        aria-label="Jogar Rabo de Cubos, um jogo escondido no escorpião"></a>
                 </div>
             </div>
-        </section>
 
-        <!-- =============================================================
-             OS TRÊS CAMINHOS — cada público acha o seu logo abaixo do hero
-             ============================================================= -->
-        <section class="wrap bay bay--tight" id="caminhos">
-            <header class="sec-head reveal" style="max-width:52ch">
-                <span class="sec-index">02 / 06 — Por onde começar</span>
-                <h2 class="sec-title">O que traz você aqui?</h2>
-            </header>
-
-            <ul class="paths reveal stagger">
-                <li>
-                    <a class="work-item path" href="#jogos">
-                        <span class="path-num">01 — Jogar</span>
-                        <svg class="path-cube" viewBox="-11 -11 22 22" aria-hidden="true" focusable="false">
-                            <path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z M0 0 L0 -9 M0 0 L-7.8 4.5 M0 0 L7.8 4.5"
-                                fill="none" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round" />
-                        </svg>
-                        <h3>Quero jogar</h3>
-                        <p>Jogos gratuitos para abrir agora, no navegador ou no itch.io.</p>
-                        <span class="path-go">
-                            Ver os jogos
-                            <svg class="icon">
-                                <use href="#i-arrow-right" />
-                            </svg>
-                        </span>
-                    </a>
-                </li>
-                <li>
-                    <a class="work-item path path--blue" href="servicos.html">
-                        <span class="path-num">02 — Contratar</span>
-                        <svg class="path-cube" viewBox="-11 -11 22 22" aria-hidden="true" focusable="false">
-                            <path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z M0 0 L0 -9 M0 0 L-7.8 4.5 M0 0 L7.8 4.5"
-                                fill="none" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round" />
-                        </svg>
-                        <h3>Quero contratar</h3>
-                        <p>Um jogo, a arte de um jogo ou um treinamento gamificado para a sua empresa.</p>
-                        <span class="path-go">
-                            Ver os serviços
-                            <svg class="icon">
-                                <use href="#i-arrow-right" />
-                            </svg>
-                        </span>
-                    </a>
-                </li>
-                <li>
-                    <a class="work-item path path--violet" href="#curso">
-                        <span class="path-num">03 — Aprender</span>
-                        <svg class="path-cube" viewBox="-11 -11 22 22" aria-hidden="true" focusable="false">
-                            <path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z M0 0 L0 -9 M0 0 L-7.8 4.5 M0 0 L7.8 4.5"
-                                fill="none" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round" />
-                        </svg>
-                        <h3>Quero aprender</h3>
-                        <p>Cursos online para você e oficinas para escolas, empresas e eventos.</p>
-                        <span class="path-go">
-                            Ver os cursos
-                            <svg class="icon">
-                                <use href="#i-arrow-right" />
-                            </svg>
-                        </span>
-                    </a>
-                </li>
+            <ul class="hx-hud" aria-label="O estúdio em números">
+                <li><img src="assets/cubo.svg" width="82" height="82" alt=""><b>5</b><span>jogos no ar, 3 no navegador</span></li>
+                <li><img src="assets/cubo.svg" width="82" height="82" alt=""><b>25</b><span>aulas no curso de Godot</span></li>
+                <li><img src="assets/cubo.svg" width="82" height="82" alt=""><b>45h</b><span>de aula na turma do SESC</span></li>
+                <li><img src="assets/cubo.svg" width="82" height="82" alt=""><b>4</b><span>sócios, tudo feito em casa</span></li>
             </ul>
         </section>
 
         <!-- =============================================================
-             JOGOS — no ar com "Jogar agora"; os do forno ficam separados. A lista completa é o jogos.html.
+             JOGOS — uma tela de seleção, como num menu de jogo: a lista à
+             esquerda escolhe o jogo em destaque. Sem JS (e no celular) os
+             cinco aparecem um embaixo do outro.
              ============================================================= -->
-        <section class="wrap bay" id="jogos">
-            <header class="sec-head reveal" style="max-width:52ch">
-                <span class="sec-index">03 / 06 — Jogos</span>
-                <h2 class="sec-title">Escolha um<br>e jogue agora</h2>
-                <p class="sec-lead">
-                    Todos de graça. Os de navegador abrem direto aqui no site, no
-                    computador e no celular; os outros estão no itch.io.
-                </p>
+        <section class="wrap bay jx" id="jogos">
+            <header class="jx-head reveal">
+                <div>
+                    <h2 class="sec-title">Escolha um jogo</h2>
+                    <p class="sec-lead">
+                        Todos de graça. Três rodam aqui no site, no computador e no
+                        celular; Tirania e AstroDash estão no itch.io.
+                    </p>
+                </div>
+                <a class="jx-all" href="jogos.html">
+                    Todos os jogos
+                    <svg class="icon">
+                        <use href="#i-arrow-right" />
+                    </svg>
+                </a>
             </header>
 
-            <div class="games reveal stagger">
-                <article class="work-item game">
-                    <div class="game-cover">
-                        <img src="assets/projetos/tirania.webp" width="1023" height="604"
-                            loading="lazy" decoding="async"
+            <div class="jx-select reveal" data-select>
+                <div class="jx-tabs" aria-label="Jogos no ar">
+                    <button type="button" class="jx-tab" data-pick="idle" aria-controls="jogo-idle" aria-pressed="true" style="--c:#5ac8ff">
+                        <img src="assets/projetos/idle.webp" width="1440" height="810" alt="" decoding="async">
+                        <span><b>Idle Bits</b>Navegador</span>
+                    </button>
+                    <button type="button" class="jx-tab" data-pick="loja" aria-controls="jogo-loja" aria-pressed="false" style="--c:#e7a04a">
+                        <img src="assets/projetos/loja.webp" width="1440" height="810" alt="" decoding="async">
+                        <span><b>Loja do Aventureiro</b>Navegador</span>
+                    </button>
+                    <button type="button" class="jx-tab" data-pick="rabo" aria-controls="jogo-rabo" aria-pressed="false" style="--c:#5de1ff">
+                        <img src="assets/projetos/rabo-de-cubos.webp" width="1440" height="810" alt="" decoding="async">
+                        <span><b>Rabo de Cubos</b>Navegador</span>
+                    </button>
+                    <button type="button" class="jx-tab" data-pick="tirania" aria-controls="jogo-tirania" aria-pressed="false" style="--c:#e0574c">
+                        <img src="assets/projetos/tirania.webp" width="1023" height="604" alt="" decoding="async">
+                        <span><b>Tirania</b>itch.io</span>
+                    </button>
+                    <button type="button" class="jx-tab" data-pick="astrodash" aria-controls="jogo-astrodash" aria-pressed="false" style="--c:#e66ad5">
+                        <img src="assets/projetos/astrodash.webp" width="1440" height="810" alt="" decoding="async">
+                        <span><b>AstroDash</b>itch.io</span>
+                    </button>
+                </div>
+
+                <article class="jx-game is-on" id="jogo-idle" data-game="idle" style="--c:#5ac8ff">
+                    <div class="jx-shot">
+                        <img src="assets/projetos/idle.webp" width="1440" height="810" loading="lazy" decoding="async"
+                            alt="Tela do Idle Bits: um cubo isométrico sobre um pedestal, com o contador de bits no topo e painéis de upgrades nas laterais.">
+                    </div>
+                    <div class="jx-info">
+                        <span class="pill pill--live">No ar · Navegador</span>
+                        <h3>Idle Bits</h3>
+                        <p>Um clicker isométrico que roda direto no navegador: clique no cubo, monte o seu estúdio, evolua e explore uma árvore com 100 habilidades. Sem instalar nada.</p>
+                        <ul class="tool-list">
+                            <li>Navegador</li>
+                            <li>Computador</li>
+                            <li>Celular</li>
+                            <li>Grátis</li>
+                        </ul>
+                        <div class="jx-actions">
+                            <a class="btn btn--solid" href="jogo/">
+                                Jogar agora
+                                <svg class="icon">
+                                    <use href="#i-arrow-right" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="jx-game" id="jogo-loja" data-game="loja" style="--c:#e7a04a">
+                    <div class="jx-shot">
+                        <img src="assets/projetos/loja.webp" width="1440" height="810" loading="lazy" decoding="async"
+                            alt="Loja do Aventureiro em jogo: o aldeão Tobias no balcão procurando algo de armas, as prateleiras com comida, poções e armas, e os três preços para escolher: barato, justo e caro.">
+                    </div>
+                    <div class="jx-info">
+                        <span class="pill pill--live">No ar · Navegador</span>
+                        <h3>Loja do Aventureiro</h3>
+                        <p>Gerencie uma loja de aventureiros: escolha o preço de cada item, produza o estoque, contrate funcionários e abra filiais em outras cidades.</p>
+                        <ul class="tool-list">
+                            <li>Navegador</li>
+                            <li>Computador</li>
+                            <li>Celular</li>
+                            <li>Grátis</li>
+                        </ul>
+                        <div class="jx-actions">
+                            <a class="btn btn--solid" href="loja/">
+                                Jogar agora
+                                <svg class="icon">
+                                    <use href="#i-arrow-right" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="jx-game" id="jogo-rabo" data-game="rabo" style="--c:#5de1ff">
+                    <div class="jx-shot">
+                        <img src="assets/projetos/rabo-de-cubos.webp" width="1440" height="810" loading="lazy" decoding="async"
+                            alt="Rabo de Cubos em jogo: uma cauda longa de cubos azuis serpenteia no meio do tabuleiro isométrico, com um cubo vermelho brilhante no canto.">
+                    </div>
+                    <div class="jx-info">
+                        <span class="pill pill--live">No ar · Navegador</span>
+                        <h3>Rabo de Cubos</h3>
+                        <p>A cobrinha em visual isométrico: você é o escorpião da ScorpionBits e cada bit que pega vira um cubo na cauda. É o mesmo jogo escondido no mascote lá do topo.</p>
+                        <ul class="tool-list">
+                            <li>Navegador</li>
+                            <li>Computador</li>
+                            <li>Celular</li>
+                            <li>Grátis</li>
+                        </ul>
+                        <div class="jx-actions">
+                            <a class="btn btn--solid" href="jogos.html#rabo-de-cubos">
+                                Jogar agora
+                                <svg class="icon">
+                                    <use href="#i-arrow-right" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="jx-game" id="jogo-tirania" data-game="tirania" style="--c:#e0574c">
+                    <div class="jx-shot">
+                        <img src="assets/projetos/tirania.webp" width="1023" height="604" loading="lazy" decoding="async"
                             alt="Ilustração de um homem de capa vermelha e gola de pelo, ajoelhado sob um foco de luz e segurando uma coroa.">
                     </div>
-                    <div class="game-body">
-                        <span class="pill pill--live">No ar</span>
+                    <div class="jx-info">
+                        <span class="pill pill--live">No ar · itch.io</span>
                         <h3>Tirania</h3>
-                        <p>
-                            A nobreza fugiu levando a comida e a água do reino. Como
-                            Aurora, você resgata provisões nas ruelas esquecidas e sobe
-                            ao trono para um duelo decisivo com o rei.
-                        </p>
+                        <p>A nobreza fugiu levando a comida e a água do reino. Como Aurora, você resgata provisões nas ruelas esquecidas e sobe ao trono para um duelo com o rei. Criado e publicado pela turma do GameLab, no SESC Araraquara.</p>
                         <ul class="tool-list">
                             <li>Web</li>
                             <li>Windows</li>
                             <li>Linux</li>
                             <li>Grátis</li>
                         </ul>
-                        <div class="game-actions">
+                        <div class="jx-actions">
                             <a class="btn btn--solid" href="https://scorpionbits.itch.io/tirania" target="_blank" rel="noopener">
                                 Jogar agora
                                 <svg class="icon">
@@ -622,27 +592,21 @@
                         </div>
                     </div>
                 </article>
-
-                <article class="work-item game">
-                    <div class="game-cover">
-                        <img src="assets/projetos/astrodash.webp" width="1440" height="810"
-                            loading="lazy" decoding="async"
+                <article class="jx-game" id="jogo-astrodash" data-game="astrodash" style="--c:#e66ad5">
+                    <div class="jx-shot">
+                        <img src="assets/projetos/astrodash.webp" width="1440" height="810" loading="lazy" decoding="async"
                             alt="Tela de título do AstroDash, em pixel art: o nome do jogo cruzando um céu estrelado entre dois meteoros.">
                     </div>
-                    <div class="game-body">
-                        <span class="pill pill--live">No ar</span>
+                    <div class="jx-info">
+                        <span class="pill pill--live">No ar · itch.io</span>
                         <h3>AstroDash</h3>
-                        <p>
-                            Pilote entre meteoros e obstáculos num jogo de gameplay
-                            direto e rápido. O Modo História, com fases e chefes, está
-                            em desenvolvimento.
-                        </p>
+                        <p>Pilote entre meteoros num arcade espacial em pixel art, de gameplay direto e rápido. É o jogo que você constrói do zero no nosso curso de Godot.</p>
                         <ul class="tool-list">
                             <li>Web</li>
                             <li>Windows</li>
                             <li>Grátis</li>
                         </ul>
-                        <div class="game-actions">
+                        <div class="jx-actions">
                             <a class="btn btn--solid" href="https://scorpionbits.itch.io/astrodash" target="_blank" rel="noopener">
                                 Jogar agora
                                 <svg class="icon">
@@ -655,82 +619,34 @@
                 </article>
             </div>
 
-            <!-- Idle Bits: roda aqui mesmo no site (jogo/). Em formato "feature" porque a grade
-                 acima tem 2 colunas e um terceiro cartão sobraria sozinho na linha de baixo. -->
-            <div class="games games--stack reveal stagger" style="margin-top:clamp(1rem,2.5vw,1.5rem)">
-                <article class="work-item game game--feature">
-                    <div class="game-cover">
-                        <img src="assets/projetos/idle.webp" width="1440" height="810"
-                            loading="lazy" decoding="async"
-                            alt="Tela do Idle Bits: um cubo isométrico sobre um pedestal, com o contador de bits no topo e painéis de upgrades nas laterais.">
+            <h3 class="jx-sub reveal">No forno</h3>
+            <div class="jx-forno reveal stagger">
+                <article class="jx-wip">
+                    <div class="jx-wip-shot">
+                        <img src="assets/projetos/tower-defence.webp" width="960" height="540" loading="lazy" decoding="async"
+                            alt="Árvore de habilidades do Tower Defence: oito ícones de torres em círculo, cercados por nós vazios.">
                     </div>
-                    <div class="game-body">
-                        <span class="pill pill--live">No ar</span>
-                        <h3>Idle Bits</h3>
-                        <p>
-                            Um clicker isométrico que roda direto no navegador: clique no
-                            cubo, monte seu estúdio, evolua e explore uma árvore com 100
-                            habilidades. Sem instalar nada.
-                        </p>
-                        <ul class="tool-list">
-                            <li>Navegador</li>
-                            <li>Computador</li>
-                            <li>Celular</li>
-                            <li>Grátis</li>
-                        </ul>
-                        <div class="game-actions">
-                            <a class="btn btn--solid" href="jogo/">
-                                Jogar agora
-                                <svg class="icon">
-                                    <use href="#i-arrow-right" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-
-            <p class="tag work-label">No forno</p>
-
-            <div class="games games--trio reveal stagger">
-                <article class="work-item work-item--sm">
                     <span class="pill pill--wip">Em desenvolvimento</span>
-                    <h3>Tower Defence</h3>
-                    <p>
-                        Defesa de torres com árvore de habilidades e crafting: você
-                        fabrica as próprias torres. Oito tipos já estão configurados.
-                    </p>
+                    <h4>Tower Defence</h4>
+                    <p>Você fabrica as próprias torres, com árvore de habilidades, crafting, loja e inventário. Oito tipos de torre já estão configurados.</p>
                 </article>
-
-                <article class="work-item work-item--sm">
+                <article class="jx-wip">
+                    <div class="jx-wip-shot">
+                        <img src="assets/projetos/noir.webp" width="1172" height="660" loading="lazy" decoding="async"
+                            alt="Pixel art de um detetive de cabelo claro em seu escritório, com mapa da cidade, relógio, lâmpada de mesa e telefone.">
+                    </div>
                     <span class="pill pill--wip">Pré-produção</span>
-                    <h3>Sitis</h3>
-                    <p>
-                        Ação top-down em pixel art. Presa numa dungeon sem água, Iris
-                        luta para chegar à superfície com poderes que gastam a própria
-                        hidratação.
-                    </p>
+                    <h4>Projeto noir</h4>
+                    <p>Investigação com estética noir, em pixel art. O detetive e o escritório já estão desenhados; as mecânicas estão em planejamento.</p>
                 </article>
-
-                <article class="work-item work-item--sm">
+                <article class="jx-wip">
+                    <div class="jx-wip-shot jx-wip-shot--sitis" aria-hidden="true">
+                        <svg viewBox="0 0 236 40"><rect x="0" y="0" width="20" height="40" rx="6" class="agua"/><rect x="24" y="0" width="20" height="40" rx="6" class="agua"/><rect x="48" y="0" width="20" height="40" rx="6" class="agua"/><rect x="72" y="0" width="20" height="40" rx="6" class="agua"/><rect x="96" y="0" width="20" height="40" rx="6" class="agua"/><rect x="120" y="0" width="20" height="40" rx="6" class="agua"/><rect x="144" y="0" width="20" height="40" rx="6" class="seco"/><rect x="168" y="0" width="20" height="40" rx="6" class="seco"/><rect x="192" y="0" width="20" height="40" rx="6" class="seco"/><rect x="216" y="0" width="20" height="40" rx="6" class="seco"/></svg>
+                    </div>
                     <span class="pill pill--wip">Pré-produção</span>
-                    <h3>Projeto noir</h3>
-                    <p>
-                        Jogo de investigação com estética noir. Personagem e cenário
-                        em pixel art já desenhados; as mecânicas ainda estão em
-                        planejamento.
-                    </p>
+                    <h4>Sitis</h4>
+                    <p>Presa numa dungeon sem água, Iris luta até a superfície com poderes que gastam a própria hidratação: uma barra só faz de vida e de energia.</p>
                 </article>
-            </div>
-
-            <div class="work-cta reveal">
-                <a class="btn btn--solid btn--lg" href="jogos.html">
-                    Ver todos os jogos
-                    <svg class="icon">
-                        <use href="#i-arrow-right" />
-                    </svg>
-                </a>
-                <a class="btn btn--wire btn--lg" href="portfolio.html">Portfólio completo</a>
             </div>
         </section>
 
@@ -739,7 +655,6 @@
              ============================================================= -->
         <section class="wrap bay" id="servicos">
             <header class="sec-head reveal" style="max-width:56ch">
-                <span class="sec-index">04 / 06 — Serviços</span>
                 <h2 class="sec-title">Contrate o estúdio<br>para o seu projeto</h2>
                 <p class="sec-lead">
                     Programação, arte, game design e áudio ficam dentro de casa.
@@ -758,11 +673,11 @@
                 </a>
                 <a class="tool-group tool-group--link" href="servicos.html#gamificacao">
                     <h3>Gamificação para empresas</h3>
-                    <p>Jogos e experiências interativas para treinamento, lançamento ou engajamento.</p>
+                    <p>Jogos e experiências interativas para treinar equipes, lançar produtos ou engajar clientes.</p>
                 </a>
                 <a class="tool-group tool-group--link" href="servicos.html#oficinas">
                     <h3>Cursos e oficinas</h3>
-                    <p>Oficinas, cursos presenciais, extracurricular e game jams para instituições.</p>
+                    <p>Oficinas, cursos presenciais, extracurricular e game jams para escolas e eventos.</p>
                 </a>
             </div>
 
@@ -782,7 +697,6 @@
              ============================================================= -->
         <section class="wrap bay" id="curso">
             <header class="sec-head reveal" style="max-width:56ch">
-                <span class="sec-index">05 / 06 — Cursos</span>
                 <h2 class="sec-title">Ensinamos game dev<br>do zero</h2>
                 <p class="sec-lead">
                     Curso online e oficinas presenciais para quem nunca programou, com
@@ -816,12 +730,25 @@
                     </p>
 
                     <ul class="regua">
-                        <li><b>Formato</b> Online · aulas em vídeo</li>
-                        <li><b>Conteúdo</b> 7 módulos · 25 aulas</li>
-                        <li><b>Duração</b> +3 horas</li>
-                        <li><b>Acesso</b> Imediato · PIX ou cartão</li>
+                        <li><b>Preço</b> R$&nbsp;24,90 · PIX ou cartão</li>
+                        <li><b>Conteúdo</b> 7 módulos · 25 aulas · 3h30</li>
+                        <li><b>Grátis</b> as 6 aulas do primeiro módulo</li>
+                        <li><b>Garantia</b> 7 dias para pedir o reembolso</li>
                         <li><b>Engine</b> Godot 4.7 · GDScript</li>
                     </ul>
+
+                    <details class="ementa">
+                        <summary>Ver a ementa</summary>
+                        <ol>
+                            <li><b>Introdução e configuração</b><span>6 aulas · 30 min</span></li>
+                            <li><b>O Player</b><span>2 aulas · 21 min</span></li>
+                            <li><b>Cena do jogo e asteroides</b><span>5 aulas · 43 min</span></li>
+                            <li><b>Game Manager e HUD</b><span>3 aulas · 29 min</span></li>
+                            <li><b>Componentes e efeitos</b><span>4 aulas · 27 min</span></li>
+                            <li><b>Telas do jogo</b><span>2 aulas · 26 min</span></li>
+                            <li><b>Dificuldade e acabamento</b><span>3 aulas · 34 min</span></li>
+                        </ol>
+                    </details>
 
                     <div class="curso-acoes">
                         <a class="btn btn--solid" href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=secao_cursos">
@@ -830,12 +757,12 @@
                                 <use href="#i-arrow-right" />
                             </svg>
                         </a>
-                        <a class="btn btn--wire" href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=secao_cursos">Ver todos os cursos</a>
+                        <a class="btn btn--wire" href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=aula_gratis">Assistir as aulas grátis</a>
                     </div>
                 </div>
             </div>
 
-            <p class="cursos-grupo reveal">Já aconteceram</p>
+            <p class="cursos-grupo reveal">Turmas que já fizemos</p>
 
             <div class="cursos-feitos reveal">
                 <article class="curso-card">
@@ -846,9 +773,9 @@
                         <span class="pill pill--next">Concluído · out/2026</span>
                         <h3 class="curso-card-titulo">Mini curso AstroDash no IFSP</h3>
                         <p>
-                            Oficina na Semana da Informática do IFSP Araraquara: em duas
-                            aulas a turma criou do zero, em Godot, o AstroDash. Os
-                            slides e os códigos estão abertos.
+                            Na Semana da Informática do IFSP Araraquara, a turma criou
+                            o AstroDash do zero em duas aulas. No mesmo evento demos
+                            uma palestra sobre o mercado de jogos no Brasil.
                         </p>
                         <ul class="curso-card-meta">
                             <li>IFSP Araraquara</li>
@@ -863,64 +790,36 @@
                         loading="lazy" decoding="async"
                         alt="Foto de grupo da turma do GameLab no fim do primeiro encontro, no SESC Araraquara.">
                     <div>
-                        <span class="pill pill--next">Concluído · 22 set</span>
+                        <span class="pill pill--next">Concluído · set/2026</span>
                         <h3 class="curso-card-titulo">GameLab no SESC</h3>
                         <p>
-                            15 encontros presenciais, do zero absoluto até um jogo 2D
-                            top-down completo em Godot.
+                            15 aulas de 3 horas, do zero até um jogo 2D completo em
+                            Godot. A turma publicou o Tirania, e os 13 alunos que
+                            responderam à pesquisa fariam outra edição.
                         </p>
                         <ul class="curso-card-meta">
                             <li>SESC Araraquara</li>
-                            <li>15 encontros</li>
-                            <li>Godot</li>
+                            <li>17 alunos</li>
+                            <li>45h</li>
                         </ul>
                     </div>
                 </article>
 
                 <article class="curso-card curso-card--convite">
                     <div>
-                        <span class="pill pill--wip">Em breve</span>
-                        <h3 class="curso-card-titulo">Próximos cursos</h3>
+                        <h3 class="curso-card-titulo">Leve para a sua escola</h3>
                         <p>
-                            Novos cursos online e novas turmas presenciais estão sendo
-                            preparados. As novidades saem primeiro na ScorpionBits Learn.
+                            Oficinas, cursos presenciais, extracurricular e game jams,
+                            com plano de ensino e material nossos, no formato que a sua
+                            instituição precisa.
                         </p>
-                        <a class="btn btn--wire" href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=proximos_cursos">Acompanhar na Learn</a>
+                        <a class="btn btn--solid" href="solicitar.html?servico=oficinas">
+                            Pedir uma proposta
+                            <svg class="icon">
+                                <use href="#i-arrow-right" />
+                            </svg>
+                        </a>
                     </div>
-                </article>
-            </div>
-        
-            <p class="cursos-grupo reveal">Por onde seguir</p>
-
-            <div class="duo reveal">
-                <article class="work-item duo-card">
-                    <span class="tag">Para você</span>
-                    <h3>Quero aprender</h3>
-                    <p>
-                        Cursos online gravados, no seu ritmo, na plataforma
-                        ScorpionBits Learn. Comece pelo AstroDash, do zero.
-                    </p>
-                    <a class="btn btn--solid" href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=quero_aprender">
-                        Ver os cursos online
-                        <svg class="icon">
-                            <use href="#i-arrow-right" />
-                        </svg>
-                    </a>
-                </article>
-
-                <article class="work-item duo-card">
-                    <span class="tag">Para escolas, empresas e eventos</span>
-                    <h3>Quero levar para minha escola ou empresa</h3>
-                    <p>
-                        Oficinas, cursos presenciais, extracurricular e game jams,
-                        no formato que a sua instituição precisa.
-                    </p>
-                    <a class="btn btn--solid" href="solicitar.html?servico=oficinas">
-                        Pedir uma proposta
-                        <svg class="icon">
-                            <use href="#i-arrow-right" />
-                        </svg>
-                    </a>
                 </article>
             </div>
         </section>
@@ -930,7 +829,6 @@
              ============================================================= -->
         <section class="wrap bay" id="equipe">
             <header class="sec-head reveal" style="text-align:center;max-width:56ch;margin-inline:auto">
-                <span class="sec-index">06 / 06 — Equipe</span>
                 <h2 class="sec-title">Nossa equipe</h2>
                 <p class="sec-lead" style="margin-inline:auto">
                     Programação, arte, game design e música ficam dentro de casa.
@@ -1084,7 +982,6 @@
         <section class="wrap bay" id="contato">
             <div class="contact reveal">
                 <div>
-                    <span class="sec-index">Contato</span>
                     <h2>Vamos conversar</h2>
                     <p>
                         Para pedir um orçamento, o formulário é o caminho mais rápido.
@@ -1223,7 +1120,8 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=94" defer></script>
+    <script src="js/main.js?v=95" defer></script>
+    <script src="js/home.js?v=1" defer></script>
 </body>
 
 </html>

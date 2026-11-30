@@ -799,7 +799,7 @@
                pontas ciano e índigo do botão */
             const CIANO = [106, 216, 254];
             const AZUL = [81, 168, 246];
-            const INDIGO = [91, 107, 245];
+            const INDIGO = [34, 129, 229]; // --indigo, o azul fundo da logo
             const EIXO_X = Math.sin((120 * Math.PI) / 180);
             const EIXO_Y = -Math.cos((120 * Math.PI) / 180);
 
@@ -830,7 +830,7 @@
                cursor, que é onde o efeito mais chama atenção. */
             const TINTAS = [
                 { cor: [47, 224, 192], pico: 0.90, tam: 116, segue: 0.10 },
-                { cor: [139, 92, 246], pico: 0.85, tam: 96, segue: 0.15 },
+                { cor: [43, 201, 255], pico: 0.85, tam: 96, segue: 0.15 },
                 { cor: [61, 123, 255], pico: 0.80, tam: 76, segue: 0.22 },
                 { cor: [255, 255, 255], pico: 0.70, tam: 40, segue: 0.40 }
             ];
