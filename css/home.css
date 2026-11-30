@@ -72,13 +72,16 @@
     width: 190%;
 }
 
-/* O topo da laje do meio fica onde o escorpião pisa: 57% da altura do
-   quadro do vídeo, para qualquer tamanho de --orb-w (as contas estão no
-   commit). */
+/* O escorpião não fica no centro do quadro do vídeo: a cauda puxa a arte
+   para a esquerda e as patas da frente descem mais que as de trás. Com o
+   pedestal centrado no quadro, ele parecia pisar na borda de trás. Estes
+   valores põem o corpo sobre a laje do meio, com laje à mostra na frente,
+   atrás e dos dois lados. São porcentagens do quadro, então valem para
+   qualquer --orb-w. */
 .pedestal {
     position: absolute;
-    top: 57%;
-    left: 50%;
+    top: 42%;
+    left: 47%;
     width: 150%;
     max-width: none;
     translate: -50% 0;
@@ -498,7 +501,7 @@
     }
 
     .hx-stage {
-        min-height: calc(var(--orb-w) * 1.9);
+        min-height: calc(var(--orb-w) * 1.62);
     }
 
     .hx-hud {
