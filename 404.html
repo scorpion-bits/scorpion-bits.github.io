@@ -1,153 +1,96 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#05090f">
+    <title>Página não encontrada: ScorpionBits</title>
+    <meta name="description" content="Este endereço não existe no site da ScorpionBits.">
+    <meta name="theme-color" content="#070b12">
     <meta name="robots" content="noindex">
-    <title>Página não encontrada — ScorpionBits</title>
-    <link rel="icon" href="/assets/favicon.png" type="image/png">
-    <link rel="stylesheet" href="/css/style.css?v=99">
-    <script>
-        /* Modo leve: decidido antes da primeira pintura. Níveis: 1 = sem os
-           efeitos decorativos; 2 = também sem o vídeo do mascote. Vem de
-           (a) decisão guardada por 14 dias pelo detector de lentidão em
-           js/main.js, (b) máquina com 2 núcleos ou 2 GB, (c) economia de
-           dados, (d) ?leve=0|1|2 para forçar — 0 desliga e apaga o guardado. */
-        (function () {
-            var d = document.documentElement, n = 0;
-            d.className += " js";
-            try {
-                var q = /[?&]leve=([012])/.exec(location.search), s = localStorage;
-                if (q) {
-                    d.setAttribute("data-leve-fixo", "");
-                    if (q[1] === "0") s.removeItem("sb-leve");
-                    else s.setItem("sb-leve", q[1] + ":" + Date.now());
-                }
-                var v = s.getItem("sb-leve");
-                if (v) {
-                    var p = v.split(":");
-                    if (Date.now() - p[1] < 12096e5) n = +p[0]; else s.removeItem("sb-leve");
-                }
-                if (!q || q[1] !== "0") {
-                    var c = navigator.connection || {};
-                    if (!n && ((navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2)) n = 2;
-                    if (!n && c.saveData) n = 1;
-                }
-            } catch (e) { }
-            if (n) { d.classList.add("lite"); d.setAttribute("data-leve", n); }
-        })();
-    </script>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://scorpionbits.com/404.html">
+    <meta property="og:title" content="Página não encontrada: ScorpionBits">
+    <meta property="og:description" content="Este endereço não existe no site da ScorpionBits.">
+    <meta property="og:image" content="https://scorpionbits.com/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="ScorpionBits">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/marca/cabeca.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="any">
+    <link rel="apple-touch-icon" href="/assets/marca/icone-180.png">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ScorpionBitsAlta.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/onest-latin.woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css?v=1">
+    <script src="/js/site.js?v=1" defer></script>
 </head>
-
 <body>
-    <div class="backdrop" aria-hidden="true">
-        <div class="backdrop-grid"></div>
-        <div class="backdrop-grid backdrop-grid--perto"></div>
-        <div class="backdrop-stars backdrop-stars--far"></div>
-        <div class="backdrop-stars"></div>
-        <div class="backdrop-cubes">
-        <svg viewBox="-11 -11 22 22" style="top:12%;left:6%;--s:54px;--d:24s" aria-hidden="true"><path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z M0 0 L0 -9 M0 0 L-7.8 4.5 M0 0 L7.8 4.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-        <svg viewBox="-11 -11 22 22" style="top:38%;right:8%;--s:38px;--d:31s;animation-delay:-6s" aria-hidden="true"><path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z M0 0 L0 -9 M0 0 L-7.8 4.5 M0 0 L7.8 4.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-        <svg viewBox="-11 -11 22 22" style="top:68%;left:12%;--s:30px;--d:27s;animation-delay:-13s" aria-hidden="true"><path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z M0 0 L0 -9 M0 0 L-7.8 4.5 M0 0 L7.8 4.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-        <svg viewBox="-11 -11 22 22" style="top:82%;right:18%;--s:46px;--d:35s;animation-delay:-3s" aria-hidden="true"><path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z M0 0 L0 -9 M0 0 L-7.8 4.5 M0 0 L7.8 4.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-        <svg viewBox="-11 -11 22 22" style="top:24%;left:44%;--s:26px;--d:29s;animation-delay:-18s" aria-hidden="true"><path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z M0 0 L0 -9 M0 0 L-7.8 4.5 M0 0 L7.8 4.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-        <svg viewBox="-11 -11 22 22" style="top:56%;right:38%;--s:34px;--d:22s;animation-delay:-9s" aria-hidden="true"><path d="M0 -9 L7.8 -4.5 L7.8 4.5 L0 9 L-7.8 4.5 L-7.8 -4.5 Z M0 0 L0 -9 M0 0 L-7.8 4.5 M0 0 L7.8 4.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="backdrop-mist"></div>
-    </div>
-    <div class="grain" aria-hidden="true"></div>
+    <a class="pulo" href="#conteudo">Pular para o conteúdo</a>
 
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <defs>
-            <symbol id="i-arrow-left" viewBox="0 0 24 24">
-                <path d="M19.5 12h-14M11.5 18l-6-6 6-6" />
-            </symbol>
-        </defs>
-    </svg>
+    <header class="topo">
+        <a class="topo__marca" href="/index.html"><img src="/assets/marca/cabeca.svg" width="36" height="36" alt="">ScorpionBits</a>
+        <button class="topo__abre" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <nav id="menu" aria-label="Principal">
+            <a href="/jogos.html">Jogos</a>
+            <a href="/aulas.html">Aulas</a>
+            <a href="/servicos.html">Serviços</a>
+            <a href="/sobre.html">Estúdio</a>
+            <a class="botao" href="/contato.html">Conte sua ideia</a>
+        </nav>
+    </header>
 
-    <main id="conteudo" style="display:grid;place-items:center;text-align:center;padding:var(--gutter);min-height:100svh">
-        <div class="wrap" style="max-width:520px">
-            <img src="/assets/logo-mark.webp" width="540" height="594" alt=""
-                style="width:min(180px,40vw);margin:0 auto 28px;opacity:.9">
-
-            <span class="tag" style="justify-content:center">Erro 404</span>
-            <h1 class="sec-title" style="margin-top:16px">Esse cubo não existe</h1>
-            <p class="sec-lead" style="margin:0 auto 30px">
-                A página que você procurou saiu do mapa. Deve ter caído fora do
-                <em>tilemap</em>.
-            </p>
-
-            <a class="btn btn--solid btn--lg" href="/">
-                <svg class="icon">
-                    <use href="#i-arrow-left" />
-                </svg>
-                Voltar para a home
-            </a>
-        </div>
+    <main id="conteudo">
+        <section class="perdido" aria-labelledby="t-404">
+            <div class="quadro">
+                <div class="perdido__quatro" aria-hidden="true"><span>4</span><div class="o"><img class="pixel" src="/assets/jogos/noir.png" width="293" height="165" alt=""></div><span>4</span></div>
+                <h1 class="titulo" id="t-404">Nem o detetive achou</h1>
+                <p class="fala">Esta página não existe ou mudou de lugar.</p>
+                <div class="acoes"><a class="botao" href="/index.html">Ir pra página inicial</a><a class="elo" href="/jogos.html">Ver os jogos</a></div>
+            </div>
+        </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="wrap">
-            <div class="footer-grid">
-                <div class="footer-about">
-                    <a href="/" class="dock-brand" style="margin-right:0">
-                        <img src="/assets/logo-glyph.png" width="25" height="28" alt="" loading="lazy">
-                        <span>Scorpion<em>Bits</em></span>
-                    </a>
-                    <p>
-                        Estúdio que cria jogos e ensina a criar jogos.
-                        Feito no Brasil, em Godot.
-                    </p>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Jogar</h4>
-                    <ul>
-                        <li><a href="/jogos.html">Todos os jogos</a></li>
-                        <li><a href="/jogo/">Jogar Idle Bits</a></li>
-                        <li><a href="/loja/">Jogar Loja do Aventureiro</a></li>
-                        <li><a href="/portfolio.html">Portfólio completo</a></li>
-                        <li><a href="https://scorpionbits.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Contratar</h4>
-                    <ul>
-                        <li><a href="/servicos.html">Serviços</a></li>
-                        <li><a href="/solicitar.html">Solicitar serviço</a></li>
-                        <li><a href="/sobre.html">Sobre nós</a></li>
-                        <li><a href="/contato.html">Contato</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Aprender</h4>
-                    <ul>
-                        <li><a href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">ScorpionBits Learn</a></li>
-                        <li><a href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">Curso online AstroDash</a></li>
-                        <li><a href="/#curso">Cursos e oficinas</a></li>
-                        <li>
-                            <a href="https://scorpionbits.com/mini-curso-astrodash/slides/#1" target="_blank"
-                                rel="noopener">Material do AstroDash</a>
-                        </li>
-                    </ul>
-                </div>
+    <footer class="rodape">
+        <div class="quadro">
+            <div>
+                <h2>Jogar</h2>
+                <ul>
+                    <li><a href="/jogos.html">Todos os jogos</a></li>
+                    <li><a href="/loja/">Loja do Aventureiro</a></li>
+                    <li><a href="/jogo/">Idle Bits</a></li>
+                    <li><a href="https://scorpionbits.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
+                </ul>
             </div>
-
-            <div class="footer-bottom">
-                <p>© 2026 ScorpionBits. Todos os direitos reservados.</p>
-                <ul class="footer-redes">
-                    <li><a href="https://github.com/scorpion-bits" target="_blank" rel="noopener">GitHub</a></li>
+            <div>
+                <h2>Aprender</h2>
+                <ul>
+                    <li><a href="/aulas.html">Aulas e oficinas</a></li>
+                    <li><a href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">Curso AstroDash</a></li>
+                    <li><a href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">ScorpionBits Learn</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Estúdio</h2>
+                <ul>
+                    <li><a href="/servicos.html">Serviços</a></li>
+                    <li><a href="/sobre.html">Quem somos</a></li>
+                    <li><a href="/imprensa.html">Imprensa e logos</a></li>
+                    <li><a href="/contato.html">Contato</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Acompanhar</h2>
+                <ul>
                     <li><a href="https://instagram.com/scorpionbits_" target="_blank" rel="noopener">Instagram</a></li>
                     <li><a href="https://www.linkedin.com/company/scorpionbits" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://github.com/scorpion-bits" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="mailto:scorpionbits.contato@gmail.com">E-mail</a></li>
                 </ul>
-                <p><a href="mailto:scorpionbits.contato@gmail.com">scorpionbits.contato@gmail.com</a></p>
             </div>
+            <p class="rodape__fim">© 2026 ScorpionBits. Feito em Araraquara, São Paulo.</p>
         </div>
+        <span class="rodape__nome" aria-hidden="true">ScorpionBits</span>
     </footer>
 </body>
-
 </html>
