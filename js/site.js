@@ -61,58 +61,76 @@
     const passou = (el) => () => { const r = el.getBoundingClientRect(); return limita(-r.top / Math.max(1, r.height - innerHeight), 0, 1); };
     const chegando = (el, de = 1, ate = .25) => () => { const r = el.getBoundingClientRect(); return trecho(-r.top, -innerHeight * de, -innerHeight * ate); };
 
-    /* poeira na luz e fagulhas: pontos num canvas, só na tela */
-    const particulas = (tela, { qtd, nova, cor }) => {
-        const g = tela.getContext("2d"), lista = [];
-        let id = 0, antes = 0, w = 0, h = 0;
+    /* brasas: cada uma tem uma distância da câmera (z). As de perto são grandes,
+       desfocadas e correm mais; as de longe são pontos. Só rodam na tela */
+    const sorte = (a, b) => a + Math.random() * (b - a);
+    const claroes = {};
+    const clarao = (cor) => claroes[cor] ??= (() => {
+        const c = document.createElement("canvas"), g = c.getContext("2d"); c.width = c.height = 64;
+        const d = g.createRadialGradient(32, 32, 0, 32, 32, 32); d.addColorStop(0, "rgb(255 250 235)"); d.addColorStop(.2, `rgb(${cor})`); d.addColorStop(.42, `rgb(${cor} / .36)`); d.addColorStop(1, `rgb(${cor} / 0)`);
+        g.fillStyle = d; g.fillRect(0, 0, 64, 64); return c;
+    })();
+    const brasas = (tela, { qtd, fundo, area, cores }) => {
+        const g = tela.getContext("2d"), lista = [], estado = { forca: 1, rola: 0, mx: 0, my: 0 };
+        let id = 0, antes = 0, w = 0, h = 0, mx = 0, my = 0;
+        tela.brasas = estado;
         const medir = () => { w = tela.clientWidth; h = tela.clientHeight; const d = Math.min(devicePixelRatio || 1, 1.5); tela.width = w * d; tela.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); };
+        const nova = (ja) => { const z = sorte(fundo[0], fundo[1]); return { x: sorte(area[0], area[1]), y: sorte(area[2], area[3]), z, r: (z > 1.5 ? 17 : 8.5) * z * sorte(.6, 1.35), sobe: sorte(26, 74) * z, v: ja ? sorte(0, 5) : 0, dura: sorte(3.2, 7.5), f: sorte(.6, 1.7), s: sorte(0, 6.28), b: sorte(8, 30) * z, o: z > 1.5 ? sorte(.3, .6) : sorte(.75, 1), c: clarao(cores[Math.floor(Math.random() * cores.length)]) }; };
         const passo = (t) => {
             id = requestAnimationFrame(passo);
-            const dt = Math.min(.05, (t - antes) / 1000); antes = t;
-            g.clearRect(0, 0, w, h);
-            while (lista.length < qtd) lista.push(nova(w, h, true));
+            const dt = Math.min(.05, (t - antes) / 1000), volta = h + 160; antes = t;
+            mx += (estado.mx - mx) * .07; my += (estado.my - my) * .07;
+            g.clearRect(0, 0, w, h); if (estado.forca <= .01) return;
+            g.globalCompositeOperation = "lighter";
+            while (lista.length < qtd) lista.push(nova(true));
             lista.forEach((p, i) => {
-                p.v += dt; if (p.v > p.dura) { lista[i] = nova(w, h, false); return; }
-                p.x += (p.vx + Math.sin(p.v * p.f + p.s) * p.b) * dt; p.y += p.vy * dt;
-                g.globalAlpha = Math.sin(Math.min(1, p.v / p.dura) * Math.PI) * p.o * (tela.forca ?? 1);
-                g.fillStyle = cor(p); g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.2832); g.fill();
+                p.v += dt; if (p.v > p.dura) { lista[i] = nova(false); return; }
+                const x = p.x * w + Math.sin(p.v * p.f + p.s) * p.b - mx * 46 * p.z, y = (((p.y * h - p.v * p.sobe - estado.rola * h * .55 * p.z - my * 30 * p.z + 80) % volta) + volta) % volta - 80;
+                g.globalAlpha = Math.sin(p.v / p.dura * Math.PI) * p.o * estado.forca * (.72 + .28 * Math.sin(p.v * 9 * p.f + p.s));
+                g.drawImage(p.c, x - p.r, y - p.r, p.r * 2, p.r * 2);
             });
         };
         new ResizeObserver(medir).observe(tela); medir();
         naTela(tela, (sim) => { cancelAnimationFrame(id); if (sim) { antes = performance.now(); id = requestAnimationFrame(passo); } });
     };
-    const sorte = (a, b) => a + Math.random() * (b - a);
+    const FOGO = ["255 176 84", "255 138 62", "255 96 60", "255 214 140"];
     if (!parado.matches) {
         const poucas = estreito.matches;
-        $$(".tira__motas").forEach((c) => particulas(c, {
-            qtd: poucas ? 22 : 54,
-            nova: (w, h, ja) => ({ x: sorte(.16, .84) * w, y: sorte(.02, .92) * h, r: sorte(.8, 2.6), vx: sorte(-5, 5), vy: sorte(4, 15), b: sorte(3, 9), f: sorte(.4, 1), s: sorte(0, 6), v: ja ? sorte(0, 6) : 0, dura: sorte(5, 11), o: sorte(.25, .85) }),
-            cor: () => "#efe7ff",
-        }));
-        $$(".lenda__motas").forEach((c) => particulas(c, {
-            qtd: poucas ? 16 : 40,
-            nova: (w, h, ja) => ({ x: w * .486 + sorte(-.09, .09) * w, y: h * .53 + sorte(-.02, .06) * h, r: sorte(1, 3), vx: sorte(-16, 16), vy: sorte(-74, -26), b: sorte(8, 26), f: sorte(1, 2.6), s: sorte(0, 6), v: ja ? sorte(0, 4) : 0, dura: sorte(2.4, 6), o: sorte(.5, 1), q: Math.random() }),
-            cor: (p) => p.q > .6 ? "#ffd089" : p.q > .25 ? "#ff9446" : "#ff5f45",
-        }));
+        $$(".tira__motas").forEach((c) => brasas(c, { qtd: poucas ? 24 : 80, fundo: [.45, .95], area: [.06, .94, .1, 1.05], cores: [...FOGO, "226 208 255"] }));
+        $$(".tira__brasas").forEach((c) => brasas(c, { qtd: poucas ? 26 : 74, fundo: [.8, 2.4], area: [-.02, 1.02, .1, 1.1], cores: FOGO }));
+        $$(".lenda__motas").forEach((c) => brasas(c, { qtd: poucas ? 36 : 90, fundo: [.5, 1.8], area: [.34, .66, .5, .66], cores: FOGO }));
     }
 
     if (!parado.matches) {
         /* abertura: os cubos afundam do centro para fora e o Tirania está embaixo */
         const porta = $(".porta");
+        /* os planos do Tirania: cenário, Rei e brasas andam em velocidades
+           diferentes, na chegada (z) e na saída (s) */
+        const planoDaTira = (el) => {
+            const arte = $(".tira__arte", el), rei = $(".tira__rei", el), frente = $(".tira__brasas", el), fundo = $(".tira__motas", el); let z = 1, s = 0;
+            const desenha = () => { arte.style.transform = `translateY(${s * 9}%) scale(${1 + (1 - z) * .72 + s * .1})`; rei.style.transform = `translateY(${(1 - z) * 15 + s * 13}%) scale(${1 + (1 - z) * .2})`; };
+            const move = { mostra(nz, p) { z = nz; for (const c of [frente, fundo]) if (c.brasas) { c.brasas.rola = p; c.brasas.forca = trecho(p, .12, .3); } desenha(); } };
+            trilho(() => trecho(innerHeight - el.getBoundingClientRect().bottom, 0, innerHeight), (v) => { s = v; for (const c of [frente, fundo]) if (c.brasas) c.brasas.rola = 1 + v; desenha(); $(".tira__texto", el).style.translate = `0 ${v * -16}vh`; });
+            return move;
+        };
+        const aberta = $("main .tira"); if (aberta && !porta) planoDaTira(aberta);
         if (porta) {
-            const capa = $(".capa", porta), texto = $(".capa__texto", porta), bicho = $(".cena__bicho", porta), arte = $(".tira__arte", porta), conta = $(".tira__texto", porta), rei = $(".tira__rei", porta);
+            const capa = $(".capa", porta), texto = $(".capa__texto", porta), bicho = $(".cena__bicho", porta), conta = $(".tira__texto", porta), cobre = $(".tira__breu", porta), tira = planoDaTira($(".tira", porta));
             trilho(passou(porta), (p) => {
-                const furo = trecho(p, .1, .66), some = trecho(p, 0, .15);
-                texto.style.opacity = 1 - some; texto.style.transform = `translateY(${-some * 60}px)`;
+                const furo = trecho(p, .1, .68), some = trecho(p, .06, .2);
+                // as letras perdem o chão junto com os cubos
+                const cai = trecho(p, .005, .24); texto.style.setProperty("--cai", cai * cai); texto.style.opacity = 1 - some;
                 texto.classList.toggle("passou", some > .9);
-                const pulo = trecho(p, .05, .3); bicho.style.translate = `0 ${-pulo * pulo * innerHeight * 1.35}px`;
+                // o escorpião abaixa, toma impulso e salta pra cima da câmera
+                const q = trecho(p, .02, .34), salto = q * q * (1.75 * q - .75);
+                bicho.style.translate = `0 ${-salto * innerHeight * 1.5}px`; bicho.style.scale = 1 + Math.max(0, salto) * 1.5; bicho.style.rotate = `${salto * -16}deg`;
                 capa.style.setProperty("--veu", 1 - furo);
                 if (capa.cena) { capa.cena.abre = furo; capa.cena.olha?.(); }
                 else capa.style.opacity = 1 - furo;
                 porta.classList.toggle("dentro", furo >= 1); porta.classList.toggle("fechada", furo <= 0);
-                const z = suave(trecho(p, .1, 1)); arte.style.transform = `scale(${1.34 - z * .34})`;
-                rei.style.transform = `translateY(${(1 - z) * 5}%)`;
-                const l = suave(trecho(p, .52, .8)); conta.style.opacity = l; conta.style.transform = `translateY(${(1 - l) * 46}px)`; conta.classList.toggle("passou", l < .3);
+                cobre.style.opacity = 1 - trecho(p, .14, .5);
+                tira.mostra(suave(trecho(p, .1, 1)), p);
+                const l = suave(trecho(p, .46, .72)); conta.style.opacity = l; conta.style.transform = `translateY(${(1 - l) * 70}px) scale(${estreito.matches ? 1 : 1.12 - l * .12})`; conta.classList.toggle("passou", l < .3);
             });
             // o foco pelo teclado atravessa a cena, nos dois sentidos
             capa.addEventListener("focusin", (e) => { if (!e.target.matches(".cena__toque") || porta.getBoundingClientRect().top < -80) scrollTo({ top: porta.offsetTop }); });
@@ -128,12 +146,35 @@
                 frases.forEach((f, i) => { f.classList.toggle("agora", i === agora); f.classList.toggle("ja", i < agora); });
                 const fogo = trecho(p, .42, .6);
                 arte.style.setProperty("--luz", .2 + trecho(p, 0, .3) * .12 + fogo * .24 + trecho(p, .68, .86) * .44);
-                arte.style.setProperty("--fogo", fogo); motas.forca = fogo;
-                arte.style.transform = `scale(${1.1 - p * .1})`;
+                arte.style.setProperty("--fogo", fogo); if (motas.brasas) { motas.brasas.forca = fogo; motas.brasas.rola = p; }
+                arte.style.transform = `translateY(${(p - .5) * -5}%) scale(${1.34 - suave(p) * .34})`;
             });
         }
         $$(".tela--cresce").forEach((t) => trilho(chegando(t, 1, .3), (p) => t.style.setProperty("--cresce", .82 + suave(p) * .18)));
-        $$(".janela--hub").forEach((j) => trilho(chegando(j, 1, .3), (p) => j.style.setProperty("--gira", estreito.matches ? 0 : 1 - suave(p))));
+        /* o sistema chega desmontado, em camadas, e se monta com a rolagem */
+        const largo = matchMedia("(min-width: 1100px) and (min-height: 700px)");
+        $$(".monta").forEach((s) => { const grade = $(".software__grade", s); trilho(() => largo.matches ? passou(s)() : 1, (p) => { const m = trecho(p, .06, .72); grade.style.setProperty("--m", m); grade.classList.toggle("solto", m < 1); }); });
+        /* na página pra empresas a janela já está na abertura: monta sozinha */
+        $$(".abre--software .software__grade").forEach((grade) => {
+            if (!largo.matches) return; const t0 = performance.now(); grade.style.setProperty("--m", 0);
+            const passo = (t) => { const x = limita((t - t0 - 350) / 1900, 0, 1); grade.style.setProperty("--m", x); if (x < 1) requestAnimationFrame(passo); }; requestAnimationFrame(passo);
+        });
+        /* os jogos saem de um monte, como cartas na mesa */
+        $$(".prateleira").forEach((ul) => {
+            const cartas = [...ul.children];
+            trilho(chegando(ul, 1, .42), (p) => {
+                const c = ul.getBoundingClientRect(); cartas.forEach((li, i) => {
+                    const e = 1 - suave(trecho(p, i * .07, .72 + i * .09));
+                    li.style.translate = `${(c.width / 2 - (li.offsetLeft - ul.offsetLeft + li.offsetWidth / 2)) * e}px ${(c.height / 2 - (li.offsetTop - ul.offsetTop + li.offsetHeight / 2)) * e + 90 * e}px`; li.style.rotate = `${(i - (cartas.length - 1) / 2) * 9 * e}deg`; li.style.zIndex = e > 0 ? cartas.length - i : "";
+                });
+            });
+        });
+        /* foto: a moldura abre enquanto a imagem anda por dentro dela */
+        $$(".foto").forEach((f) => { const img = $("img", f); if (img.matches(".pixel")) return; trilho(() => { const r = f.getBoundingClientRect(); return trecho(innerHeight - r.top, 0, innerHeight + r.height); }, (p) => { const e = suave(trecho(p, 0, .42)); f.style.clipPath = `inset(${(1 - e) * 16}% ${(1 - e) * 12}% round 22px)`; img.style.transform = `translateY(${(p - .5) * -9}%) scale(${1.34 - e * .2})`; }); });
+        /* do rascunho à capa: a cor entra sozinha, até a pessoa pegar a alça */
+        $$(".compara").forEach((c) => { const i = $("input", c); let pegou = false; i.addEventListener("pointerdown", () => { pegou = true; }); i.addEventListener("keydown", () => { pegou = true; }); trilho(chegando(c, .55, -.12), (p) => { if (!pegou) { c.style.setProperty("--x", `${96 - suave(p) * 90}%`); i.value = 96 - suave(p) * 90; } }); });
+        /* no fim o chão se forma cubo a cubo e o escorpião pousa nele */
+        $$(".fim.cena3d").forEach((f) => trilho(chegando(f, .95, .1), (p) => { if (f.cena) f.cena.sobe = p; }));
         if (trilhos.length) {
             addEventListener("scroll", pedir, { passive: true }); addEventListener("resize", pedir); addEventListener("load", pedir); pedir();
         }
@@ -211,10 +252,12 @@
 
     /* a arte do Tirania tem três planos: o mouse mostra a distância entre eles */
     if (!parado.matches && comMouse.matches) $$("[data-planos]").forEach((el) => {
-        const planos = [[$(".tira__fundo", el), -7], [$(".tira__rei", el), 13]];
+        const planos = [[$(".tira__fundo", el), -16], [$(".tira__rei", el), 30], [$(".tira__texto :is(h1, h2)", el), -10]], telas = $$(".tira__motas, .tira__brasas", el);
+        planos.forEach(([p]) => { if (p) p.style.transition = "translate .7s cubic-bezier(.22,1,.36,1)"; });
         el.addEventListener("pointermove", (e) => {
             const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-            planos.forEach(([p, k]) => { if (p) { p.style.transition = "translate .5s cubic-bezier(.22,1,.36,1)"; p.style.translate = `${-x * k}px ${-y * k * .6}px`; } });
+            planos.forEach(([p, k]) => { if (p) p.style.translate = `${-x * k}px ${-y * k * .6}px`; });
+            telas.forEach((c) => { if (c.brasas) { c.brasas.mx = x; c.brasas.my = y; } });
         });
     });
 
@@ -300,16 +343,6 @@
     $$(".compara").forEach((c) => {
         const r = $("input", c), por = (v) => { c.style.setProperty("--x", `${v}%`); };
         r.addEventListener("input", () => por(r.value));
-        if (parado.matches) return;
-        const olho = new IntersectionObserver(([e]) => {
-            if (!e.isIntersecting) return; olho.disconnect();
-            const t0 = performance.now(), passo = (t) => {
-                const x = (t - t0) / 1900; if (x >= 1 || +r.value !== r.dataset.v * 1) return;
-                const v = 50 + Math.sin(x * Math.PI * 2) * 34 * (1 - x * .4); r.value = v; r.dataset.v = r.value; por(v); requestAnimationFrame(passo);
-            };
-            r.dataset.v = r.value; requestAnimationFrame(passo);
-        }, { threshold: .5 });
-        olho.observe(c);
     });
 
     /* ------------------------------------------------ jogar aqui mesmo -- */
@@ -416,7 +449,7 @@
         const emPecas = (h) => {
             const tudo = document.createElement("span"); tudo.setAttribute("aria-hidden", "true");
             h.setAttribute("aria-label", h.innerText.replace(/\s+/g, " ").trim());
-            const palavra = (texto, ferrao) => { const p = document.createElement("span"); p.className = "palavra"; for (const c of texto) { const l = document.createElement("span"); l.className = "letra"; l.textContent = c; if (ferrao) l.dataset.f = ""; p.append(l); } return p; };
+            const palavra = (texto, ferrao) => { const p = document.createElement("span"); p.className = "palavra"; for (const c of texto) { const l = document.createElement("span"); l.className = "letra"; l.textContent = c; l.style.setProperty("--n", h.pecas = (h.pecas || 0) + 1); if (ferrao) l.dataset.f = ""; p.append(l); } return p; };
             let ultima = null; // o ponto depois de "ferrão" não pode ir sozinho pra outra linha
             for (const no of [...h.childNodes]) {
                 if (no.nodeName === "BR") { tudo.append(document.createElement("br")); ultima = null; continue; }
@@ -470,6 +503,8 @@
             target.classList.add("chega"); target.classList.remove("espera");
             target.addEventListener("transitionend", () => target.classList.remove("chega"), { once: true });
         }), { rootMargin: "0px 0px -9% 0px" });
+        // quem navega pelo teclado não espera a parte aparecer
+        document.addEventListener("focusin", (e) => { let x = e.target; while ((x = x.closest(".espera"))) { olho.unobserve(x); x.classList.remove("espera"); } });
         $$("h2[data-sobe]").forEach((h) => { if (h.getBoundingClientRect().top < innerHeight) return; h.style.visibility = "hidden"; olho.observe(h); });
         $$("[data-chega]").forEach((el) => {
             const filhos = el.dataset.chega === "filhos" ? [...el.children] : [el];

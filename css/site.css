@@ -138,10 +138,10 @@ p { text-wrap: pretty; }
 .capa h1 { font-size: min(clamp(2.6rem, 5vw, 5.4rem), 9.4svh); font-weight: 800; letter-spacing: -.028em; line-height: .98; }
 .capa .fala { max-width: 29em; margin-top: clamp(14px, 2.6svh, 26px); color: var(--tinta); }
 .capa .acoes { margin-top: clamp(20px, 4svh, 40px); }
-.com-porta .porta { height: 235vh; }
+.com-porta .porta { height: 285vh; }
 .com-porta .porta .palco { position: sticky; top: 0; }
 .com-porta .capa { background: none; }
-.com-porta .porta.fechada .tira { visibility: hidden; } /* nada do Tirania aparece antes de os cubos abrirem */
+.com-porta .porta.fechada .tira { opacity: 0; } /* nada do Tirania aparece antes de os cubos abrirem; opacidade, pra o teclado ainda chegar nos botões */
 .com-porta .porta.dentro .capa { pointer-events: none; background: none; }
 .com-porta .porta.dentro .capa > :not(.capa__texto), .com-porta .porta.dentro .capa::after { visibility: hidden; }
 .passou, .passou * { pointer-events: none !important; }
@@ -153,6 +153,12 @@ p { text-wrap: pretty; }
 .tira__fundo { inset: 0; width: 100%; height: 100%; }
 .tira__rei { left: 40.5%; top: 20.2%; width: 40.96%; }
 .tira__motas { inset: 0; width: 100%; height: 100%; }
+.tira__fundo { scale: 1.06; }
+.tira__brasas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+.tira__breu { position: absolute; inset: 0; background: #07060c; opacity: 0; pointer-events: none; }
+.com-porta .capa .lt { transform: translateY(calc(var(--cai, 0) * (180% + var(--i) * 42%))) rotate(calc(var(--cai, 0) * (var(--i) - 5.5) * 9deg)); }
+.com-porta .capa .letra { transform: translateY(calc(var(--cai, 0) * (2.4em + var(--n, 0) * .3em))) rotate(calc(var(--cai, 0) * (var(--n, 0) - 7) * 6deg)); }
+.com-porta .capa :is(.fala, .acoes) { transform: translateY(calc(var(--cai, 0) * 150px)); }
 .tira::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 7 20 / .86), rgb(10 7 20 / .5) 34%, transparent 58%), linear-gradient(0deg, #07060c 2%, transparent 26%); pointer-events: none; }
 .tira__texto { position: relative; z-index: 2; width: 100%; padding: 90px var(--margem) 40px; }
 .tira__texto :is(h1, h2) { width: min(46vw, 760px, 86svh); }
@@ -250,7 +256,29 @@ p { text-wrap: pretty; }
 .software__lista svg { width: 24px; height: 24px; color: var(--azul); margin-top: 1px; }
 .janelas { position: relative; perspective: 1800px; }
 .janela { border-radius: 18px; overflow: hidden; background: var(--fundo-900); box-shadow: 0 0 0 1px rgb(255 255 255 / .09), 0 -1px 0 1px rgb(255 255 255 / .16), 0 70px 110px -40px #000, 0 30px 130px -40px rgb(34 129 229 / .5); }
-.janela--hub { position: relative; z-index: 1; transform: rotateY(calc(-9deg * var(--gira, 0))) rotateX(calc(4deg * var(--gira, 0))); transform-origin: 0 50%; transition: transform .2s linear; }
+.janela--hub { position: relative; z-index: 1; }
+/* o sistema desmontado: cada camada flutua numa altura e pousa na sua vez */
+.software__grade { --k: calc(1 - var(--m, 1)); }
+@media (min-width: 1100px) and (min-height: 700px) {
+    .com-porta .monta { height: 250vh; padding-block: 0; overflow: visible; }
+    .com-porta .monta .software__grade { position: sticky; top: 0; min-height: 100svh; padding-top: 70px; }
+    .software__grade .janela--hub { overflow: visible; transform-style: preserve-3d; transform: translateX(calc(var(--k) * 4%)) rotateX(calc(52deg * var(--k))) rotateZ(calc(-38deg * var(--k))) scale(calc(1 - .08 * var(--k))); }
+    .software__grade :is(.hub, .hub__corpo, .hub__quadro, .hub__coluna) { transform-style: preserve-3d; }
+    .software__grade .hub { border-radius: 18px; }
+    .software__grade :is(.hub__lado, .hub__topo, .hub__coluna, .tarefa) { transform: translateZ(calc(clamp(0, var(--k) * 1.9 - var(--v, 0), 1) * var(--h, 60px))); }
+    .software__grade .hub__lado { --h: 60px; --v: .55; border-radius: 18px 0 0 18px; } .software__grade .hub__topo { --h: 150px; --v: .05; }
+    .software__grade .hub__coluna { --h: 46px; --v: .5; } .software__grade .hub__coluna:nth-child(2) { --h: 78px; --v: .38; } .software__grade .hub__coluna:nth-child(3) { --h: 110px; --v: .26; }
+    .software__grade .tarefa { --h: 44px; --v: .3; } .software__grade .tarefa:nth-of-type(2) { --h: 66px; --v: .18; } .software__grade .tarefa:nth-of-type(3) { --h: 88px; --v: .06; }
+    /* soltas, as camadas têm a cor dos cubos; pousadas, a cor da tela */
+    .software__grade .hub { background-color: color-mix(in srgb, #0d2c57 calc(var(--k) * 100%), var(--fundo-950)); box-shadow: 0 0 0 1px rgb(76 192 255 / calc(var(--k) * .6)), -10px 14px 0 calc(var(--k) * 1px) rgb(3 12 30 / calc(var(--k) * .9)); }
+    .software__grade .hub__lado { background: color-mix(in srgb, #1b6dca calc(var(--k) * 90%), rgb(11 18 27 / .8)); }
+    .software__grade .hub__coluna { background: color-mix(in srgb, #1450a0 calc(var(--k) * 85%), rgb(2 5 12 / .5)); box-shadow: inset 0 0 0 1px rgb(166 228 255 / calc(var(--k) * .55)); }
+    .software__grade .tarefa { background: color-mix(in srgb, #3f9dfa calc(var(--k) * 88%), var(--fundo-850)); }
+    .solto .tarefa { pointer-events: none; } /* só dá pra arrastar com o sistema montado */
+    .janelas__dica { opacity: clamp(0, 1 - var(--k) * 6, 1); }
+    .monta .software__lista li { opacity: clamp(.22, var(--m, 1) * 5.2 - var(--o, 0), 1); translate: calc((1 - clamp(0, var(--m, 1) * 5.2 - var(--o, 0), 1)) * -26px) 0; }
+    .monta .software__lista li:nth-child(2) { --o: 1; } .monta .software__lista li:nth-child(3) { --o: 2; } .monta .software__lista li:nth-child(4) { --o: 3; }
+}
 .hub { display: grid; grid-template-columns: 60px minmax(0, 1fr); font-size: .9375rem; user-select: none; background: radial-gradient(600px 300px at 90% 0%, rgb(34 129 229 / .16), transparent 70%), var(--fundo-950); }
 .hub__lado { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0; background: rgb(11 18 27 / .8); box-shadow: inset -1px 0 0 rgb(255 255 255 / .05); }
 .hub__lado img { width: 34px; height: 34px; margin-bottom: 10px; }
@@ -388,7 +416,8 @@ p { text-wrap: pretty; }
 .cenario { position: relative; height: clamp(200px, 19vw, 280px); margin-top: 26px; overflow: hidden; font-size: .9375rem; }
 /* painel: as barras são peças que sobem e descem */
 .painel::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 90% at 50% 100%, rgb(34 129 229 / .38), transparent 70%); }
-.painel__barras { position: absolute; inset: 0 clamp(22px, 2.6vw, 40px); display: grid; grid-template-columns: repeat(8, 1fr); gap: 3%; }
+.painel > p { position: absolute; left: clamp(22px, 2.6vw, 40px); top: 0; font-weight: 600; }
+.painel__barras { position: absolute; inset: 0 clamp(22px, 2.6vw, 40px); display: grid; grid-template-columns: repeat(7, 1fr); gap: 3%; }
 .painel__barras i { position: relative; height: 100%; }
 .painel__barras b { position: absolute; inset: 0 0 -20px; border-radius: 10px 10px 0 0; background: linear-gradient(#4cc0ff, #1b6dca 55%, #123f7d); box-shadow: inset 0 3px 0 #a6e4ff, inset -7px 0 0 rgb(6 26 60 / .42); transform: translateY(calc(74% - var(--i) * 8%)); animation: barra 7s calc(var(--i) * -1.37s) var(--vai, cubic-bezier(.6, 0, .2, 1)) infinite; }
 .painel__barras i:nth-child(6) b { background: linear-gradient(#ffb04a, #c96a17 55%, #6d3209); box-shadow: inset 0 3px 0 #ffe3ac, inset -7px 0 0 rgb(60 22 2 / .4); }
@@ -550,7 +579,7 @@ p { text-wrap: pretty; }
     .capa__texto > * { max-width: none; }
     .capa h1 { font-size: min(10.9vw, 6svh, 4.4rem); }
     .cena__toque { width: 62vw; height: 38svh; }
-    .com-porta .porta { height: 210vh; }
+    .com-porta .porta { height: 235vh; }
 
     .tira { align-items: flex-end; }
     .tira__arte { width: 104svh; top: 0; left: 50%; translate: -60% 0; }
@@ -676,3 +705,37 @@ html:not(.com-porta) .capa, html:not(.com-porta) .tira { position: relative; ins
 .leva .acoes { margin-top: 30px; }
 .leva__lista li { padding: 13px 0; font: 700 clamp(1.15rem, 1.6vw, 1.5rem)/1.2 "Gabarito", sans-serif; }
 @media (max-width: 860px) { .estante, .leva { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------------------------------------------- a corrida até o trono -- */
+.corrida { position: relative; background: #07060c; }
+.corrida__palco { position: relative; overflow: clip; }
+.corrida__tela { position: absolute; left: 0; top: 0; image-rendering: pixelated; will-change: transform; }
+.corrida__fala { position: absolute; z-index: 1; left: var(--margem); top: clamp(104px, 17svh, 190px); max-width: min(80vw, 34em); }
+.corrida__fala .titulo { font-size: clamp(2.6rem, 6vw, 6rem); font-weight: 800; line-height: .95; text-shadow: 0 .05em 0 #7a1f2b; }
+.corrida__fala .fala { margin-top: 18px; color: #fff; text-shadow: 0 1px 12px rgb(18 11 38 / .9); }
+.corrida__balao { position: absolute; z-index: 1; left: 0; top: 0; width: max-content; max-width: min(250px, 60vw); padding: 12px 16px; border-radius: 14px; background: #f6efff; color: #22153a; font-weight: 600; line-height: 1.3; opacity: 0; transform-origin: 50% 100%; pointer-events: none; }
+.corrida__balao::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.corrida__jogo { position: relative; background: #07060c; }
+.corrida__jogo > :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.corrida__fim { position: relative; padding: 40px var(--margem); }
+.corrida__fim .titulo { font-family: "Gabarito", sans-serif; font-weight: 800; font-size: clamp(2.4rem, 5.2vw, 5.2rem); line-height: .96; letter-spacing: -.02em; }
+.corrida__fim .fala { margin-top: 14px; color: #fff; }
+.corrida__fim .acoes { margin-top: 26px; }
+.com-porta .corrida { height: 620vh; }
+.com-porta .corrida__palco { position: sticky; top: 0; height: 100svh; min-height: 420px; }
+.com-porta .corrida__jogo { position: absolute; inset: 0; z-index: 2; visibility: hidden; }
+.com-porta .corrida__jogo > :is(img, video) { position: absolute; inset: 0; }
+.com-porta .corrida__jogo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(7 6 12 / .92), rgb(7 6 12 / .55) 34%, transparent 56%), linear-gradient(0deg, #07060c, transparent 18%); }
+.com-porta .corrida__fim { position: absolute; z-index: 1; left: 0; top: 50%; width: min(46vw, 720px); padding-block: 0; opacity: 0; transform: translateY(calc(-50% + 36px)); transition: opacity .4s, transform .7s var(--sai); }
+.com-porta .corrida__jogo.aberto .corrida__fim { opacity: 1; transform: translateY(-50%); }
+html:not(.com-porta) :is(.corrida__tela, .corrida__balao) { display: none; }
+html:not(.com-porta) .corrida__fala { position: static; padding: 90px var(--margem) 40px; max-width: none; }
+html:not(.com-porta) .corrida__fala .fala { display: none; }
+html:not(.com-porta) .corrida__jogo > video { display: none; }
+@media (max-width: 860px) {
+    .com-porta .corrida { height: 520vh; }
+    .com-porta .corrida__jogo > :is(img, video) { height: 58%; }
+    .com-porta .corrida__jogo::after { background: linear-gradient(0deg, #07060c 43%, transparent 62%); }
+    .com-porta .corrida__fim { width: auto; right: 0; top: auto; bottom: 34px; transform: translateY(36px); }
+    .com-porta .corrida__jogo.aberto .corrida__fim { transform: none; }
+}

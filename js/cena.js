@@ -17,9 +17,9 @@
     const VERT = `#version 300 es
 precision highp float;
 uniform vec2 uTela, uCubo, uDono, uMouse;
-uniform float uT, uCols, uMouseF, uAbre, uSobe, uSombra;
+uniform float uT, uCols, uMouseF, uAbre, uSobe, uSombra, uZoom;
 uniform vec4 uOnda[6];
-out vec2 vUv; out float vLuz, vAcende, vSome, vSombra, vFuro; flat out int vFace;
+out vec2 vUv; out float vLuz, vAcende, vSome, vSombra, vFuro, vFogo; flat out int vFace;
 float h1(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float solo(vec2 a, vec2 b){ vec2 d = (a - b) * vec2(1., 1.732); return length(d); }
 void main(){
@@ -44,9 +44,14 @@ void main(){
     float m = exp(-pow(solo(c, uMouse) / uCubo.x, 2.) * .16) * uMouseF;
     alt += m * .55;
     // a abertura: do centro para fora, os cubos afundam e somem
-    float furo = smoothstep(0., 1., (uAbre * 1.5 - d * uCubo.x / length(uTela) - r * .1) * 5.);
+    float frente = (uAbre * 1.5 - d * uCubo.x / length(uTela) - r * .1) * 5., furo = smoothstep(0., 1., frente);
+    // antes de cair, o cubo da borda sobe e pega fogo: um anel que se abre
+    vFogo = uAbre > 0. ? smoothstep(-1.5, -.1, frente) * (1. - smoothstep(.25, .85, frente)) : 0.;
+    alt += vFogo * (1. + r * .7);
     alt -= furo * furo * 9.; vSome = 1. - smoothstep(.35, 1., furo); vFuro = smoothstep(0., .35, furo);
-    alt -= (1. - uSobe) * (4. + r * 7.) ;
+    // chegada: o chão se forma do escorpião pra fora
+    float forma = smoothstep(0., 1., (uSobe * 1.75 - d * uCubo.x / length(uTela) * 1.1 - r * .16) * 3.);
+    alt -= (1. - forma) * (3. + r * 5.); vSome *= smoothstep(0., .4, forma);
     vAcende = step(.976, r) * (.55 + .45 * sin(uT * 1.3 + r * 900.)) * (1. - smoothstep(9., 16., d));
     vec2 sd = (c - uDono - vec2(-.1, .3) * uCubo.x) / uCubo.x; vSombra = uSombra * exp(-dot(sd * vec2(.52, .9), sd * vec2(.52, .9)));
     vLuz = exp(-d * d * .022) * .95 + m * .75 + brilho * .85 + max(0., mar) * .55 + salto * .5;
@@ -57,12 +62,13 @@ void main(){
            : f == 1 ? vec2(-w + q.x * w, q.x * a + q.y * prof)
                     : vec2(q.x * w, a - q.x * a + q.y * prof);
     p = c + p * mix(1., .55, furo) - vec2(0., alt * uCubo.y);
+    p = uDono + (p - uDono) * uZoom; // a câmera mergulha no buraco
     vUv = q; vFace = f;
     gl_Position = vec4(p.x / uTela.x * 2. - 1., 1. - p.y / uTela.y * 2., 0., 1.);
 }`;
     const FRAG = `#version 300 es
 precision highp float;
-in vec2 vUv; in float vLuz, vAcende, vSome, vSombra, vFuro; flat in int vFace; uniform vec2 uTopo; out vec4 cor;
+in vec2 vUv; in float vLuz, vAcende, vSome, vSombra, vFuro, vFogo; flat in int vFace; uniform vec2 uTopo; out vec4 cor;
 void main(){
     vec2 px = fwidth(vUv);
     float l = clamp(vLuz, 0., 1.5);
@@ -79,6 +85,9 @@ void main(){
         c *= 1. - vUv.y * .72;
         if (vFace == 1) c += vAcende * vec3(.03,.14,.26) * (1. - vUv.y);
     }
+    // a brasa do Tirania toma conta do azul
+    vec3 brasa = vFace == 0 ? mix(vec3(.95,.30,.10), vec3(1.,.80,.42), vFogo) : vec3(.72,.16,.05) * (1. - vUv.y * .8);
+    c = mix(c, brasa, vFogo * (vFace == 0 ? .95 : .85));
     c *= 1. - vSombra * .72;
     // no fim da página o chão nasce do escuro, sem linha de corte
     float pe = vFace == 0 ? 1. : 1. - vFuro * smoothstep(.12, .85, vUv.y); // o pé da coluna some antes do corte
@@ -97,7 +106,7 @@ void main(){
         gl.bindVertexArray(gl.createVertexArray());
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         const u = {};
-        for (const n of ["uTela", "uCubo", "uDono", "uMouse", "uT", "uCols", "uMouseF", "uAbre", "uSobe", "uOnda", "uSombra", "uTopo"]) u[n] = gl.getUniformLocation(pr, n);
+        for (const n of ["uTela", "uCubo", "uDono", "uMouse", "uT", "uCols", "uMouseF", "uAbre", "uSobe", "uOnda", "uSombra", "uTopo", "uZoom"]) u[n] = gl.getUniformLocation(pr, n);
         const ondas = new Float32Array(24); let prox = 0;
         let W = 0, H = 0, cx = 80, cols = 0, total = 0;
         return {
@@ -110,6 +119,7 @@ void main(){
             },
             onda(x, y, t, f) { ondas.set([x, y, t, f], prox * 4); prox = (prox + 1) % 6; },
             pintar(t, dono, mouse, abre, sobe, sombra) {
+                gl.uniform1f(u.uZoom, 1 + abre * abre * .9);
                 gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
                 gl.uniform1f(u.uT, t); gl.uniform2f(u.uDono, dono.x, dono.y);
                 gl.uniform2f(u.uMouse, mouse.x, mouse.y); gl.uniform1f(u.uMouseF, mouse.f);
@@ -175,18 +185,18 @@ void main(){
             g.drawImage(img, x, y, w, h, ox - px, oy - py, w / K, h / K); g.restore();
         };
         /* A face do rosto é isométrica: o que é horizontal nela sobe 30° na tela.
-           Os olhos andam e fecham nesse eixo; fechado, cada olho é o mesmo
-           traço da boca. */
+           Os olhos fecham nesse eixo; fechado, cada olho é o mesmo traço da
+           boca. Aberto, o rosto fica exatamente onde o desenho original põe. */
         const EIXO = -.57735, OLHOS = { olhoE: [253.6, 317.7], olhoD: [323.2, 277.5] };
-        const rosto = (desde, olhar) => {
-            const ox = olhar.x * 6, oy = ox * EIXO + olhar.y * 5, b = centro("boca");
+        const rosto = (desde) => {
+            const b = centro("boca");
             for (const o in OLHOS) {
                 const [x, y] = OLHOS[o];
-                if (desde > .035 && desde < .15) { peca("boca", x - b.x + ox, y - b.y + oy); continue; }
-                const k = desde < .19 ? .5 : 1;
-                g.save(); g.translate(x + ox, y + oy); g.transform(1, EIXO * (1 - k), 0, k, 0, 0); g.translate(-x, -y); peca(o); g.restore();
+                if (desde > .035 && desde < .15) { peca("boca", x - b.x, y - b.y); continue; }
+                if (desde >= .19) { peca(o); continue; }
+                g.save(); g.translate(x, y); g.transform(1, EIXO * .5, 0, .5, 0, 0); g.translate(-x, -y); peca(o); g.restore();
             }
-            peca("boca", ox * .8, oy * .8);
+            peca("boca");
         };
         const acender = (x, y, f) => {
             const luz = g.createRadialGradient(x, y, 4, x, y, 96);
@@ -203,7 +213,7 @@ void main(){
                 g.imageSmoothingQuality = "high";
                 return { w, h, folga: FOLGA * k };
             },
-            /* e: { olhar: {x, y} de -1 a 1, pulo e acende: 0..1 ou -1, chega: segundos desde a entrada } */
+            /* e: { pulo e acende: 0..1 ou -1, chega: segundos desde a entrada } */
             pintar(t, e) {
                 g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, tela.width, tela.height); g.restore();
                 const cai = (i) => { // as peças chegam de cima, uma atrás da outra
@@ -231,7 +241,7 @@ void main(){
                     }
                     if (n === "cabeca") {
                         g.save(); g.translate(c.x, c.y + corpo + q.dy); g.rotate(q.rot * .3); g.translate(-c.x, -c.y);
-                        peca(n); rosto(t - fechado, e.olhar); g.restore(); return;
+                        peca(n); rosto(t - fechado); g.restore(); return;
                     }
                     const salto = alto ? Math.sin(alto / 108 * Math.PI / 2) * (i < 3 ? .2 : -.2) : 0, gira = GIRA[n];
                     if (gira) { peca(n, 0, corpo + 9.35 + q.dy, gira.de + (gira.ate - gira.de) * vaivem(t, gira.inicio) + salto + q.rot, gira.em[0], gira.em[1]); return; }
@@ -248,7 +258,7 @@ void main(){
         const piso = chao(tChao);
         if (!piso) { el.classList.add("cena--imagem"); return; }
         let bicho = null, W = 0, H = 0, m = null, vivo = false, quadro = 0, t0 = 0, nasceu = 0, ultimo = 0;
-        const dono = { x: 0, y: 0 }, mouse = { x: 0, y: 0, f: 0, ax: 0, ay: 0, af: 0 }, olhar = { x: 0, y: 0 };
+        const dono = { x: 0, y: 0 }, mouse = { x: 0, y: 0, f: 0, ax: 0, ay: 0, af: 0 };
         let pulo = -1, acende = -1, proxima = 2.1;
         const estado = { abre: 0 };
         el.cena = estado;
@@ -268,24 +278,22 @@ void main(){
             tBicho.style.transform = `translate(${m.x}px, ${m.y}px)`;
         };
         /* movimento desligado: a mesma cena, um quadro só */
-        const quieto = () => { piso.pintar(1, dono, { x: 0, y: 0, f: 0 }, 0, 1, bicho ? 1 : 0); bicho?.pintar(1, { olhar: { x: 0, y: 0 }, pulo: -1, acende: -1, chega: 20 }); };
+        const quieto = () => { piso.pintar(1, dono, { x: 0, y: 0, f: 0 }, 0, 1, bicho ? 1 : 0); bicho?.pintar(1, { pulo: -1, acende: -1, chega: 20 }); };
         const passo = (agora) => {
             quadro = vivo ? requestAnimationFrame(passo) : 0;
             const t = (agora - t0) / 1000, dt = Math.min(.05, t - ultimo); ultimo = t;
             const s = 1 - Math.exp(-dt * 7);
             mouse.x += (mouse.ax - mouse.x) * s; mouse.y += (mouse.ay - mouse.y) * s; mouse.f += (mouse.af - mouse.f) * s;
-            const alvoX = mouse.af ? limita((mouse.ax - dono.x) / (W * .4), -1, 1) : 0;
-            const alvoY = mouse.af ? limita((mouse.ay - (dono.y - 200)) / (H * .4), -1, 1) : 0;
-            olhar.x += (alvoX - olhar.x) * s * .7; olhar.y += (alvoY - olhar.y) * s * .7;
             if (pulo >= 0) { const antes = pulo; pulo += dt / .72; if (antes < .82 && pulo >= .82) { piso.onda(dono.x, dono.y, t, 1.5); el.dispatchEvent(new CustomEvent("pisou")); } if (pulo >= 1) pulo = -1; }
             // de tempos em tempos o ferrão acende e o chão responde
             if (nasceu && t - nasceu > proxima && pulo < 0) { acende = 0; proxima += 6 + Math.random() * 3; }
             if (acende >= 0) { const antes = acende; acende += dt / 1.1; if (antes < .45 && acende >= .45) { piso.onda(dono.x, dono.y, t, 1); el.dispatchEvent(new CustomEvent("ferroou")); } if (acende >= 1) acende = -1; }
+            if (nasceu && !estado.pousou && estado.sobe < .55) nasceu = t; // no fim da página ele espera o chão
             const chega = nasceu ? t - nasceu : 0;
             if (nasceu && !estado.pousou && chega > .92) { estado.pousou = true; piso.onda(dono.x, dono.y, t, 1.25); el.dispatchEvent(new CustomEvent("pisou")); }
-            piso.pintar(t, dono, mouse, estado.abre, volta(limita(t / 1.3, 0, 1)),
+            piso.pintar(t, dono, mouse, estado.abre, estado.sobe ?? limita(t / 1.5, 0, 1),
                 limita((chega - .35) * 1.8, 0, 1) * (pulo > .18 && pulo < .82 ? .45 : 1) * (1 - limita(estado.abre * 4, 0, 1)));
-            if (bicho) bicho.pintar(t, { olhar, pulo, acende, chega });
+            if (bicho) bicho.pintar(t, { pulo, acende, chega });
         };
         const ligar = (sim) => {
             if (parado.matches) { if (sim) quieto(); return; }
