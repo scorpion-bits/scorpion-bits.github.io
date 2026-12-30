@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Aulas de criação de jogos: ScorpionBits</title>
     <meta name="description" content="Oficinas, minicursos e curso online de criação de jogos na Godot. Já demos aula no SESC e no IFSP de Araraquara. As 6 primeiras aulas online são grátis.">
-    <meta name="theme-color" content="#070b12">
+    <meta name="theme-color" content="#050b13">
     <link rel="canonical" href="https://scorpionbits.com/aulas.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://scorpionbits.com/aulas.html">
@@ -14,78 +14,79 @@
     <meta property="og:image" content="https://scorpionbits.com/assets/og-cover.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="O escorpião de cubos da ScorpionBits sobre um chão de cubos azuis">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="ScorpionBits">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/marca/cabeca.svg" type="image/svg+xml">
     <link rel="icon" href="assets/favicon.png" type="image/png" sizes="any">
     <link rel="apple-touch-icon" href="assets/marca/icone-180.png">
-    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ScorpionBitsAlta.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/gabarito-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/onest-latin.woff2" crossorigin>
-    <link rel="stylesheet" href="css/site.css?v=1">
-    <script src="js/site.js?v=1" defer></script>
+    <link rel="stylesheet" href="css/site.css?v=3">
+    <script src="js/site.js?v=3" defer></script>
 </head>
-<body>
+<body data-base="">
     <a class="pulo" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="topo">
-        <a class="topo__marca" href="index.html"><img src="assets/marca/cabeca.svg" width="36" height="36" alt="">ScorpionBits</a>
+        <a class="topo__marca" href="index.html"><img src="assets/marca/cabeca.svg" width="38" height="38" alt="">ScorpionBits</a>
         <button class="topo__abre" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
         <nav id="menu" aria-label="Principal">
+            <a href="tirania.html">Tirania</a>
             <a href="jogos.html">Jogos</a>
+            <a href="software.html">Software</a>
             <a href="aulas.html" aria-current="page">Aulas</a>
-            <a href="servicos.html">Serviços</a>
             <a href="sobre.html">Estúdio</a>
-            <a class="botao" href="contato.html">Conte sua ideia</a>
+            <a class="botao botao--menor" href="contato.html">Conte sua ideia</a>
         </nav>
     </header>
 
     <main id="conteudo">
-        <section class="plateia" aria-labelledby="t-aulas">
+        <section class="fundao" aria-labelledby="t-aulas">
             <img src="assets/ifsp/palestra-plateia.webp" width="1280" height="721" alt="O auditório do IFSP Araraquara cheio durante a palestra da ScorpionBits">
             <div class="quadro">
-                <h1 id="t-aulas">Aprenda fazendo um jogo</h1>
-                <p class="fala">Nossas turmas não terminam com uma prova. Terminam com um jogo que dá pra mandar pros amigos.</p>
-                <div class="acoes"><a class="botao" href="#curso-online">Aprender em casa</a><a class="elo" href="#levar">Levar pra uma escola ou evento</a></div>
+                <h1 class="gigante" id="t-aulas" data-sobe>Aprenda fazendo um jogo</h1>
+                <p class="fala">Toda turma nossa termina com um jogo que dá pra mandar pros amigos.</p>
+                <div class="acoes"><a class="botao" href="#curso-online">Aprender em casa</a><a class="botao botao--quieto" href="#levar">Levar pra uma escola ou evento</a></div>
             </div>
         </section>
-
-        <section class="turma turma--clara" aria-labelledby="t-sesc">
+        <section class="secao" id="gamelab" aria-labelledby="t-sesc">
             <div class="quadro">
-                <h2 class="titulo" id="t-sesc" data-chega>GameLab, no SESC Araraquara</h2>
-                <figure class="larga" data-chega><img src="assets/game-lab-turma.jpg" width="1200" height="900" loading="lazy" alt="A turma do GameLab reunida no primeiro encontro"></figure>
-                <div class="turma__texto" data-chega="filhos">
-                    <p class="fala">De agosto a setembro de 2026, 17 alunos passaram 45 horas com a gente. No fim, publicaram o Tirania.</p>
-                    <p>Foram 15 aulas de 3 horas: Godot, programação, pixel art, som e o que mais um jogo pede. O plano de ensino e o material são nossos.</p>
-                    <p>Na pesquisa do fim, 13 alunos responderam e os 13 fariam outra edição. O pedido mais comum foi mais tempo de curso.</p>
-                    <div class="acoes"><a class="botao" href="jogos.html#tirania">Ver o jogo da turma</a></div>
+                <div class="duas">
+                    <div class="foto" data-chega><img src="assets/game-lab-turma.jpg" width="1200" height="900" loading="lazy" alt="A turma do GameLab reunida no primeiro encontro"></div>
+                    <div>
+                        <h2 class="titulo" id="t-sesc" data-sobe>GameLab, no SESC</h2>
+                        <div data-chega="filhos">
+                            <p class="fala" style="margin-top:20px">De agosto a setembro de 2026, em Araraquara: Godot, programação, pixel art, som e um jogo publicado no fim, o Tirania.</p>
+                            <dl class="numeros"><div><dt>alunos</dt><dd data-conta>17</dd></div><div><dt>horas de aula</dt><dd data-conta>45</dd></div><div><dt>fariam outra edição</dt><dd>13 de 13</dd></div></dl>
+                            <p class="quieto" style="margin-top:20px">13 alunos responderam à pesquisa do fim do curso.</p>
+                            <div class="acoes"><a class="botao botao--quieto" href="tirania.html">Ver o jogo da turma</a></div>
+                        </div>
+                    </div>
                 </div>
-                <figure class="terco" data-chega><img src="assets/gamelab/aula-pixel-art.webp" width="800" height="1421" loading="lazy" alt="A turma acompanha nos notebooks o desenho de uma espada em pixel art"><figcaption>Aula de pixel art</figcaption></figure>
-                <figure class="terco" data-chega><img src="assets/gamelab/aula-godot.webp" width="1280" height="721" loading="lazy" alt="O instrutor apresenta a Godot para a turma" style="object-position:38% 50%"><figcaption>Por que a Godot</figcaption></figure>
-                <figure class="terco" data-chega><img src="assets/gamelab/aula-programacao.webp" width="800" height="1421" loading="lazy" alt="Aula de introdução à programação, vista do fundo da sala"><figcaption>Primeiros códigos</figcaption></figure>
-            </div>
-        </section>
-
-        <section class="turma" aria-labelledby="t-ifsp">
-            <div class="quadro">
-                <h2 class="titulo" id="t-ifsp" data-chega>Semana da Informática, no IFSP</h2>
-                <div class="turma__texto" data-chega="filhos">
-                    <p class="fala">Em outubro de 2026, uma turma montou o AstroDash do zero em duas aulas.</p>
-                    <p>No mesmo evento, enchemos o auditório do campus de Araraquara pra falar do mercado de jogos no Brasil.</p>
+                <div class="fotos" data-chega="filhos">
+                    <div class="foto"><img src="assets/gamelab/aula-pixel-art.webp" width="800" height="1421" loading="lazy" alt="A turma acompanha nos notebooks o desenho de uma espada em pixel art"></div>
+                    <div class="foto"><img src="assets/gamelab/aula-godot.webp" width="1280" height="721" loading="lazy" alt="O instrutor apresenta a Godot para a turma"></div>
+                    <div class="foto"><img src="assets/gamelab/aula-programacao.webp" width="800" height="1421" loading="lazy" alt="Aula de introdução à programação, vista do fundo da sala"></div>
                 </div>
-                <figure class="larga" data-chega><img src="assets/ifsp/minicurso-laboratorio.webp" width="1280" height="960" loading="lazy" alt="A turma do minicurso no laboratório de informática do IFSP Araraquara" style="aspect-ratio:16/9;object-fit:cover"></figure>
             </div>
         </section>
-
-        <section class="ementa" id="curso-online" aria-labelledby="t-curso">
-            <div class="quadro">
+        <section class="secao" style="padding-top:0" id="ifsp" aria-labelledby="t-ifsp">
+            <div class="quadro duas duas--vira">
+                <div class="foto" data-chega><img src="assets/ifsp/minicurso-laboratorio.webp" width="1280" height="960" loading="lazy" alt="A turma do minicurso no laboratório de informática do IFSP Araraquara"></div>
                 <div>
-                    <h2 class="titulo" id="t-curso">AstroDash, o curso online</h2>
-                    <p class="fala" style="margin-top:20px">Você nunca programou? Melhor ainda. Em 25 aulas você sai da tela em branco pra um jogo pronto na Godot 4.</p>
-                    <dl class="dados"><dt>Preço</dt><dd>R$ 24,90, no PIX ou no cartão</dd><dt>Duração</dt><dd>3h30, no seu ritmo</dd><dt>Pra testar</dt><dd>As 6 aulas do primeiro módulo são grátis</dd><dt>Não gostou</dt><dd>7 dias pra pedir o dinheiro de volta</dd></dl>
-                    <div class="acoes"><a class="botao" href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=aula_gratis">Assistir às aulas grátis</a><a class="elo" href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=secao_cursos">Ver o curso completo</a></div>
+                    <h2 class="titulo" id="t-ifsp" data-sobe>Semana da Informática, no IFSP</h2>
+                    <div data-chega="filhos">
+                        <p class="fala" style="margin-top:20px">Em outubro de 2026, uma turma montou o AstroDash do zero em duas aulas.</p>
+                        <p>No mesmo evento, falamos do mercado de jogos no Brasil pro auditório do campus.</p>
+                    </div>
                 </div>
-                <ol data-chega="filhos">
+            </div>
+        </section>
+        <section class="secao" style="padding-top:0" id="curso-online" aria-labelledby="t-curso">
+            <div class="quadro duas">
+                <ol class="ementa" data-chega="filhos">
                     <li class="gratis"><span class="nome">Introdução e configuração</span><span>6 aulas grátis</span></li>
                     <li><span class="nome">O player</span><span>2 aulas</span></li>
                     <li><span class="nome">Cena do jogo e asteroides</span><span>5 aulas</span></li>
@@ -94,61 +95,68 @@
                     <li><span class="nome">Telas do jogo</span><span>2 aulas</span></li>
                     <li><span class="nome">Dificuldade e acabamento</span><span>3 aulas</span></li>
                 </ol>
+                <div>
+                    <h2 class="titulo" id="t-curso" data-sobe>Faça o seu AstroDash</h2>
+                    <div data-chega="filhos">
+                        <p class="fala" style="margin-top:20px">O curso online pra quem nunca programou: da tela em branco ao jogo pronto, na Godot 4.</p>
+                        <dl class="dados"><dt>Preço</dt><dd>R$ 24,90, no PIX ou no cartão</dd><dt>Duração</dt><dd>3h30, no seu ritmo</dd><dt>Não gostou</dt><dd>7 dias pra pedir o dinheiro de volta</dd></dl>
+                        <div class="acoes"><a class="botao" href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=aula_gratis">Assistir às aulas grátis</a><a class="elo" href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=secao_cursos">Ver o curso completo</a></div>
+                    </div>
+                </div>
             </div>
         </section>
-
-        <section class="leva" id="levar" aria-labelledby="t-levar">
+        <section class="secao" style="padding-top:0" id="levar" aria-labelledby="t-levar">
             <div class="quadro">
-                <div>
-                    <h2 class="titulo" id="t-levar">Leve a gente pra sua escola</h2>
-                    <p class="fala" style="margin-top:20px">Ou pro seu evento, empresa ou centro cultural. O formato e a duração a gente monta com você.</p>
-                    <div class="acoes"><a class="botao" href="contato.html?servico=oficinas">Pedir uma proposta</a></div>
+                <div class="placa leva">
+                    <div><h2 class="titulo" id="t-levar">Leve a gente pra sua escola</h2><p class="fala">Ou pro seu evento, empresa ou centro cultural. O formato e a duração a gente monta com você.</p><div class="acoes"><a class="botao" href="contato.html?servico=oficinas">Pedir uma proposta</a></div></div>
+                    <ul class="leva__lista"><li>Oficina de um dia</li><li>Minicurso em semana de curso</li><li>Turma de um semestre</li><li>Atividade extracurricular</li><li>Game jam</li><li>Palestra</li></ul>
                 </div>
-                <ul class="lista-simples" data-chega="filhos"><li>Oficina de um dia</li><li>Minicurso em semana de curso</li><li>Turma de um semestre</li><li>Atividade extracurricular</li><li>Game jam</li><li>Palestra</li></ul>
             </div>
         </section>
     </main>
 
     <footer class="rodape">
         <div class="quadro">
-            <div>
-                <h2>Jogar</h2>
-                <ul>
-                    <li><a href="jogos.html">Todos os jogos</a></li>
-                    <li><a href="loja/">Loja do Aventureiro</a></li>
-                    <li><a href="jogo/">Idle Bits</a></li>
-                    <li><a href="https://scorpionbits.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
-                </ul>
+            <div class="rodape__grade">
+                <a href="index.html" aria-label="Página inicial"><img src="assets/marca/bloco.svg" width="323" height="348" alt="ScorpionBits" loading="lazy"></a>
+                <div>
+                    <h2>Jogar</h2>
+                    <ul>
+                        <li><a href="tirania.html">Tirania</a></li>
+                        <li><a href="jogos.html">Todos os jogos</a></li>
+                        <li><a href="https://scorpionbits.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Contratar</h2>
+                    <ul>
+                        <li><a href="software.html">Software</a></li>
+                        <li><a href="software.html#jogos">Jogos sob medida</a></li>
+                        <li><a href="aulas.html#levar">Oficinas e palestras</a></li>
+                        <li><a href="contato.html">Conte sua ideia</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Aprender</h2>
+                    <ul>
+                        <li><a href="aulas.html">Aulas</a></li>
+                        <li><a href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">Curso AstroDash</a></li>
+                        <li><a href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">ScorpionBits Learn</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Estúdio</h2>
+                    <ul>
+                        <li><a href="sobre.html">Quem somos</a></li>
+                        <li><a href="imprensa.html">Imprensa e logos</a></li>
+                        <li><a href="https://instagram.com/scorpionbits_" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><a href="https://www.linkedin.com/company/scorpionbits" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://github.com/scorpion-bits" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
             </div>
-            <div>
-                <h2>Aprender</h2>
-                <ul>
-                    <li><a href="aulas.html">Aulas e oficinas</a></li>
-                    <li><a href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">Curso AstroDash</a></li>
-                    <li><a href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">ScorpionBits Learn</a></li>
-                </ul>
-            </div>
-            <div>
-                <h2>Estúdio</h2>
-                <ul>
-                    <li><a href="servicos.html">Serviços</a></li>
-                    <li><a href="sobre.html">Quem somos</a></li>
-                    <li><a href="imprensa.html">Imprensa e logos</a></li>
-                    <li><a href="contato.html">Contato</a></li>
-                </ul>
-            </div>
-            <div>
-                <h2>Acompanhar</h2>
-                <ul>
-                    <li><a href="https://instagram.com/scorpionbits_" target="_blank" rel="noopener">Instagram</a></li>
-                    <li><a href="https://www.linkedin.com/company/scorpionbits" target="_blank" rel="noopener">LinkedIn</a></li>
-                    <li><a href="https://github.com/scorpion-bits" target="_blank" rel="noopener">GitHub</a></li>
-                    <li><a href="mailto:scorpionbits.contato@gmail.com">E-mail</a></li>
-                </ul>
-            </div>
-            <p class="rodape__fim">© 2026 ScorpionBits. Feito em Araraquara, São Paulo.</p>
+            <p class="rodape__fim">© 2026 ScorpionBits. Araraquara, São Paulo.</p>
         </div>
-        <span class="rodape__nome" aria-hidden="true">ScorpionBits</span>
     </footer>
 </body>
 </html>

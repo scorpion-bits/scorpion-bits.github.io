@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tirania: jogue de graça o jogo da ScorpionBits</title>
+    <meta name="description" content="Tirania é um jogo de ação em pixel art: você é Aurora, e vai atravessar o castelo atrás do rei que trancou a comida do povo. Grátis, no navegador.">
+    <meta name="theme-color" content="#050b13">
+    <link rel="canonical" href="https://scorpionbits.com/tirania.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://scorpionbits.com/tirania.html">
+    <meta property="og:title" content="Tirania: jogue de graça o jogo da ScorpionBits">
+    <meta property="og:description" content="Tirania é um jogo de ação em pixel art: você é Aurora, e vai atravessar o castelo atrás do rei que trancou a comida do povo. Grátis, no navegador.">
+    <meta property="og:image" content="https://scorpionbits.com/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="O escorpião de cubos da ScorpionBits sobre um chão de cubos azuis">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="ScorpionBits">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/marca/cabeca.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon.png" type="image/png" sizes="any">
+    <link rel="apple-touch-icon" href="assets/marca/icone-180.png">
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/gabarito-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/onest-latin.woff2" crossorigin>
+    <link rel="stylesheet" href="css/site.css?v=3">
+    <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('com-porta');</script>
+    <script src="js/site.js?v=3" defer></script>
+    <script type="application/ld+json">
+    { "@context": "https://schema.org", "@type": "VideoGame", "name": "Tirania", "url": "https://scorpionbits.com/tirania.html", "image": "https://scorpionbits.com/assets/tirania/tirania-final.webp", "genre": "Ação", "gamePlatform": ["Web", "Windows", "Linux"], "inLanguage": "pt-BR", "author": { "@type": "Organization", "name": "ScorpionBits" }, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" } }
+    </script>
+</head>
+<body data-base="">
+    <a class="pulo" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+        <a class="topo__marca" href="index.html"><img src="assets/marca/cabeca.svg" width="38" height="38" alt="">ScorpionBits</a>
+        <button class="topo__abre" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <nav id="menu" aria-label="Principal">
+            <a href="tirania.html" aria-current="page">Tirania</a>
+            <a href="jogos.html">Jogos</a>
+            <a href="software.html">Software</a>
+            <a href="aulas.html">Aulas</a>
+            <a href="sobre.html">Estúdio</a>
+            <a class="botao botao--menor" href="contato.html">Conte sua ideia</a>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+        <div class="palco" style="min-height:max(100svh,600px)">
+                <section class="tira" aria-labelledby="t-tirania" data-planos>
+                    <div class="tira__arte">
+                        <img class="tira__fundo" src="assets/tirania/arena.webp" width="1920" height="1133" alt="">
+                        <img class="tira__rei" src="assets/tirania/rei.webp" srcset="assets/tirania/rei-m.webp 620w, assets/tirania/rei.webp 1000w" sizes="(max-width: 860px) 90vw, 50vw" width="1000" height="973" alt="O rei de Tirania, de manto vermelho, com a coroa na mão">
+                        <canvas class="tira__motas" aria-hidden="true"></canvas>
+                    </div>
+                    <div class="tira__texto">
+                        <h1 id="t-tirania"><img src="assets/tirania/letreiro.svg" width="2066" height="693" alt="Tirania"></h1>
+                        <p class="fala">Você é Aurora. O castelo está trancado, a vila tem fome e o Rei está lá dentro.</p>
+                        <div class="acoes"><a class="botao botao--fogo" href="https://scorpionbits.itch.io/tirania" target="_blank" rel="noopener">Jogar grátis</a><a class="botao botao--quieto" href="#t-jogando">Ver o jogo rodando</a></div>
+                        <small>No navegador, no Windows e no Linux.</small>
+                    </div>
+                </section>
+        </div>
+
+        <section class="lenda" aria-label="A história de Tirania">
+            <div class="lenda__palco">
+                <div class="lenda__arte">
+                    <img src="assets/tirania/aurora.webp" srcset="assets/tirania/aurora-m.webp 640w, assets/tirania/aurora.webp 1080w" sizes="(max-width: 860px) 110vw, 60vw" width="1080" height="1350" loading="lazy" alt="Aurora, de cabelo cor de coral e armadura, com uma pequena chama entre as mãos">
+                    <div class="lenda__sombra"></div>
+                    <div class="lenda__chama"></div>
+                    <canvas class="lenda__motas" aria-hidden="true"></canvas>
+                </div>
+                <div class="lenda__texto">
+                    <p>Houve um tempo em que os campos de Tirania eram dourados e os celeiros nunca ficavam vazios.</p>
+                    <p>Mas o Rei e seus nobres trancaram a comida atrás das muralhas do castelo, e o povo começou a passar fome.</p>
+                    <p>Nas vilas esquecidas, uma jovem guardava nas mãos uma pequena chama de esperança.</p>
+                    <p class="aurora">Seu nome era Aurora.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="jogando" aria-labelledby="t-jogando">
+            <div class="quadro" data-clipes>
+                <div class="cabeca">
+                    <h2 class="titulo" id="t-jogando" data-sobe>Do jardim até o trono</h2>
+                    <p class="fala" data-chega>Tudo isto foi gravado dentro do jogo.</p>
+                </div>
+                <div class="tela tela--cresce">
+                    <video class="ativo" muted playsinline preload="none" width="1440" height="810" poster="assets/tirania/combate.webp" data-src="assets/tirania/combate.mp4" aria-label="Aurora luta contra dois encapuzados que atiram nela"></video>
+                    <video muted playsinline preload="none" width="1440" height="810" poster="assets/tirania/jardim.webp" data-src="assets/tirania/jardim.mp4" aria-label="Aurora atravessa o jardim até a porta do castelo"></video>
+                    <video muted playsinline preload="none" width="1440" height="810" poster="assets/tirania/rei-luta.webp" data-src="assets/tirania/rei-luta.mp4" aria-label="Aurora desvia dos tiros do Rei na luta final"></video>
+                </div>
+                <div class="clipes">
+                    <button class="clipe" type="button" aria-pressed="true"><span class="nome">Os encapuzados</span><span>Atiram reto, em leque e em círculo. Aurora responde com fogo.</span></button>
+                    <button class="clipe" type="button" aria-pressed="false"><span class="nome">O jardim do castelo</span><span>Ache o caminho e converse com quem ficou pra trás.</span></button>
+                    <button class="clipe" type="button" aria-pressed="false"><span class="nome">A sala do trono</span><span>A luta final, cara a cara com o Rei.</span></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="elenco" aria-labelledby="t-elenco">
+            <div class="quadro">
+                <div class="cabeca"><h2 class="titulo" id="t-elenco" data-sobe>Quem está no caminho</h2></div>
+                <div class="elenco__mesa" data-chega>
+                    <div class="elenco__retrato">
+                        <img class="pixel ativo" src="assets/tirania/r-aurora.png" alt="Retrato: Aurora" loading="lazy">
+                        <img class="pixel" src="assets/tirania/r-rei.png" alt="Retrato: O Rei" loading="lazy">
+                        <img class="pixel" src="assets/tirania/r-bisao.png" alt="Retrato: Sr. Bisão" loading="lazy">
+                        <img class="pixel" src="assets/tirania/r-musaranho.png" alt="Retrato: O musaranho" loading="lazy">
+                        <img class="pixel" src="assets/tirania/r-ayla.png" alt="Retrato: Ayla" loading="lazy">
+                    </div>
+                    <div class="elenco__ficha">
+                        <div>
+                            <article class="ativo"><h3>Aurora</h3><p>É com ela que você joga. Ataca, desvia e empurra o que estiver no caminho.</p><blockquote>“Eu farei o que for preciso.”</blockquote></article>
+                            <article><h3>O Rei</h3><p>Trancou a comida atrás das muralhas e deixou o povo pra trás.</p><blockquote>“Glória? Aurora... não sobrou nada disso.”</blockquote></article>
+                            <article><h3>Sr. Bisão</h3><p>Velho demais pra lutar. Ficou na praça vazia, esperando alguém que pudesse.</p><blockquote>“Mostre a eles que, mesmo esquecidos pelo Rei, nós não esquecemos uns dos outros.”</blockquote></article>
+                            <article><h3>O musaranho</h3><p>Guarda as últimas sementes da vila. A terra boa fica atrás de uma porta trancada.</p><blockquote>“Se não plantarmos lá, nosso povo vai passar fome.”</blockquote></article>
+                            <article><h3>Ayla</h3><p>Conhece a passagem até o castelo e avisa do que tem nela.</p><blockquote>“Cuidado! Alguns monstros estão impedindo a passagem.”</blockquote></article>
+                        </div>
+                        <div class="elenco__fila" role="group" aria-label="Escolha um personagem">
+                            <button class="boneco" type="button" data-cor="#ff8f7a" aria-pressed="true" aria-label="Aurora"><i class="sprite" style="background-image:url(assets/tirania/s-aurora.png);--l:14;--a:31;--n:13;--ms:90"></i></button>
+                            <button class="boneco" type="button" data-cor="#d3303a" aria-pressed="false" aria-label="O Rei"><i class="sprite" style="background-image:url(assets/tirania/s-rei.png);--l:48;--a:47;--n:12;--ms:110;--z:2"></i></button>
+                            <button class="boneco" type="button" data-cor="#9c4d78" aria-pressed="false" aria-label="Sr. Bisão"><i class="sprite" style="background-image:url(assets/tirania/s-bisao.png);--l:59;--a:47;--n:1;--ms:100;--z:2"></i></button>
+                            <button class="boneco" type="button" data-cor="#ff5a1f" aria-pressed="false" aria-label="O musaranho"><i class="sprite" style="background-image:url(assets/tirania/s-musaranho.png);--l:16;--a:30;--n:9;--ms:120"></i></button>
+                            <button class="boneco" type="button" data-cor="#2fae5d" aria-pressed="false" aria-label="Ayla"><i class="sprite" style="background-image:url(assets/tirania/s-ayla.png);--l:18;--a:30;--n:1;--ms:100"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao" style="padding-top:0" aria-labelledby="t-capa-jogo">
+            <div class="quadro">
+                <div class="cabeca"><h2 class="titulo" id="t-capa-jogo" data-sobe>Do rascunho à capa</h2><p class="fala" data-chega>Arraste pra ver a arte ganhar cor.</p></div>
+                <div class="compara" data-chega>
+                    <img src="assets/tirania/tirania-rascunho.webp" width="2000" height="1172" loading="lazy" alt="O rascunho da capa, em cinza">
+                    <img src="assets/tirania/tirania-final.webp" width="2000" height="1172" loading="lazy" alt="A capa pronta, colorida">
+                    <input type="range" min="2" max="98" step="0.5" value="50" aria-label="Comparar o rascunho com a arte final">
+                    <i aria-hidden="true"><svg viewBox="0 0 26 18"><path fill="currentColor" d="M9 1v16L1 9zM17 1v16l8-8z"/></svg></i>
+                </div>
+            </div>
+        </section>
+        <section class="secao" style="padding-top:0" aria-labelledby="t-turma">
+            <div class="quadro duas duas--vira">
+                <div class="foto" data-chega><img src="assets/game-lab-oficina.jpg" width="1200" height="900" loading="lazy" alt="Primeiro encontro do GameLab no SESC Araraquara, com a turma em roda"></div>
+                <div>
+                    <h2 class="titulo" id="t-turma" data-sobe>Feito com uma turma</h2>
+                    <div data-chega="filhos">
+                        <p class="fala" style="margin-top:20px">Tirania foi criado no GameLab, no SESC Araraquara: 17 alunos e o nosso time, de agosto a setembro de 2026.</p>
+                        <dl class="dados"><dt>Preço</dt><dd>Grátis</dd><dt>Onde joga</dt><dd>Navegador, Windows e Linux</dd><dt>Feito na</dt><dd>Godot 4</dd></dl>
+                        <div class="acoes"><a class="botao botao--fogo" href="https://scorpionbits.itch.io/tirania" target="_blank" rel="noopener">Jogar grátis</a><a class="elo" href="aulas.html">Como são as aulas</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="quadro">
+            <div class="rodape__grade">
+                <a href="index.html" aria-label="Página inicial"><img src="assets/marca/bloco.svg" width="323" height="348" alt="ScorpionBits" loading="lazy"></a>
+                <div>
+                    <h2>Jogar</h2>
+                    <ul>
+                        <li><a href="tirania.html">Tirania</a></li>
+                        <li><a href="jogos.html">Todos os jogos</a></li>
+                        <li><a href="https://scorpionbits.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Contratar</h2>
+                    <ul>
+                        <li><a href="software.html">Software</a></li>
+                        <li><a href="software.html#jogos">Jogos sob medida</a></li>
+                        <li><a href="aulas.html#levar">Oficinas e palestras</a></li>
+                        <li><a href="contato.html">Conte sua ideia</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Aprender</h2>
+                    <ul>
+                        <li><a href="aulas.html">Aulas</a></li>
+                        <li><a href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">Curso AstroDash</a></li>
+                        <li><a href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">ScorpionBits Learn</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Estúdio</h2>
+                    <ul>
+                        <li><a href="sobre.html">Quem somos</a></li>
+                        <li><a href="imprensa.html">Imprensa e logos</a></li>
+                        <li><a href="https://instagram.com/scorpionbits_" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><a href="https://www.linkedin.com/company/scorpionbits" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://github.com/scorpion-bits" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="rodape__fim">© 2026 ScorpionBits. Araraquara, São Paulo.</p>
+        </div>
+    </footer>
+</body>
+</html>

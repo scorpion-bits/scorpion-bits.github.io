@@ -1,15 +1,34 @@
 /* ==========================================================================
    Rabo de Cubos — tela cheia do jogo.
-   Carregado sob demanda por main.js (junto com o Pixi e o game.js), então
-   herda os tokens (:root) e os botões (.btn) de style.css.
+   Carregado sob demanda por site.js, junto com o Pixi e o game.js. As letras
+   (Alta e Onest) e os botões (.botao) vêm de site.css; as cores estão aqui.
    ========================================================================== */
+
+.sbg,
+.sbg-ring {
+    --cyan: #5de1ff;
+    --amber: #ffc46b;
+    --text: #f4f8fc;
+    --text-soft: #c9d7e4;
+    --text-dim: #a5b8ca;
+    --placa: #101a29;
+    --peca: #1c2a3f;
+    --grid-line: rgba(106, 216, 254, 0.055);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sbg .botao--quieto {
+    --acao: var(--peca);
+    --acao-lado: #0a1220;
+    --acao-tinta: var(--text);
+}
 
 .sbg {
     position: fixed;
     inset: 0;
     z-index: 1000;
     color: var(--text);
-    font-family: var(--font-body);
+    font-family: "Onest", system-ui, sans-serif;
     overflow: hidden;
     overscroll-behavior: contain;
     touch-action: none;
@@ -126,19 +145,15 @@
 }
 
 .sbg-label {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
     color: var(--text-dim);
 }
 
 .sbg-stat b {
-    font-family: var(--font-display);
+    font-family: "Alta", "Onest", sans-serif;
     font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.2rem);
-    font-weight: 800;
+    font-weight: 400;
     line-height: 1;
-    letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
     transform-origin: left center;
 }
@@ -162,12 +177,11 @@
     position: relative;
     align-self: center;
     padding: 6px 12px 9px;
-    border-radius: var(--r-pill);
-    border: 1px solid var(--hair-lit);
-    background: rgba(106, 216, 254, 0.1);
-    font-family: var(--font-display);
+    border-radius: 6px;
+    background: var(--placa);
+    font-family: "Alta", "Onest", sans-serif;
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: 400;
     color: var(--cyan);
     overflow: hidden;
     animation: sbg-pop 0.3s var(--ease);
@@ -201,10 +215,11 @@
     width: 42px;
     height: 42px;
     padding: 0;
-    border-radius: 50%;
-    border: 1px solid var(--hair-lit);
-    background: rgba(8, 14, 22, 0.6);
-    color: var(--text-soft);
+    border-radius: 6px;
+    border: 0;
+    border-bottom: 3px solid #0a1220;
+    background: var(--peca);
+    color: var(--text);
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease);
 }
@@ -216,13 +231,11 @@
 
 .sbg-tool:hover,
 .sbg-tool:focus-visible {
-    background: rgba(106, 216, 254, 0.16);
-    border-color: var(--cyan);
-    color: var(--text);
+    background: #2a3d59;
 }
 
 .sbg-tool:active {
-    transform: scale(0.92);
+    transform: translateY(2px);
 }
 
 .sbg-tool:focus-visible,
@@ -251,10 +264,10 @@
     align-items: center;
     gap: 8px;
     padding: 6px 13px 8px 10px;
-    border-radius: var(--r-pill);
+    border-radius: 6px;
     border: 1px solid var(--c);
     background: rgba(8, 14, 22, 0.78);
-    font-family: var(--font-display);
+    font-family: "Alta", "Onest", sans-serif;
     font-size: 0.82rem;
     font-weight: 700;
     color: var(--text);
@@ -288,13 +301,9 @@
     translate: -50% 0;
     margin: 0;
     padding: 9px 16px;
-    border-radius: var(--r-pill);
-    border: 1px solid var(--hair-lit);
-    background: rgba(8, 14, 22, 0.78);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    border-radius: 6px;
+    background: var(--placa);
+    font-size: 0.875rem;
     color: var(--text-soft);
     text-align: center;
     white-space: nowrap;
@@ -308,14 +317,12 @@
 
 @keyframes sbg-breath {
     50% {
-        border-color: var(--cyan);
-        color: var(--text);
+        color: var(--cyan);
     }
 }
 
 .sbg-toast {
     bottom: max(70px, calc(env(safe-area-inset-bottom) + 56px));
-    border-color: var(--amber);
     color: var(--amber);
     opacity: 0;
     transform: translateY(14px);
@@ -338,12 +345,8 @@
     overflow-y: auto;
     translate: -50% -50%;
     padding: clamp(22px, 4vw, 34px) clamp(18px, 4vw, 34px) clamp(18px, 3vw, 26px);
-    border-radius: var(--r-lg);
-    border: 1px solid var(--hair-lit);
-    background: rgba(8, 14, 22, 0.86);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    border-radius: 6px;
+    background: var(--placa);
     text-align: center;
     touch-action: pan-y;
     animation: sbg-panel-in 0.5s var(--ease) both;
@@ -360,27 +363,12 @@
     }
 }
 
-.sbg-kicker {
-    margin: 0 0 8px;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--cyan);
-}
-
 .sbg-title {
     margin: 0;
-    font-family: var(--font-display);
+    font-family: "Alta", "Onest", sans-serif;
     font-size: clamp(2.1rem, 1.4rem + 3.4vw, 3.4rem);
-    font-weight: 800;
+    font-weight: 400;
     line-height: 1;
-    letter-spacing: -0.04em;
-}
-
-.sbg-title em {
-    font-style: normal;
-    color: var(--cyan);
 }
 
 .sbg-title--sm {
@@ -389,7 +377,6 @@
 
 .sbg-title small {
     font-size: 0.45em;
-    letter-spacing: 0;
     font-weight: 600;
     color: var(--text-dim);
 }
@@ -398,7 +385,7 @@
     margin: 12px auto 0;
     max-width: 38ch;
     color: var(--text-soft);
-    font-size: 0.95rem;
+    font-size: 1.0625rem;
     line-height: 1.5;
     text-wrap: balance;
 }
@@ -406,11 +393,10 @@
 .sbg-howto {
     list-style: none;
     margin: 18px 0 0;
-    padding: 14px 0 0;
-    border-top: 1px solid var(--hair);
+    padding: 0;
     display: grid;
     gap: 10px;
-    font-size: 0.86rem;
+    font-size: 1rem;
     color: var(--text-soft);
 }
 
@@ -421,11 +407,10 @@
     height: 27px;
     padding: 0 6px;
     margin: 0 2px;
-    border-radius: 7px;
-    border: 1px solid var(--hair-lit);
-    border-bottom-width: 3px;
-    background: rgba(106, 216, 254, 0.08);
-    font: 600 0.76rem var(--font-mono);
+    border-radius: 5px;
+    border-bottom: 3px solid #0a1220;
+    background: var(--peca);
+    font: 600 0.875rem "Onest", system-ui, sans-serif;
     color: var(--text);
 }
 
@@ -439,11 +424,8 @@
 
 .sbg-foot {
     margin: 16px 0 0;
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-faint);
+    font-size: 0.875rem;
+    color: var(--text-dim);
 }
 
 .sbg-foot--links {
@@ -479,12 +461,7 @@
 /* -- coleção de cubos --------------------------------------------------- */
 .sbg-colecao-h {
     margin: 18px 0 10px;
-    padding-top: 14px;
-    border-top: 1px solid var(--hair);
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
     color: var(--text-dim);
 }
 
@@ -504,9 +481,9 @@
     align-items: center;
     gap: 3px;
     padding: 6px 2px 5px;
-    border-radius: var(--r-sm);
+    border-radius: 6px;
     text-align: center;
-    color: var(--text-faint);
+    color: var(--text-dim);
     text-decoration: none;
 }
 
@@ -519,25 +496,22 @@
 .sbg-slot em {
     margin-top: 1px;
     font-style: normal;
-    font-family: var(--font-mono);
-    font-size: 0.52rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-faint);
+    font-size: 0.875rem;
+    color: var(--text-dim);
 }
 
 .sbg-slot b {
-    font-family: var(--font-display);
-    font-size: 0.7rem;
+    font-family: "Alta", "Onest", sans-serif;
+    font-size: 0.875rem;
     line-height: 1.15;
-    font-weight: 700;
+    font-weight: 400;
     text-wrap: balance;
 }
 
 .sbg-slot small {
-    font-size: 0.58rem;
+    font-size: 0.75rem;
     line-height: 1.2;
-    color: var(--text-faint);
+    color: var(--text-dim);
     text-wrap: balance;
 }
 
@@ -547,7 +521,6 @@
 
 .sbg-slot.is-on svg {
     opacity: 1;
-    filter: drop-shadow(0 0 8px rgba(106, 216, 254, 0.35));
 }
 
 .sbg-slot.is-on small {
@@ -605,13 +578,7 @@
     }
 }
 
-/* -- modo leve: sem desfoque nem grade ---------------------------------- */
-.sbg--lite .sbg-panel {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(8, 14, 22, 0.95);
-}
-
+/* -- modo leve: sem a grade ---------------------------------- */
 .sbg--lite .sbg-bg::before {
     display: none;
 }

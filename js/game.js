@@ -6,7 +6,7 @@
 
    Este arquivo NÃO entra no carregamento da página. Quem puxa ele (junto com
    assets/vendor/pixi.min.js e css/game.css) é o botão do escorpião, em
-   main.js, no primeiro hover/foco/toque. Quem nunca clica nunca baixa nada.
+   site.js, no primeiro hover/foco/toque. Quem nunca clica nunca baixa nada.
 
    Tudo é desenhado por código — texturas dos cubos, sombras, partículas — e
    os sons são sintetizados com Web Audio. Não há nenhum arquivo de arte ou
@@ -135,7 +135,7 @@
     /* ================================================================ SOM
        Tudo sintetizado: osciladores e ruído filtrado. Nada de arquivo de
        áudio — o jogo continua sem nenhum asset novo e o som sai instantâneo.
-       O contexto vem do clique que abriu o jogo (main.js o cria dentro do
+       O contexto vem do clique que abriu o jogo (site.js o cria dentro do
        gesto, o que o Safari exige) e é reaproveitado entre as partidas. */
     const som = (() => {
         let ctx = null, master = null, ruido = null;
@@ -338,8 +338,7 @@
         <p class="sbg-toast" data-toast role="status" aria-live="polite"></p>
 
         <section class="sbg-panel" data-panel="pronto" hidden aria-labelledby="sbg-t1">
-            <p class="sbg-kicker">ScorpionBits · game lab</p>
-            <h2 id="sbg-t1" class="sbg-title">Rabo de <em>Cubos</em></h2>
+            <h2 id="sbg-t1" class="sbg-title">Rabo de Cubos</h2>
             <p class="sbg-lead">Coma os bits e deixe a cauda crescer. Parede e rabo são fatais.</p>
             <ul class="sbg-howto">
                 <li class="sbg-keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> ou <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></li>
@@ -348,7 +347,7 @@
                 <li>Comendo bits você destrava <b>power-ups</b>: cada cubo colorido vem de um projeto ou de alguém do time</li>
             </ul>
             <div class="sbg-actions">
-                <button type="button" class="btn btn--solid btn--lg" data-act="jogar">Jogar</button>
+                <button type="button" class="botao" data-act="jogar">Jogar</button>
             </div>
             <p class="sbg-foot sbg-keys">Esc para pausar ou sair</p>
         </section>
@@ -356,20 +355,20 @@
         <section class="sbg-panel sbg-panel--sm" data-panel="pausa" hidden aria-labelledby="sbg-t2">
             <h2 id="sbg-t2" class="sbg-title sbg-title--sm">Pausado</h2>
             <div class="sbg-actions">
-                <button type="button" class="btn btn--solid" data-act="continuar">Continuar</button>
-                <button type="button" class="btn btn--wire" data-act="sair">Sair do jogo</button>
+                <button type="button" class="botao" data-act="continuar">Continuar</button>
+                <button type="button" class="botao botao--quieto" data-act="sair">Sair do jogo</button>
             </div>
         </section>
 
         <section class="sbg-panel" data-panel="fim" hidden aria-labelledby="sbg-t3">
-            <p class="sbg-kicker" data-fim-kicker>Fim de jogo</p>
+            <p data-fim-kicker>Fim de jogo</p>
             <h2 id="sbg-t3" class="sbg-title sbg-title--sm"><span data-fim-pontos>0</span> <small>pontos</small></h2>
             <p class="sbg-lead" data-fim-info></p>
             <p class="sbg-colecao-h">Power-ups do estúdio <span data-colecao-n></span></p>
             <ul class="sbg-colecao" data-colecao></ul>
             <div class="sbg-actions">
-                <button type="button" class="btn btn--solid btn--lg" data-act="again">Jogar de novo</button>
-                <button type="button" class="btn btn--wire btn--lg" data-act="sair">Sair</button>
+                <button type="button" class="botao" data-act="again">Jogar de novo</button>
+                <button type="button" class="botao botao--quieto" data-act="sair">Sair</button>
             </div>
             <p class="sbg-foot sbg-foot--links">
                 <a href="#equipe" data-ir>Conhecer o time</a><span aria-hidden="true">·</span><a href="#contato" data-ir>Falar com a gente</a>
@@ -524,7 +523,7 @@
             });
             if (!vivo) throw new Error("fechado");
             palco.appendChild(app.canvas);
-            try { await document.fonts.load('800 30px "Grotesk"'); } catch (e) { /* cai na fonte do sistema */ }
+            try { await document.fonts.load('30px "Alta"'); } catch (e) { /* cai na fonte do sistema */ }
             if (!vivo) throw new Error("fechado");
             return montar();
         };
@@ -951,9 +950,8 @@
                 const t = new Text({
                     text: txt,
                     style: {
-                        fontFamily: 'Grotesk, "Segoe UI", system-ui, sans-serif',
+                        fontFamily: 'Alta, "Segoe UI", system-ui, sans-serif',
                         fontSize: 30,
-                        fontWeight: "800",
                         fill: cor || "#ffe3ad",
                         stroke: { color: "#0f2539", width: 7, join: "round" },
                     },
@@ -1258,6 +1256,7 @@
                     fechar(() => {
                         const n = document.querySelector(alvo);
                         if (n) n.scrollIntoView({ behavior: "smooth", block: "start" });
+                        else location.href = "index.html" + alvo;
                     });
                     return;
                 }

@@ -3,29 +3,30 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ScorpionBits: estúdio de jogos de Araraquara</title>
-    <meta name="description" content="Estúdio de jogos de Araraquara. Jogue Tirania, AstroDash e mais três jogos de graça, aprenda a criar o seu ou contrate o estúdio.">
-    <meta name="theme-color" content="#070b12">
+    <title>ScorpionBits: estúdio de jogos e software de Araraquara</title>
+    <meta name="description" content="Estúdio de Araraquara que faz jogos e software. Jogue Tirania de graça, veja os sistemas que a gente constrói ou aprenda a criar o seu jogo.">
+    <meta name="theme-color" content="#050b13">
     <link rel="canonical" href="https://scorpionbits.com/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://scorpionbits.com/">
-    <meta property="og:title" content="ScorpionBits: estúdio de jogos de Araraquara">
-    <meta property="og:description" content="Estúdio de jogos de Araraquara. Jogue Tirania, AstroDash e mais três jogos de graça, aprenda a criar o seu ou contrate o estúdio.">
+    <meta property="og:title" content="ScorpionBits: estúdio de jogos e software de Araraquara">
+    <meta property="og:description" content="Estúdio de Araraquara que faz jogos e software. Jogue Tirania de graça, veja os sistemas que a gente constrói ou aprenda a criar o seu jogo.">
     <meta property="og:image" content="https://scorpionbits.com/assets/og-cover.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="O escorpião de cubos da ScorpionBits sobre um chão de cubos azuis">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="ScorpionBits">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/marca/cabeca.svg" type="image/svg+xml">
     <link rel="icon" href="assets/favicon.png" type="image/png" sizes="any">
     <link rel="apple-touch-icon" href="assets/marca/icone-180.png">
-    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ScorpionBitsAlta.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/gabarito-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/onest-latin.woff2" crossorigin>
-    <link rel="preload" as="image" href="assets/marca/bloco.svg">
-    <link rel="preload" as="image" href="assets/jogos/tirania-capa.webp">
-    <link rel="stylesheet" href="css/site.css?v=1">
-    <script src="js/site.js?v=1" defer></script>
+    <link rel="stylesheet" href="css/site.css?v=3">
+    <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('com-porta');</script>
+    <script src="js/cena.js?v=3" defer></script>
+    <script src="js/site.js?v=3" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -34,242 +35,213 @@
         "url": "https://scorpionbits.com/",
         "logo": "https://scorpionbits.com/assets/marca/icone-512.png",
         "image": "https://scorpionbits.com/assets/og-cover.png",
-        "description": "Estúdio de jogos de Araraquara: cria jogos, ensina a criar jogos e trabalha sob encomenda.",
+        "description": "Estúdio de Araraquara que faz jogos e software, ensina a criar jogos e trabalha sob encomenda.",
         "email": "scorpionbits.contato@gmail.com",
         "address": { "@type": "PostalAddress", "addressLocality": "Araraquara", "addressRegion": "SP", "addressCountry": "BR" },
         "sameAs": ["https://github.com/scorpion-bits", "https://instagram.com/scorpionbits_", "https://www.linkedin.com/company/scorpionbits", "https://scorpionbits.itch.io/", "https://learn.scorpionbits.com/"]
     }
     </script>
 </head>
-<body>
+<body data-base="">
     <a class="pulo" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="topo">
-        <a class="topo__marca" href="index.html"><img src="assets/marca/cabeca.svg" width="36" height="36" alt="">ScorpionBits</a>
+        <a class="topo__marca" href="index.html"><img src="assets/marca/cabeca.svg" width="38" height="38" alt="">ScorpionBits</a>
         <button class="topo__abre" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
         <nav id="menu" aria-label="Principal">
+            <a href="tirania.html">Tirania</a>
             <a href="jogos.html">Jogos</a>
+            <a href="software.html">Software</a>
             <a href="aulas.html">Aulas</a>
-            <a href="servicos.html">Serviços</a>
             <a href="sobre.html">Estúdio</a>
-            <a class="botao" href="contato.html">Conte sua ideia</a>
+            <a class="botao botao--menor" href="contato.html">Conte sua ideia</a>
         </nav>
     </header>
 
     <main id="conteudo">
         <div class="porta" id="topo">
             <div class="palco">
-                <section class="capa" aria-labelledby="t-capa">
-                    <div class="capa__logo">
-                        <img class="capa__olho capa__olho--1" src="assets/jogos/tirania-capa.webp" alt="">
-                        <img class="capa__olho capa__olho--2 pixel" src="assets/jogos/astrodash-planetas.png" alt="">
-                        <img class="bloco" src="assets/marca/bloco.svg" width="323" height="348" alt="ScorpionBits">
-                    </div>
+                <section class="capa cena3d" aria-labelledby="t-capa">
+                <canvas class="cena__chao" aria-hidden="true"></canvas>
+                <canvas class="cena__bicho" data-pecas="assets/marca/escorpiao-pecas.webp" aria-hidden="true"></canvas>
+                <img class="cena__fixo" src="assets/marca/escorpiao.svg" width="434" height="478" alt="">
+                <button class="cena__toque" type="button" aria-label="Cutucar o escorpião"></button>
                     <div class="capa__texto">
-                        <button class="mascote" type="button" data-rabo>
-                            <img src="assets/marca/escorpiao.svg" width="434" height="478" alt="O escorpião de cubos da ScorpionBits. Clique para jogar Rabo de Cubos">
-                            <span aria-hidden="true">Clique em mim</span>
-                        </button>
-                        <h1 id="t-capa">Estúdio de jogos de Araraquara</h1>
-                        <p class="fala">A gente faz os próprios jogos, ensina quem quer aprender a fazer e trabalha pra quem precisa de um estúdio.</p>
-                        <div class="acoes"><a class="botao" href="#jogar-aqui">Jogar agora</a><a class="elo" href="servicos.html">Contratar o estúdio</a></div>
+                        <h1 id="t-capa" data-sobe>A gente faz jogos e software</h1>
+                        <p class="fala">Somos a ScorpionBits, estúdio de Araraquara. Criamos nossos próprios mundos, como o Tirania, e construímos sistemas, sites e aplicativos pra quem precisa.</p>
+                        <div class="acoes"><a class="botao" href="tirania.html">Conhecer Tirania</a><a class="botao botao--quieto" href="#software">Ver o software</a></div>
                     </div>
                 </section>
-                <section class="mundo" id="jogos" aria-labelledby="t-tirania">
-                    <img class="mundo__arte" src="assets/jogos/tirania-capa.webp" width="2046" height="1208" alt="O rei de Tirania, de capa vermelha, sozinho sob um foco de luz com a coroa na mão">
-                    <div class="mundo__texto">
-                        <h2 class="gigante" id="t-tirania">Tirania</h2>
-                        <p class="fala">A nobreza fugiu com a comida e a água do reino. Aurora vai buscar de volta.</p>
-                        <div class="acoes"><a class="botao" href="https://scorpionbits.itch.io/tirania" target="_blank" rel="noopener">Jogar no itch.io</a><a class="elo" href="jogos.html#tirania">Conhecer o jogo</a></div>
-                        <small>Grátis, no navegador, no Windows e no Linux. Criado e publicado com a turma do GameLab, no SESC Araraquara.</small>
+                <section class="tira" aria-labelledby="t-tirania" data-planos>
+                    <div class="tira__arte">
+                        <img class="tira__fundo" src="assets/tirania/arena.webp" width="1920" height="1133" alt="">
+                        <img class="tira__rei" src="assets/tirania/rei.webp" srcset="assets/tirania/rei-m.webp 620w, assets/tirania/rei.webp 1000w" sizes="(max-width: 860px) 90vw, 50vw" width="1000" height="973" alt="O rei de Tirania, de manto vermelho, com a coroa na mão">
+                        <canvas class="tira__motas" aria-hidden="true"></canvas>
+                    </div>
+                    <div class="tira__texto">
+                        <h2 id="t-tirania"><img src="assets/tirania/letreiro.svg" width="2066" height="693" alt="Tirania"></h2>
+                        <p class="fala">Um rei que trancou a comida do povo. Uma jovem que foi buscar de volta.</p>
+                        <div class="acoes"><a class="botao botao--fogo" href="https://scorpionbits.itch.io/tirania" target="_blank" rel="noopener">Jogar grátis</a><a class="botao botao--quieto" href="tirania.html">Conhecer o jogo</a></div>
+                        <small>No navegador, no Windows e no Linux.</small>
                     </div>
                 </section>
             </div>
         </div>
 
-        <figure class="filme">
-            <video muted loop playsinline preload="none" width="1280" height="720" poster="assets/jogos/tirania-luta.webp" data-src="assets/jogos/tirania-luta.mp4" aria-label="Aurora desviando dos projéteis do rei na luta final de Tirania"></video>
-            <figcaption>A luta final de Tirania, gravada no jogo.</figcaption>
-        </figure>
-
-        <section class="cabine" aria-labelledby="t-astro">
-            <div class="cabine__nave">
-                <img class="cabine__ceu pixel" src="assets/jogos/astrodash-planetas.png" width="480" height="270" alt="">
-                <img class="pixel" src="assets/jogos/astrodash-cabine.png" width="480" height="270" alt="">
-                <div class="cabine__tela">
-                    <h2 id="t-astro">AstroDash</h2>
-                    <p>Pilote, desvie dos meteoros e aguente o máximo que der. Grátis no itch.io.</p>
-                    <a class="botao" href="https://scorpionbits.itch.io/astrodash" target="_blank" rel="noopener">Jogar AstroDash</a>
+        <section class="lenda" aria-label="A história de Tirania">
+            <div class="lenda__palco">
+                <div class="lenda__arte">
+                    <img src="assets/tirania/aurora.webp" srcset="assets/tirania/aurora-m.webp 640w, assets/tirania/aurora.webp 1080w" sizes="(max-width: 860px) 110vw, 60vw" width="1080" height="1350" loading="lazy" alt="Aurora, de cabelo cor de coral e armadura, com uma pequena chama entre as mãos">
+                    <div class="lenda__sombra"></div>
+                    <div class="lenda__chama"></div>
+                    <canvas class="lenda__motas" aria-hidden="true"></canvas>
+                </div>
+                <div class="lenda__texto">
+                    <p>Houve um tempo em que os campos de Tirania eram dourados e os celeiros nunca ficavam vazios.</p>
+                    <p>Mas o Rei e seus nobres trancaram a comida atrás das muralhas do castelo, e o povo começou a passar fome.</p>
+                    <p>Nas vilas esquecidas, uma jovem guardava nas mãos uma pequena chama de esperança.</p>
+                    <p class="aurora">Seu nome era Aurora.</p>
                 </div>
             </div>
         </section>
 
-        <section class="fliperama" id="jogar-aqui" data-jogo="loja" aria-labelledby="t-fliper">
+        <section class="jogando" aria-labelledby="t-jogando">
+            <div class="quadro" data-clipes>
+                <div class="cabeca">
+                    <h2 class="titulo" id="t-jogando" data-sobe>Do jardim até o trono</h2>
+                    <p class="fala" data-chega>Tudo isto foi gravado dentro do jogo.</p>
+                </div>
+                <div class="tela tela--cresce">
+                    <video class="ativo" muted playsinline preload="none" width="1440" height="810" poster="assets/tirania/combate.webp" data-src="assets/tirania/combate.mp4" aria-label="Aurora luta contra dois encapuzados que atiram nela"></video>
+                    <video muted playsinline preload="none" width="1440" height="810" poster="assets/tirania/jardim.webp" data-src="assets/tirania/jardim.mp4" aria-label="Aurora atravessa o jardim até a porta do castelo"></video>
+                    <video muted playsinline preload="none" width="1440" height="810" poster="assets/tirania/rei-luta.webp" data-src="assets/tirania/rei-luta.mp4" aria-label="Aurora desvia dos tiros do Rei na luta final"></video>
+                </div>
+                <div class="clipes">
+                    <button class="clipe" type="button" aria-pressed="true"><span class="nome">Os encapuzados</span><span>Atiram reto, em leque e em círculo. Aurora responde com fogo.</span></button>
+                    <button class="clipe" type="button" aria-pressed="false"><span class="nome">O jardim do castelo</span><span>Ache o caminho e converse com quem ficou pra trás.</span></button>
+                    <button class="clipe" type="button" aria-pressed="false"><span class="nome">A sala do trono</span><span>A luta final, cara a cara com o Rei.</span></button>
+                </div>
+                <div class="acoes" style="margin-top:36px"><a class="botao botao--fogo" href="https://scorpionbits.itch.io/tirania" target="_blank" rel="noopener">Jogar grátis</a><a class="elo" href="tirania.html#t-elenco">Ver os personagens</a></div>
+            </div>
+        </section>
+
+        <section class="secao" style="padding-top:0" id="jogos" aria-labelledby="t-outros">
             <div class="quadro">
-                <div class="fliperama__cabeca" data-chega>
-                    <h2 class="titulo" id="t-fliper">Estes três rodam aqui</h2>
-                    <p>Escolha um e jogue sem sair da página. Não precisa instalar nem criar conta.</p>
-                </div>
-                <div class="maquina">
-                    <div class="cena cena--loja">
-                    <img class="fundo pixel" src="assets/jogos/loja-fundo.png" width="240" height="135" alt="">
-                    <i class="fregues"></i><i class="fregues" style="background-position-x:14.2857%"></i><i class="fregues" style="background-position-x:28.5714%"></i>
-                    <img class="balcao pixel" src="assets/jogos/loja-balcao.png" width="240" height="30" alt="">
-                    </div>
-                    <div class="cena cena--idle" hidden><img src="assets/marca/cubo.svg" width="300" height="340" alt=""><b>+1</b><b>+1</b><b>+1</b></div>
-                    <div class="cena cena--rabo" hidden><video muted loop playsinline preload="none" width="1280" height="720" poster="assets/jogos/rabo-de-cubos.webp" data-src="assets/jogos/rabo-de-cubos.mp4"></video></div>
-                    <a class="botao botao--branco maquina__joga" href="loja/" data-joga="Loja do Aventureiro">Jogar Loja do Aventureiro</a>
-                </div>
-                <div class="fichas">
-                    <button class="ficha" type="button" aria-pressed="true" data-jogo="loja" data-url="loja/" data-nome="Loja do Aventureiro"><span class="nome">Loja do Aventureiro</span><span>Você dá o preço, produz o estoque e atende quem aparecer no balcão.</span></button>
-                    <button class="ficha" type="button" aria-pressed="false" data-jogo="idle" data-url="jogo/" data-nome="Idle Bits"><span class="nome">Idle Bits</span><span>Clique no cubo. Depois contrate gente pra clicar por você.</span></button>
-                    <button class="ficha" type="button" aria-pressed="false" data-jogo="rabo" data-url="jogos.html#rabo-de-cubos" data-nome="Rabo de Cubos"><span class="nome">Rabo de Cubos</span><span>A cobrinha com o nosso escorpião. Cada bit vira um cubo na cauda.</span></button>
-                </div>
-            </div>
-        </section>
-
-        <section class="noir" aria-labelledby="t-forno">
-            <div class="noir__texto" data-chega="filhos">
-                <h2 class="titulo" id="t-forno">O que vem depois</h2>
-                <h3 class="nome">Projeto noir</h3>
-                <p>Um jogo de investigação que ainda nem tem nome. Já tem detetive, escritório e, na parede, um mapa de Araraquara.</p>
-            </div>
-            <img class="pixel" src="assets/jogos/noir.png" width="293" height="165" loading="lazy" alt="O detetive do Projeto noir à mesa, com a máquina de escrever, o telefone e o mapa de Araraquara na parede">
-        </section>
-        <section class="forno" aria-label="Outros jogos em produção">
-            <div class="quadro" data-chega="filhos">
-                <div><h3 class="nome">Tower Defence</h3><p>Defesa de torres em que as torres são suas: você fabrica cada uma. Já são oito tipos.</p></div>
-                <div><h3 class="nome">Sitis</h3><p>Iris está presa numa masmorra quase sem água. Uma barra só vale como vida e como energia, e todo golpe dá sede.</p></div>
-            </div>
-        </section>
-
-        <section class="ensina" id="curso" aria-labelledby="t-ensina">
-            <div class="quadro">
-                <h2 class="titulo" id="t-ensina" data-chega>A gente também ensina</h2>
-                <div class="ensina__a">
-                    <img src="assets/game-lab-turma.jpg" width="1200" height="900" loading="lazy" alt="A turma do GameLab reunida no primeiro encontro, no SESC Araraquara" data-chega>
-                    <div data-chega="filhos">
-                        <p class="fala">Esta turma do SESC Araraquara teve 45 horas de aula e saiu com um jogo publicado. É o Tirania, que você viu lá em cima.</p>
-                        <p>Eram 17 alunos. Das 13 pessoas que responderam à pesquisa no fim, as 13 fariam outra edição.</p>
-                        <div class="acoes"><a class="botao" href="aulas.html">Ver as aulas</a><a class="elo" href="contato.html?servico=oficinas">Levar pra minha escola</a></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="curso" aria-labelledby="t-curso">
-            <img class="curso__arte pixel" src="assets/jogos/astrodash-planetas.png" width="480" height="270" loading="lazy" alt="">
-            <div class="quadro">
-                <div data-chega="filhos">
-                    <h2 class="titulo" id="t-curso">Faça o seu AstroDash</h2>
-                    <p class="fala">O curso online em que você monta o jogo do zero na Godot, mesmo sem nunca ter programado.</p>
-                    <dl><div><dt>no PIX ou no cartão</dt><dd>R$ 24,90</dd></div><div><dt>em 3h30, no seu ritmo</dt><dd>25 aulas</dd></div><div><dt>pra você testar antes</dt><dd>6 são grátis</dd></div></dl>
-                    <div class="acoes"><a class="botao" href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=aula_gratis">Assistir às aulas grátis</a><a class="elo" href="aulas.html#curso-online">O que tem no curso</a></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="contrata" id="servicos" aria-labelledby="t-contrata">
-            <div class="quadro">
-                <div>
-                    <h2 class="titulo" id="t-contrata" data-chega>Um estúdio pro seu projeto</h2>
-                    <ul data-chega="filhos">
-                        <li><a class="ativo" href="servicos.html#jogos" data-janela><span class="nome">Jogos sob medida</span><span>Pra web, computador e celular, do protótipo ao jogo publicado.</span></a></li>
-                        <li><a href="servicos.html#arte" data-janela><span class="nome">Arte, animação e som</span><span>Pro jogo que você já está fazendo.</span></a></li>
-                        <li><a href="servicos.html#gamificacao" data-janela><span class="nome">Jogos pra empresas</span><span>Pra treinar uma equipe, lançar um produto ou chamar público.</span></a></li>
-                        <li><a href="servicos.html#oficinas" data-janela><span class="nome">Oficinas e game jams</span><span>Em escolas, eventos e instituições de cultura.</span></a></li>
-                    </ul>
-                    <a class="botao" href="servicos.html">Ver os serviços</a>
-                </div>
-                <div class="o janela" aria-hidden="true">
-                    <img class="ativo" src="assets/jogos/tirania-castelo.webp" alt="" loading="lazy" style="object-position:50% 50%">
-                    <img class="pixel" src="assets/jogos/noir.png" alt="" loading="lazy" style="object-position:57% 50%">
-                    <img src="assets/jogos/rabo-de-cubos.webp" alt="" loading="lazy">
-                    <img src="assets/gamelab/aula-pixel-art.webp" alt="" loading="lazy">
-                </div>
-            </div>
-        </section>
-
-        <section class="gente" id="equipe" aria-labelledby="t-gente">
-            <div class="quadro">
-                <h2 class="titulo" id="t-gente" data-chega>Quatro amigos de faculdade</h2>
-                <ul class="gente__fila" data-chega="filhos">
-                    <li class="pessoa">
-                        <div class="pessoa__porta"><div class="pessoa__corte"><img src="assets/equipe/thales.webp" width="536" height="700" alt="Thales Hajes" loading="lazy"></div></div>
-                        <h3 class="nome">Thales Hajes</h3>
-                        <p>Música e sound design</p>
-                    </li>
-                    <li class="pessoa">
-                        <div class="pessoa__porta"><div class="pessoa__corte"><img src="assets/equipe/giovane.webp" width="441" height="700" alt="Giovane Sotratto" loading="lazy"></div></div>
-                        <h3 class="nome">Giovane Sotratto</h3>
-                        <p>Programação de gameplay</p>
-                    </li>
-                    <li class="pessoa">
-                        <div class="pessoa__porta"><div class="pessoa__corte"><img src="assets/equipe/milan.webp" width="346" height="700" alt="Milan Bahrami" loading="lazy"></div></div>
-                        <h3 class="nome">Milan Bahrami</h3>
-                        <p>Programação de sistemas</p>
-                    </li>
-                    <li class="pessoa">
-                        <div class="pessoa__porta"><div class="pessoa__corte"><img src="assets/equipe/christian.webp" width="514" height="700" alt="Christian Amancio" loading="lazy"></div></div>
-                        <h3 class="nome">Christian Amancio</h3>
-                        <p>Arte e animação</p>
-                    </li>
+                <div class="cabeca"><h2 class="titulo" id="t-outros" data-sobe>Outros jogos nossos</h2><a class="elo" href="jogos.html">Ver todos</a></div>
+                <ul class="prateleira" data-chega="filhos">
+                    <li><a class="cartao" href="https://scorpionbits.itch.io/astrodash" target="_blank" rel="noopener"><div class="cartao__arte"><img src="assets/jogos/astrodash-voo.webp" width="1280" height="720" loading="lazy" alt="AstroDash em jogo"><video muted loop playsinline preload="none" data-src="assets/jogos/astrodash-voo.mp4" width="1280" height="720" aria-hidden="true"></video></div><div class="cartao__texto"><span class="nome">AstroDash</span><p>Pilote, desvie dos meteoros e aguente o máximo que der.</p></div></a></li>
+                    <li><a class="cartao" href="loja/"><div class="cartao__arte"><img src="assets/jogos/loja.webp" width="1280" height="720" loading="lazy" alt="Loja do Aventureiro em jogo"></div><div class="cartao__texto"><span class="nome">Loja do Aventureiro</span><p>Você dá o preço, produz o estoque e atende quem aparecer no balcão.</p></div></a></li>
+                    <li><a class="cartao" href="jogo/"><div class="cartao__arte"><img src="assets/jogos/idle-bits.webp" width="1280" height="720" loading="lazy" alt="Idle Bits em jogo"><video muted loop playsinline preload="none" data-src="assets/jogos/idle-bits.mp4" width="1280" height="720" aria-hidden="true"></video></div><div class="cartao__texto"><span class="nome">Idle Bits</span><p>Clique no cubo. Depois contrate gente pra clicar por você.</p></div></a></li>
+                    <li><a class="cartao" href="jogos.html#rabo-de-cubos"><div class="cartao__arte"><img src="assets/jogos/rabo-de-cubos.webp" width="1280" height="720" loading="lazy" alt="Rabo de Cubos em jogo"><video muted loop playsinline preload="none" data-src="assets/jogos/rabo-de-cubos.mp4" width="1280" height="720" aria-hidden="true"></video></div><div class="cartao__texto"><span class="nome">Rabo de Cubos</span><p>A cobrinha com o nosso escorpião. Cada bit vira um cubo na cauda.</p></div></a></li>
                 </ul>
-                <div class="acoes"><a class="botao botao--marinho" href="sobre.html">Conhecer o estúdio</a></div>
             </div>
         </section>
-        <div id="contato">
-        <section class="convite">
-            <div class="quadro">
-                <div data-chega>
-                    <h2 class="titulo">Tem uma ideia? Conta pra gente.</h2>
-                    <a class="elo email" href="mailto:scorpionbits.contato@gmail.com">scorpionbits.contato@gmail.com</a>
+
+        <section class="secao software" id="software" aria-labelledby="t-soft">
+            <div class="quadro software__grade">
+                <div>
+                    <h2 class="titulo" id="t-soft" data-sobe>Software que a gente usa todo dia</h2>
+                    <div data-chega="filhos">
+                        <p class="fala" style="margin-top:20px">O hub é a plataforma que construímos pra tocar o estúdio: tarefas, chamada de voz com tela compartilhada, editor de artes e controle de horas, tudo ao vivo pra equipe inteira.</p>
+                        <p class="fala" style="margin-top:14px">O mesmo time faz isso pra você.</p>
+                        <ul class="software__lista">
+                            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h5a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 9 21H4a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 4 3zm11 0h5a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 20 13h-5a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 15 3z"/></svg><span>Sistemas e plataformas web, com login, painel e dados ao vivo</span></li>
+                            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm5 16h6a1.5 1.5 0 0 1 0 3H9a1.5 1.5 0 0 1 0-3z"/></svg><span>Sites rápidos, com animação e até jogo dentro, como este</span></li>
+                            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 1.5h8a2.5 2.5 0 0 1 2.5 2.5v16a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 20V4A2.5 2.5 0 0 1 8 1.5zm2 17a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2z"/></svg><span>Aplicativos pra computador e celular</span></li>
+                            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 1.8 4.2 13.2a1 1 0 0 0 .8 1.6h5.4l-1.3 7.1c-.1.8.9 1.2 1.4.6l9.3-11.7a1 1 0 0 0-.8-1.6h-5.3l1.2-6.8c.1-.8-.9-1.2-1.4-.6z"/></svg><span>Automação e assistentes de IA ligados aos seus dados</span></li>
+                        </ul>
+                        <div class="acoes"><a class="botao" href="contato.html?servico=software">Conte sua ideia</a><a class="elo" href="software.html">Ver o que já fizemos</a></div>
+                    </div>
                 </div>
-                <a class="botao" href="contato.html" data-chega>Contar minha ideia</a>
+                <div class="janelas">
+                    <div class="janela janela--hub">
+                        <div class="hub" role="group" aria-label="Miniatura do hub: um quadro de tarefas em que dá pra arrastar os cartões">
+                            <div class="hub__lado" aria-hidden="true"><img src="assets/marca/cabeca.svg" width="34" height="34" alt=""><i class="aqui"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h5a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 9 21H4a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 4 3zm11 0h5a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 20 13h-5a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 15 3z"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM2 18.5C2 15 5 13 9 13s7 2 7 5.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 18.5zM17 5.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM18 20h2.8a1.3 1.3 0 0 0 1.3-1.3c0-3-2.4-4.6-5.1-4.7 1 1.3 1.5 2.9 1.5 4.5z"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4zM5 11a1.2 1.2 0 0 1 1.2 1.2 5.8 5.8 0 0 0 11.6 0 1.2 1.2 0 0 1 2.4 0 8.2 8.2 0 0 1-7 8.1V22a1.2 1.2 0 0 1-2.4 0v-1.7a8.2 8.2 0 0 1-7-8.1A1.2 1.2 0 0 1 5 11z"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 2.5c1.3 1 1 2.6.2 3.9l-6.2 9-3.9-3.9 9-6.2zM9.2 12.9l3.9 3.9c0 3.2-2.3 5-5.2 5-2.2 0-4.1-.7-5.4-2 1.7-.3 2.3-1.2 2.5-2.7.3-2.5 1.9-4.2 4.2-4.2z"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.5 4h4.8c.6 0 1.1.2 1.5.7L11 6.3h9.5A1.5 1.5 0 0 1 22 7.8v10.7a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13A1.5 1.5 0 0 1 3.5 4z"/></svg></i></div>
+                            <div class="hub__corpo">
+                                <div class="hub__topo"><strong>Tirania</strong><div class="hub__gente"><span>Na sala de voz</span><ul aria-hidden="true"><li><span class="rosto fala-agora" style="background-image:url(assets/equipe/thales.webp)"></span></li><li><span class="rosto fala-agora" style="--d:-1.1s;background-image:url(assets/equipe/giovane.webp)"></span></li><li><span class="rosto" style="background-image:url(assets/equipe/milan.webp)"></span></li><li><span class="rosto fala-agora" style="--d:-2s;background-image:url(assets/equipe/christian.webp)"></span></li></ul></div></div>
+                                <div class="hub__quadro">
+                                    <div class="hub__coluna" style="--c:var(--quieta)"><h4>A fazer<span>3</span></h4><button class="tarefa" type="button" data-dono="Thales"><b>Som dos passos na grama</b><small>TIR-41<span class="rosto" style="background-image:url(assets/equipe/thales.webp)"></span></small></button><button class="tarefa" type="button" data-dono="Christian"><b>Animação da porta</b><small>TIR-44<span class="rosto" style="background-image:url(assets/equipe/christian.webp)"></span></small></button><button class="tarefa" type="button" data-dono="Giovane"><b>Tela de créditos</b><small>TIR-46<span class="rosto" style="background-image:url(assets/equipe/giovane.webp)"></span></small></button></div>
+                                    <div class="hub__coluna" style="--c:var(--azul)"><h4>Fazendo<span>2</span></h4><button class="tarefa" type="button" data-dono="Giovane"><b>Tiro em leque</b><small>TIR-38<span class="rosto" style="background-image:url(assets/equipe/giovane.webp)"></span></small></button><button class="tarefa" type="button" data-dono="Milan"><b>Salvar o progresso</b><small>TIR-39<span class="rosto" style="background-image:url(assets/equipe/milan.webp)"></span></small></button></div>
+                                    <div class="hub__coluna" style="--c:var(--menta)"><h4>Pronto<span>2</span></h4><button class="tarefa" type="button" data-dono="Christian"><b>Retrato da Aurora</b><small>TIR-30<span class="rosto" style="background-image:url(assets/equipe/christian.webp)"></span></small></button><button class="tarefa" type="button" data-dono="Thales"><b>Tema da sala do trono</b><small>TIR-33<span class="rosto" style="background-image:url(assets/equipe/thales.webp)"></span></small></button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="janelas__dica">Uma miniatura do hub, e ela funciona: arraste um cartão até Pronto.</p>
+                </div>
             </div>
         </section>
-</div>
+
+        <section class="secao" id="curso" aria-labelledby="t-ensina">
+            <div class="quadro duas">
+                <div class="foto" data-chega><img src="assets/game-lab-turma.jpg" width="1200" height="900" loading="lazy" alt="A turma do GameLab reunida no primeiro encontro, no SESC Araraquara"></div>
+                <div>
+                    <h2 class="titulo" id="t-ensina" data-sobe>Aprenda a fazer o seu</h2>
+                    <div data-chega="filhos">
+                        <p class="fala" style="margin-top:20px">Tirania nasceu numa sala de aula: a turma do GameLab, no SESC Araraquara, criou e publicou o jogo com a gente.</p>
+                        <dl class="numeros"><div><dt>alunos</dt><dd data-conta>17</dd></div><div><dt>horas de aula</dt><dd data-conta>45</dd></div><div><dt>jogo publicado</dt><dd>1</dd></div></dl>
+                        <p style="margin-top:28px">Quer começar em casa? O curso AstroDash tem 25 aulas, custa R$ 24,90 e as 6 primeiras são grátis.</p>
+                        <div class="acoes"><a class="botao" href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=aula_gratis">Assistir às aulas grátis</a><a class="elo" href="aulas.html">Ver todas as aulas</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="fim cena3d" id="contato" aria-labelledby="t-fim">
+                <canvas class="cena__chao" aria-hidden="true"></canvas>
+                <canvas class="cena__bicho" data-pecas="assets/marca/escorpiao-pecas.webp" aria-hidden="true"></canvas>
+                <img class="cena__fixo" src="assets/marca/escorpiao.svg" width="434" height="478" alt="">
+                <button class="cena__toque" type="button" aria-label="Cutucar o escorpião"></button>
+            <div class="quadro">
+                <h2 class="gigante" id="t-fim" data-sobe>Qual é a sua ideia?</h2>
+                <p class="fala" style="margin-top:20px">Um jogo, um sistema, uma oficina. Conta do jeito que vier: a resposta chega por e-mail.</p>
+                <div class="acoes"><a class="botao" href="contato.html">Conte sua ideia</a><a class="elo" href="mailto:scorpionbits.contato@gmail.com">scorpionbits.contato@gmail.com</a></div>
+            </div>
+        </section>
     </main>
 
     <footer class="rodape">
         <div class="quadro">
-            <div>
-                <h2>Jogar</h2>
-                <ul>
-                    <li><a href="jogos.html">Todos os jogos</a></li>
-                    <li><a href="loja/">Loja do Aventureiro</a></li>
-                    <li><a href="jogo/">Idle Bits</a></li>
-                    <li><a href="https://scorpionbits.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
-                </ul>
+            <div class="rodape__grade">
+                <a href="index.html" aria-label="Página inicial"><img src="assets/marca/bloco.svg" width="323" height="348" alt="ScorpionBits" loading="lazy"></a>
+                <div>
+                    <h2>Jogar</h2>
+                    <ul>
+                        <li><a href="tirania.html">Tirania</a></li>
+                        <li><a href="jogos.html">Todos os jogos</a></li>
+                        <li><a href="https://scorpionbits.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Contratar</h2>
+                    <ul>
+                        <li><a href="software.html">Software</a></li>
+                        <li><a href="software.html#jogos">Jogos sob medida</a></li>
+                        <li><a href="aulas.html#levar">Oficinas e palestras</a></li>
+                        <li><a href="contato.html">Conte sua ideia</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Aprender</h2>
+                    <ul>
+                        <li><a href="aulas.html">Aulas</a></li>
+                        <li><a href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">Curso AstroDash</a></li>
+                        <li><a href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">ScorpionBits Learn</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Estúdio</h2>
+                    <ul>
+                        <li><a href="sobre.html">Quem somos</a></li>
+                        <li><a href="imprensa.html">Imprensa e logos</a></li>
+                        <li><a href="https://instagram.com/scorpionbits_" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><a href="https://www.linkedin.com/company/scorpionbits" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://github.com/scorpion-bits" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
             </div>
-            <div>
-                <h2>Aprender</h2>
-                <ul>
-                    <li><a href="aulas.html">Aulas e oficinas</a></li>
-                    <li><a href="https://learn.scorpionbits.com/cursos/astrodash?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">Curso AstroDash</a></li>
-                    <li><a href="https://learn.scorpionbits.com/cursos?utm_source=site&amp;utm_medium=referral&amp;utm_campaign=site_scorpionbits&amp;utm_content=rodape">ScorpionBits Learn</a></li>
-                </ul>
-            </div>
-            <div>
-                <h2>Estúdio</h2>
-                <ul>
-                    <li><a href="servicos.html">Serviços</a></li>
-                    <li><a href="sobre.html">Quem somos</a></li>
-                    <li><a href="imprensa.html">Imprensa e logos</a></li>
-                    <li><a href="contato.html">Contato</a></li>
-                </ul>
-            </div>
-            <div>
-                <h2>Acompanhar</h2>
-                <ul>
-                    <li><a href="https://instagram.com/scorpionbits_" target="_blank" rel="noopener">Instagram</a></li>
-                    <li><a href="https://www.linkedin.com/company/scorpionbits" target="_blank" rel="noopener">LinkedIn</a></li>
-                    <li><a href="https://github.com/scorpion-bits" target="_blank" rel="noopener">GitHub</a></li>
-                    <li><a href="mailto:scorpionbits.contato@gmail.com">E-mail</a></li>
-                </ul>
-            </div>
-            <p class="rodape__fim">© 2026 ScorpionBits. Feito em Araraquara, São Paulo.</p>
+            <p class="rodape__fim">© 2026 ScorpionBits. Araraquara, São Paulo.</p>
         </div>
-        <span class="rodape__nome" aria-hidden="true">ScorpionBits</span>
     </footer>
 </body>
 </html>

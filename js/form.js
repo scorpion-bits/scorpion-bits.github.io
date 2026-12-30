@@ -1,4 +1,4 @@
-/* ScorpionBits — formulário "Solicitar serviço" (solicitar.html).
+/* ScorpionBits: formulário de pedido (contato.html).
 
    O site é estático, então o envio vai para o Formspree: o endereço fica no
    atributo `action` do <form>, e é o único lugar a configurar. Nenhuma chave
