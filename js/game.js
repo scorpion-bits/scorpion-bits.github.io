@@ -564,20 +564,23 @@
             const desenharCubo = (g, o) => {
                 const lw = o.lw == null ? 3 : o.lw;
                 const w = (TW * o.k) / 2, d = (TH * o.k) / 2, h = o.h;
-                const T = [0, -d - h, w, -h, 0, d - h, -w, -h];
-                const L = [-w, -h, 0, d - h, 0, d, -w, 0];
-                const Rr = [0, d - h, w, -h, w, 0, 0, d];
-                const tr = { width: lw, color: o.linha || LINHA, join: "round" };
-
                 const dentroL = o.rosto === "L", dentroR = o.rosto === "R";
-                g.poly(L).fill(dentroL ? "#1a3957" : o.left).stroke(tr);
-                g.poly(Rr).fill(dentroR ? "#1a3957" : o.right).stroke(tr);
-                g.poly(T).fill(o.top).stroke(tr);
+                /* o cubo da logo: a silhueta é a cor da quina; por cima, três
+                   faces de cantos redondos (o vão entre elas é o "Y" claro) e o
+                   contorno escuro em volta de tudo */
+                const r = w * 0.3, e = Math.max(1, w * 0.05), x = e * 0.87, y = (x * d) / w, ponta = w - (e * w) / (2 * d);
+                const pt = (px, py, radius) => ({ x: px, y: py, radius: radius || 0.01 });
+                const corpo = [pt(0, -d - h, r), pt(w, -h, r), pt(w, 0, r), pt(0, d, r), pt(-w, 0, r), pt(-w, -h, r)];
+                const lado = (s) => [pt(s * w, -h + e), pt(s * x, d - h + e - y, r), pt(s * x, d - y, r * 0.4), pt(s * w, 0, r * 0.6)];
+                const tr = { width: lw, color: o.linha ? "#0b1a2e" : LINHA, join: "round" };
+                g.roundShape(corpo, r).fill(o.linha || mixCor(o.top, "#ffffff", 0.5));
+                g.roundShape(lado(-1), r).fill(dentroL ? "#1a3957" : o.left);
+                g.roundShape(lado(1), r).fill(dentroR ? "#1a3957" : o.right);
+                g.roundShape([pt(0, -d - h, r), pt(ponta, -h - e / 2), pt(0, d - h - e, r), pt(-ponta, -h - e / 2)], r).fill(o.top);
+                g.roundShape(corpo, r).stroke(tr);
 
-                if (o.brilho !== false) {
-                    // o brilho em arco da logo, bem simplificado
-                    g.poly([-w * 0.62, -h - d * 0.2, 0, -d - h + lw * 1.1, w * 0.62, -h - d * 0.2, 0, -h - d * 0.52]).fill({ color: 0xffffff, alpha: 0.24 });
-                    if (!dentroL) g.poly([-w + lw * 1.3, -h + lw * 1.4, -w + lw * 3.4, -h + lw * 2.2, -w + lw * 3.4, -lw * 2.4, -w + lw * 1.3, -lw * 1.6]).fill({ color: 0xffffff, alpha: 0.2 });
+                if (o.brilho !== false) { // a luz no alto da face de cima
+                    g.poly([-w * 0.56, -h - d * 0.26, 0, -d * 0.86 - h, w * 0.56, -h - d * 0.26, 0, -h - d * 0.5]).fill({ color: 0xffffff, alpha: 0.2 });
                 }
                 if (dentroR) carinha(g, noFace([0, d - h], [w, -d], [0, h]), lw);
                 if (dentroL) carinha(g, noFace([-w, -h], [w, d], [0, h]), lw);

@@ -109,7 +109,7 @@
                 capa.style.setProperty("--veu", 1 - furo);
                 if (capa.cena) { capa.cena.abre = furo; capa.cena.olha?.(); }
                 else capa.style.opacity = 1 - furo;
-                porta.classList.toggle("dentro", furo >= 1);
+                porta.classList.toggle("dentro", furo >= 1); porta.classList.toggle("fechada", furo <= 0);
                 const z = suave(trecho(p, .1, 1)); arte.style.transform = `scale(${1.34 - z * .34})`;
                 rei.style.transform = `translateY(${(1 - z) * 5}%)`;
                 const l = suave(trecho(p, .52, .8)); conta.style.opacity = l; conta.style.transform = `translateY(${(1 - l) * 46}px)`; conta.classList.toggle("passou", l < .3);
@@ -322,10 +322,10 @@
         });
         return () => carga ??= (async () => {
             const css = document.createElement("link");
-            css.rel = "stylesheet"; css.href = "/css/game.css?v=4".replace(/^\//, document.body.dataset.base || "");
+            css.rel = "stylesheet"; css.href = "/css/game.css?v=5".replace(/^\//, document.body.dataset.base || "");
             document.head.append(css);
             await script(`${document.body.dataset.base || ""}assets/vendor/pixi.min.js?v=8.22.0`);
-            await script(`${document.body.dataset.base || ""}js/game.js?v=4`);
+            await script(`${document.body.dataset.base || ""}js/game.js?v=5`);
         })().catch((e) => { carga = null; throw e; });
     })();
     let raboAberto = false;
@@ -404,8 +404,65 @@
             }));
             return $$(".mostra > span", el);
         };
-        const subir = (el, atraso = 0) => palavras(el).forEach((s, i) => s.animate([{ transform: "translateY(112%) rotate(5deg)" }, { transform: "none" }], { duration: 900, delay: atraso + i * 70, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
-        $$("h1[data-sobe]").forEach((h) => subir(h, 120));
+        const CLARO = "#5de1ff";
+        const subir = (el) => {
+            if (el.matches(".gigante")) { montar(emPecas(el)); return; }
+            palavras(el).forEach((s, i) => {
+                s.animate([{ transform: "translateY(112%) rotate(5deg)" }, { transform: "none" }], { duration: 900, delay: i * 70, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+                s.animate([{ color: CLARO }, { color: CLARO, offset: .35 }, {}], { duration: 1300, delay: i * 90, fill: "backwards" });
+            });
+        };
+        /* título grande: cada letra é uma peça. Quem lê com a voz ouve a frase inteira */
+        const emPecas = (h) => {
+            const tudo = document.createElement("span"); tudo.setAttribute("aria-hidden", "true");
+            h.setAttribute("aria-label", h.innerText.replace(/\s+/g, " ").trim());
+            const palavra = (texto, ferrao) => { const p = document.createElement("span"); p.className = "palavra"; for (const c of texto) { const l = document.createElement("span"); l.className = "letra"; l.textContent = c; if (ferrao) l.dataset.f = ""; p.append(l); } return p; };
+            let ultima = null; // o ponto depois de "ferrão" não pode ir sozinho pra outra linha
+            for (const no of [...h.childNodes]) {
+                if (no.nodeName === "BR") { tudo.append(document.createElement("br")); ultima = null; continue; }
+                const ferrao = no.nodeType === 1 && no.hasAttribute("data-ferrao");
+                no.textContent.replace(/\s+/g, " ").split(/( )/).forEach((t) => {
+                    if (!t) return; if (t === " ") { tudo.append(" "); ultima = null; return; }
+                    const p = palavra(t, ferrao); if (ultima) ultima.append(...p.children); else { tudo.append(p); ultima = p; }
+                });
+            }
+            h.replaceChildren(tudo);
+            const letras = $$(".letra", h); if (mira.matches) levantar(h, letras);
+            return letras;
+        };
+        const montar = (letras, atraso = 0) => letras.forEach((l, i) => {
+            const d = atraso + i * 28;
+            l.animate([{ transform: `translateY(-.85em) rotate(${i % 2 ? 16 : -16}deg)`, opacity: 0, easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: "none", opacity: 1, offset: .5, easing: "ease-out" }, { transform: "translateY(-.09em)", offset: .7, easing: "ease-in" }, { transform: "none" }], { duration: 620, delay: d, fill: "backwards" });
+            l.animate([{ color: CLARO }, { color: CLARO, offset: .4 }, {}], { duration: 1200, delay: d, fill: "backwards" });
+        });
+        /* perto do mouse as letras sobem, como os cubos do chão */
+        const levantar = (h, letras) => {
+            const area = h.closest(".cena3d, section") || h; let x = 0, y = 0, pedido = 0;
+            const passo = () => {
+                pedido = 0; const raio = parseFloat(getComputedStyle(h).fontSize) * 1.5;
+                const onde = letras.map((l) => { const r = l.parentNode.getBoundingClientRect(); return [r.left + l.offsetLeft - l.parentNode.offsetLeft + l.offsetWidth / 2, r.top + r.height / 2]; });
+                letras.forEach((l, i) => {
+                    const f = Math.max(0, 1 - Math.hypot(onde[i][0] - x, onde[i][1] - y) / raio), alto = Math.round(f * f * 20) / 20;
+                    if (l.alto !== alto) { l.alto = alto; l.style.setProperty("--a", alto); }
+                });
+            };
+            area.addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; x = e.clientX; y = e.clientY; pedido ||= requestAnimationFrame(passo); });
+            area.addEventListener("pointerleave", () => { x = y = -9999; pedido ||= requestAnimationFrame(passo); });
+        };
+        const mira = matchMedia("(hover: hover) and (pointer: fine)");
+        const capaTitulo = $(".capa h1");
+        $$("h1[data-sobe]").forEach((h) => { const l = h.matches(".gigante, .capa h1") ? emPecas(h) : null; if (l) montar(l, h === capaTitulo ? 640 : 80); else subir(h); });
+        /* a logo e o título sentem o peso e o ferrão do escorpião */
+        const palco = capaTitulo?.closest(".cena3d");
+        palco?.addEventListener("pisou", () => $$(".lt", palco).forEach((l) => {
+            const x = l.getBoundingClientRect().left; // o tranco vem do lado do escorpião
+            l.animate([{ translate: "0 0" }, { translate: "0 -7px", easing: "ease-in" }, { translate: "0 0" }], { duration: 340, delay: Math.max(0, 420 - x) * .5, easing: "ease-out" });
+        }));
+        palco?.addEventListener("ferroou", () => $$(".letra[data-f]", palco).forEach((l, i, t) => {
+            const d = (t.length - 1 - i) * 45;
+            l.animate([{ translate: "0 0" }, { translate: "0 -.16em", easing: "ease-in" }, { translate: "0 0" }], { duration: 420, delay: d, easing: "ease-out" });
+            l.animate([{}, { color: CLARO, offset: .2 }, { color: CLARO, offset: .5 }, {}], { duration: 1100, delay: d });
+        }));
         const olho = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => {
             if (!isIntersecting) return;
             olho.unobserve(target);

@@ -123,12 +123,25 @@ p { text-wrap: pretty; }
 .capa__texto { position: relative; width: 100%; padding: 110px var(--margem) clamp(40px, 8svh, 104px); pointer-events: none; }
 .capa__texto > * { max-width: min(56vw, 940px); }
 .capa__texto a { pointer-events: auto; }
-.capa h1 { font-size: min(var(--t-gigante), 14.5svh); }
+.capa__logo { display: block; width: auto; height: clamp(150px, 32.5svh, 400px); overflow: visible; margin-bottom: clamp(16px, 3.4svh, 36px); }
+.capa__texto .lt { pointer-events: auto; }
+.lt__cima { transition: transform .1s; }
+.lt:hover .lt__cima { transform: translateY(7px); }
+.com-porta .lt { transform-box: fill-box; transform-origin: 50% 100%; animation: encaixa .62s calc(var(--i) * 55ms + 80ms) backwards; }
+@keyframes encaixa { 0% { transform: translateY(-190%) rotate(-14deg); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 55% { transform: none; opacity: 1; animation-timing-function: ease-out; } 74% { transform: translateY(-7%); animation-timing-function: ease-in; } 100% { transform: none; } }
+.com-porta .capa :is(.fala, .acoes) { animation: surge .7s 1.15s var(--sai) backwards; }
+.com-porta .capa .acoes { animation-delay: 1.3s; }
+@keyframes surge { from { opacity: 0; transform: translateY(18px); } }
+/* na abertura o nome já está gigante na tela: a barra mostra só a cabeça */
+.topo__marca span { transition: opacity .3s, translate .4s var(--sai); }
+.com-porta body:has(.capa__logo):not(:has(.capa__texto.passou)) .topo__marca span { opacity: 0; translate: -10px; }
+.capa h1 { font-size: min(clamp(2.6rem, 5vw, 5.4rem), 9.4svh); font-weight: 800; letter-spacing: -.028em; line-height: .98; }
 .capa .fala { max-width: 29em; margin-top: clamp(14px, 2.6svh, 26px); color: var(--tinta); }
 .capa .acoes { margin-top: clamp(20px, 4svh, 40px); }
 .com-porta .porta { height: 235vh; }
 .com-porta .porta .palco { position: sticky; top: 0; }
 .com-porta .capa { background: none; }
+.com-porta .porta.fechada .tira { visibility: hidden; } /* nada do Tirania aparece antes de os cubos abrirem */
 .com-porta .porta.dentro .capa { pointer-events: none; background: none; }
 .com-porta .porta.dentro .capa > :not(.capa__texto), .com-porta .porta.dentro .capa::after { visibility: hidden; }
 .passou, .passou * { pointer-events: none !important; }
@@ -495,6 +508,10 @@ p { text-wrap: pretty; }
 .espera { opacity: 0; transform: translateY(34px); }
 .chega { transition: opacity .7s, transform 1s var(--sai); transition-delay: calc(var(--i, 0) * 80ms); }
 .mostra { overflow: clip; overflow-clip-margin: .12em; }
+/* título grande: letra com espessura, como as peças da logo */
+.gigante, .capa h1 { --lado: #1f5fb8; text-shadow: 0 .015em 0 var(--lado), 0 .03em 0 var(--lado), 0 .045em 0 var(--lado), 0 .06em 0 var(--lado); }
+.palavra { display: inline-block; } /* não parte no meio, a não ser que não caiba na linha */
+.letra { --a: 0; display: inline-block; translate: 0 calc(var(--a) * -.13em); transition: translate .28s var(--sai); }
 .pausa { position: absolute; z-index: 2; right: 14px; bottom: 14px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgb(5 11 19 / .72); color: #fff; cursor: pointer; box-shadow: inset 0 1px 0 rgb(255 255 255 / .16); }
 .pausa:hover { background: rgb(5 11 19 / .95); }
 .pausa svg { width: 18px; height: 18px; }
@@ -525,10 +542,13 @@ p { text-wrap: pretty; }
     .cabeca { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 26px; }
 
     .cena3d { --bx: 50; --by: 35; --ba: 41; --bl: 70; }
+    .cena3d.capa { --by: 31; --ba: 32; }
+    .capa__logo { height: clamp(92px, 15.5svh, 150px); margin-bottom: 18px; }
+    .capa .acoes { gap: 12px; } .capa .acoes .botao { padding-inline: 18px; }
     .capa::after { background: linear-gradient(0deg, rgb(2 5 12 / .94) 18%, rgb(2 5 12 / .5) 46%, transparent 62%); }
     .capa__texto { padding-bottom: 34px; }
     .capa__texto > * { max-width: none; }
-    .capa h1 { font-size: min(var(--t-gigante), 8.6svh); }
+    .capa h1 { font-size: min(10.9vw, 6svh, 4.4rem); }
     .cena__toque { width: 62vw; height: 38svh; }
     .com-porta .porta { height: 210vh; }
 
@@ -618,6 +638,8 @@ p { text-wrap: pretty; }
     .palco { min-height: 0; }
     .capa::after { background: linear-gradient(90deg, rgb(2 5 12 / .86), rgb(2 5 12 / .4) 50%, transparent 70%); }
     .capa h1 { font-size: 13svh; }
+    .capa__logo { display: none; }
+    .com-porta body:has(.capa__logo):not(:has(.capa__texto.passou)) .topo__marca span { opacity: 1; translate: none; }
     .capa__texto { padding: 76px var(--margem) 22px; }
     .capa__texto > * { max-width: 56vw; }
     .capa__texto .fala { max-width: 49vw; }

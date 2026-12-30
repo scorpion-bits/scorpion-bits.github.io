@@ -19,7 +19,7 @@ precision highp float;
 uniform vec2 uTela, uCubo, uDono, uMouse;
 uniform float uT, uCols, uMouseF, uAbre, uSobe, uSombra;
 uniform vec4 uOnda[6];
-out vec2 vUv; out float vLuz, vAcende, vSome, vSombra; flat out int vFace;
+out vec2 vUv; out float vLuz, vAcende, vSome, vSombra, vFuro; flat out int vFace;
 float h1(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float solo(vec2 a, vec2 b){ vec2 d = (a - b) * vec2(1., 1.732); return length(d); }
 void main(){
@@ -29,7 +29,11 @@ void main(){
     float r = h1(g), d = solo(c, uDono) / uCubo.x;
     // relevo: plano perto do escorpião, mais acidentado longe dele
     float longe = smoothstep(2.4, 9., d);
-    float alt = (sin(c.x * .006 + uT * .55) + sin(c.y * .011 - uT * .4 + r * 1.4)) * .16 * longe + floor(r * 3.4) * .42 * longe;
+    // o chão inteiro respira: duas ondas largas que se cruzam e, aqui e ali, um cubo que sobe sozinho
+    vec2 e = c / uCubo.x; float solta = smoothstep(1., 4.2, d);
+    float mar = (sin(e.x * .5 + e.y * .9 - uT * 1.15) * .34 + sin(e.y * 1.1 - e.x * .62 + uT * .8) * .2) * solta;
+    float salto = pow(max(0., sin(uT * .62 + r * 628.)), 16.) * solta;
+    float alt = mar + salto * .95 + floor(r * 3.4) * .42 * longe;
     float brilho = 0.;
     for (int i = 0; i < 6; i++) {
         float idade = uT - uOnda[i].z; if (idade < 0. || idade > 3.2 || uOnda[i].w == 0.) continue;
@@ -41,11 +45,11 @@ void main(){
     alt += m * .55;
     // a abertura: do centro para fora, os cubos afundam e somem
     float furo = smoothstep(0., 1., (uAbre * 1.5 - d * uCubo.x / length(uTela) - r * .1) * 5.);
-    alt -= furo * furo * 9.; vSome = 1. - smoothstep(.35, 1., furo);
+    alt -= furo * furo * 9.; vSome = 1. - smoothstep(.35, 1., furo); vFuro = smoothstep(0., .35, furo);
     alt -= (1. - uSobe) * (4. + r * 7.) ;
     vAcende = step(.976, r) * (.55 + .45 * sin(uT * 1.3 + r * 900.)) * (1. - smoothstep(9., 16., d));
     vec2 sd = (c - uDono - vec2(-.1, .3) * uCubo.x) / uCubo.x; vSombra = uSombra * exp(-dot(sd * vec2(.52, .9), sd * vec2(.52, .9)));
-    vLuz = exp(-d * d * .022) * .95 + m * .75 + brilho * .85;
+    vLuz = exp(-d * d * .022) * .95 + m * .75 + brilho * .85 + max(0., mar) * .55 + salto * .5;
     int f = gl_VertexID / 6, k = gl_VertexID % 6;
     vec2 q = vec2[6](vec2(0,0), vec2(1,0), vec2(1,1), vec2(0,0), vec2(1,1), vec2(0,1))[k];
     float w = uCubo.x * .5, a = uCubo.y * .5, prof = uCubo.y * 3.4;
@@ -58,7 +62,7 @@ void main(){
 }`;
     const FRAG = `#version 300 es
 precision highp float;
-in vec2 vUv; in float vLuz, vAcende, vSome, vSombra; flat in int vFace; uniform vec2 uTopo; out vec4 cor;
+in vec2 vUv; in float vLuz, vAcende, vSome, vSombra, vFuro; flat in int vFace; uniform vec2 uTopo; out vec4 cor;
 void main(){
     vec2 px = fwidth(vUv);
     float l = clamp(vLuz, 0., 1.5);
@@ -70,14 +74,15 @@ void main(){
         c = mix(c, mix(vec3(.05,.38,.82), vec3(.30,.78,1.), l * .5 + .3), vAcende * .9);
         // o fio de luz nas duas quinas da frente
         vec2 b = smoothstep(px * 2.2, px * .6, 1. - vUv);
-        c += max(b.x, b.y) * mix(vec3(.05,.10,.17), vec3(.42,.80,1.), clamp(l, 0., 1.)) * (.35 + l * .55);
+        c += max(b.x, b.y) * mix(vec3(.05,.10,.17), vec3(.42,.80,1.), clamp(l, 0., 1.)) * (.3 + l * .44);
     } else {
         c *= 1. - vUv.y * .72;
         if (vFace == 1) c += vAcende * vec3(.03,.14,.26) * (1. - vUv.y);
     }
     c *= 1. - vSombra * .72;
     // no fim da página o chão nasce do escuro, sem linha de corte
-    cor = vec4(c, 1.) * vSome * (uTopo.x > 0. ? smoothstep(uTopo.y, uTopo.y - uTopo.x, gl_FragCoord.y) : 1.);
+    float pe = vFace == 0 ? 1. : 1. - vFuro * smoothstep(.12, .85, vUv.y); // o pé da coluna some antes do corte
+    cor = vec4(c, 1.) * pe * vSome * (uTopo.x > 0. ? smoothstep(uTopo.y, uTopo.y - uTopo.x, gl_FragCoord.y) : 1.);
 }`;
 
     function chao(tela) {
@@ -174,6 +179,9 @@ void main(){
                     const x = limita((e.chega - i * .05) / .62, 0, 1);
                     return { dy: -(1 - volta(x)) * 460, rot: (1 - x) * (i % 2 ? 1 : -1) * .9, some: x <= 0 };
                 };
+                // ferroada: o rabo arma pra trás, desce de uma vez e volta devagar
+                const f = e.ferroa, golpe = f < 0 ? 0 : f < .34 ? -.055 * Math.sin(f / .34 * Math.PI / 2) : f < .46 ? -.055 + .215 * volta((f - .34) / .12) : .16 * (1 - volta((f - .46) / .54));
+                const brilho = f < .34 || f > .8 ? 0 : 1 - Math.abs(f - .46) / .34;
                 let alto = 0, amassa = 0;
                 if (e.pulo >= 0) {
                     const p = e.pulo;
@@ -187,14 +195,20 @@ void main(){
                 // rabo: cada cubo segue o anterior com atraso
                 const pos = {}; let ant = BASE, a = { x: BASE.x, y: BASE.y + ar }, soma = 0;
                 RABO.forEach((n, i) => {
-                    soma += Math.sin(t * 1.55 - i * .62) * (.022 + i * .011) + (e.alegre ? Math.sin(t * 9 - i * .8) * .05 : 0) + e.olhar.x * .012;
+                    soma += Math.sin(t * 1.55 - i * .62) * (.022 + i * .011) + (e.alegre ? Math.sin(t * 9 - i * .8) * .05 : 0) + e.olhar.x * .012 + golpe;
                     const c = centro(n), v = { x: c.x - ant.x, y: c.y - ant.y };
                     a = { x: a.x + v.x * Math.cos(soma) - v.y * Math.sin(soma), y: a.y + v.x * Math.sin(soma) + v.y * Math.cos(soma) };
                     pos[n] = { dx: a.x - c.x, dy: a.y - c.y, rot: soma, c }; ant = c;
                 });
                 ORDEM.forEach((n, i) => {
                     const q = cai(n === "cabeca" ? 0 : i + 1); if (q.some) return;
-                    if (pos[n]) { const r = pos[n]; peca(n, r.dx, r.dy + q.dy, r.rot + q.rot, r.c.x, r.c.y); return; }
+                    if (pos[n]) { const r = pos[n]; peca(n, r.dx, r.dy + q.dy, r.rot + q.rot, r.c.x, r.c.y);
+                        if (n === "ferrao" && brilho > 0) { // a ponta acende
+                            const x = r.c.x + r.dx, y = r.c.y + r.dy, luz = g.createRadialGradient(x, y, 4, x, y, 96);
+                            luz.addColorStop(0, `rgb(200 245 255 / ${brilho * .9})`); luz.addColorStop(.35, `rgb(93 225 255 / ${brilho * .4})`); luz.addColorStop(1, "rgb(93 225 255 / 0)");
+                            g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = luz; g.fillRect(x - 96, y - 96, 192, 192); g.restore();
+                        }
+                        return; }
                     if (n === "cabeca") {
                         const cx = 212, cy = 256; peca(n, 0, ar + q.dy, giro + q.rot * .3, cx, cy);
                         const ox = e.olhar.x * 7, oy = e.olhar.y * 6 - e.olhar.x * 3.4;
@@ -221,7 +235,7 @@ void main(){
         if (!piso) { el.classList.add("cena--imagem"); return; }
         let bicho = null, W = 0, H = 0, m = null, vivo = false, quadro = 0, t0 = 0, nasceu = 0, ultimo = 0;
         const dono = { x: 0, y: 0 }, mouse = { x: 0, y: 0, f: 0, ax: 0, ay: 0, af: 0 }, olhar = { x: 0, y: 0 };
-        let pulo = -1, bate = -1, proxima = 4.5, alegreAte = 0;
+        let pulo = -1, bate = -1, ferroa = -1, proxima = 2.1, vez = 0, alegreAte = 0;
         const estado = { abre: 0 };
         el.cena = estado;
 
@@ -240,7 +254,7 @@ void main(){
             tBicho.style.transform = `translate(${m.x}px, ${m.y}px)`;
         };
         /* movimento desligado: a mesma cena, um quadro só */
-        const quieto = () => { piso.pintar(1, dono, { x: 0, y: 0, f: 0 }, 0, 1, bicho ? 1 : 0); bicho?.pintar(1, { olhar: { x: .4, y: 0 }, pulo: -1, bate: -1, chega: 20 }); };
+        const quieto = () => { piso.pintar(1, dono, { x: 0, y: 0, f: 0 }, 0, 1, bicho ? 1 : 0); bicho?.pintar(1, { olhar: { x: .4, y: 0 }, pulo: -1, bate: -1, ferroa: -1, chega: 20 }); };
         const passo = (agora) => {
             quadro = vivo ? requestAnimationFrame(passo) : 0;
             const t = (agora - t0) / 1000, dt = Math.min(.05, t - ultimo); ultimo = t;
@@ -250,13 +264,14 @@ void main(){
             const alvoY = mouse.af ? limita((mouse.ay - (dono.y - 200)) / (H * .4), -1, 1) : 0;
             olhar.x += (alvoX - olhar.x) * s * .7; olhar.y += (alvoY - olhar.y) * s * .7;
             if (pulo >= 0) { const antes = pulo; pulo += dt / .72; if (antes < .82 && pulo >= .82) { piso.onda(dono.x, dono.y, t, 1.5); el.dispatchEvent(new CustomEvent("pisou")); } if (pulo >= 1) pulo = -1; }
-            if (nasceu && t - nasceu > proxima && pulo < 0) { bate = 0; proxima += 5 + Math.random() * 3; }
+            if (nasceu && t - nasceu > proxima && pulo < 0) { if (vez++ % 2) bate = 0; else ferroa = 0; proxima += 4.2 + Math.random() * 2.4; }
+            if (ferroa >= 0) { const antes = ferroa; ferroa += dt / 1.05; if (antes < .46 && ferroa >= .46) { piso.onda(dono.x + 120 * (m?.k || 1), dono.y - 30, t, 1.1); el.dispatchEvent(new CustomEvent("ferroou")); } if (ferroa >= 1) ferroa = -1; }
             if (bate >= 0) { const antes = bate; bate += dt / .42; if (antes < .95 && bate >= .95) piso.onda(dono.x - 110 * (m?.k || 1), dono.y + 40, t, .55); if (bate >= 1) bate = -1; }
             const chega = nasceu ? t - nasceu : 0;
-            if (nasceu && !estado.pousou && chega > .92) { estado.pousou = true; piso.onda(dono.x, dono.y, t, 1.25); }
+            if (nasceu && !estado.pousou && chega > .92) { estado.pousou = true; piso.onda(dono.x, dono.y, t, 1.25); el.dispatchEvent(new CustomEvent("pisou")); }
             piso.pintar(t, dono, mouse, estado.abre, volta(limita(t / 1.3, 0, 1)),
                 limita((chega - .35) * 1.8, 0, 1) * (pulo > .18 && pulo < .82 ? .45 : 1) * (1 - limita(estado.abre * 4, 0, 1)));
-            if (bicho) bicho.pintar(t, { olhar, pulo, bate, chega, alegre: t < alegreAte });
+            if (bicho) bicho.pintar(t, { olhar, pulo, bate, ferroa, chega, alegre: t < alegreAte });
         };
         const ligar = (sim) => {
             if (parado.matches) { if (sim) quieto(); return; }
