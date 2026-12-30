@@ -23,10 +23,10 @@
     <link rel="apple-touch-icon" href="assets/marca/icone-180.png">
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/gabarito-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/onest-latin.woff2" crossorigin>
-    <link rel="stylesheet" href="css/site.css?v=3">
+    <link rel="stylesheet" href="css/site.css?v=4">
     <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('com-porta');</script>
-    <script src="js/cena.js?v=3" defer></script>
-    <script src="js/site.js?v=3" defer></script>
+    <script src="js/cena.js?v=4" defer></script>
+    <script src="js/site.js?v=4" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -88,69 +88,39 @@
             </div>
         </div>
 
-        <section class="lenda" aria-label="A história de Tirania">
-            <div class="lenda__palco">
-                <div class="lenda__arte">
-                    <img src="assets/tirania/aurora.webp" srcset="assets/tirania/aurora-m.webp 640w, assets/tirania/aurora.webp 1080w" sizes="(max-width: 860px) 110vw, 60vw" width="1080" height="1350" loading="lazy" alt="Aurora, de cabelo cor de coral e armadura, com uma pequena chama entre as mãos">
-                    <div class="lenda__sombra"></div>
-                    <div class="lenda__chama"></div>
-                    <canvas class="lenda__motas" aria-hidden="true"></canvas>
-                </div>
-                <div class="lenda__texto">
-                    <p>Houve um tempo em que os campos de Tirania eram dourados e os celeiros nunca ficavam vazios.</p>
-                    <p>Mas o Rei e seus nobres trancaram a comida atrás das muralhas do castelo, e o povo começou a passar fome.</p>
-                    <p>Nas vilas esquecidas, uma jovem guardava nas mãos uma pequena chama de esperança.</p>
-                    <p class="aurora">Seu nome era Aurora.</p>
-                </div>
-            </div>
-        </section>
-
         <section class="jogando" aria-labelledby="t-jogando">
             <div class="quadro" data-clipes>
                 <div class="cabeca">
-                    <h2 class="titulo" id="t-jogando" data-sobe>Do jardim até o trono</h2>
+                    <h2 class="titulo" id="t-jogando" data-sobe>Lute até o trono</h2>
                     <p class="fala" data-chega>Tudo isto foi gravado dentro do jogo.</p>
                 </div>
                 <div class="tela tela--cresce">
-                    <video class="ativo" muted playsinline preload="none" width="1440" height="810" poster="assets/tirania/combate.webp" data-src="assets/tirania/combate.mp4" aria-label="Aurora luta contra dois encapuzados que atiram nela"></video>
+                    <video class="ativo" muted playsinline preload="none" width="1440" height="810" poster="assets/tirania/rei-luta.webp" data-src="assets/tirania/rei-luta.mp4" aria-label="Aurora desvia dos tiros do Rei na luta final"></video>
+                    <video muted playsinline preload="none" width="1440" height="810" poster="assets/tirania/combate.webp" data-src="assets/tirania/combate.mp4" aria-label="Aurora luta contra dois encapuzados que atiram nela"></video>
                     <video muted playsinline preload="none" width="1440" height="810" poster="assets/tirania/jardim.webp" data-src="assets/tirania/jardim.mp4" aria-label="Aurora atravessa o jardim até a porta do castelo"></video>
-                    <video muted playsinline preload="none" width="1440" height="810" poster="assets/tirania/rei-luta.webp" data-src="assets/tirania/rei-luta.mp4" aria-label="Aurora desvia dos tiros do Rei na luta final"></video>
                 </div>
                 <div class="clipes">
-                    <button class="clipe" type="button" aria-pressed="true"><span class="nome">Os encapuzados</span><span>Atiram reto, em leque e em círculo. Aurora responde com fogo.</span></button>
+                    <button class="clipe" type="button" aria-pressed="true"><span class="nome">A sala do trono</span><span>O Rei atira em círculo e corre pra cima. Ache a brecha.</span></button>
+                    <button class="clipe" type="button" aria-pressed="false"><span class="nome">Os encapuzados</span><span>Atiram reto, em leque e em círculo. Aurora responde com fogo.</span></button>
                     <button class="clipe" type="button" aria-pressed="false"><span class="nome">O jardim do castelo</span><span>Ache o caminho e converse com quem ficou pra trás.</span></button>
-                    <button class="clipe" type="button" aria-pressed="false"><span class="nome">A sala do trono</span><span>A luta final, cara a cara com o Rei.</span></button>
                 </div>
                 <div class="acoes" style="margin-top:36px"><a class="botao botao--fogo" href="https://scorpionbits.itch.io/tirania" target="_blank" rel="noopener">Jogar grátis</a><a class="elo" href="tirania.html#t-elenco">Ver os personagens</a></div>
-            </div>
-        </section>
-
-        <section class="secao" style="padding-top:0" id="jogos" aria-labelledby="t-outros">
-            <div class="quadro">
-                <div class="cabeca"><h2 class="titulo" id="t-outros" data-sobe>Outros jogos nossos</h2><a class="elo" href="jogos.html">Ver todos</a></div>
-                <ul class="prateleira" data-chega="filhos">
-                    <li><a class="cartao" href="https://scorpionbits.itch.io/astrodash" target="_blank" rel="noopener"><div class="cartao__arte"><img src="assets/jogos/astrodash-voo.webp" width="1280" height="720" loading="lazy" alt="AstroDash em jogo"><video muted loop playsinline preload="none" data-src="assets/jogos/astrodash-voo.mp4" width="1280" height="720" aria-hidden="true"></video></div><div class="cartao__texto"><span class="nome">AstroDash</span><p>Pilote, desvie dos meteoros e aguente o máximo que der.</p></div></a></li>
-                    <li><a class="cartao" href="loja/"><div class="cartao__arte"><img src="assets/jogos/loja.webp" width="1280" height="720" loading="lazy" alt="Loja do Aventureiro em jogo"></div><div class="cartao__texto"><span class="nome">Loja do Aventureiro</span><p>Você dá o preço, produz o estoque e atende quem aparecer no balcão.</p></div></a></li>
-                    <li><a class="cartao" href="jogo/"><div class="cartao__arte"><img src="assets/jogos/idle-bits.webp" width="1280" height="720" loading="lazy" alt="Idle Bits em jogo"><video muted loop playsinline preload="none" data-src="assets/jogos/idle-bits.mp4" width="1280" height="720" aria-hidden="true"></video></div><div class="cartao__texto"><span class="nome">Idle Bits</span><p>Clique no cubo. Depois contrate gente pra clicar por você.</p></div></a></li>
-                    <li><a class="cartao" href="jogos.html#rabo-de-cubos"><div class="cartao__arte"><img src="assets/jogos/rabo-de-cubos.webp" width="1280" height="720" loading="lazy" alt="Rabo de Cubos em jogo"><video muted loop playsinline preload="none" data-src="assets/jogos/rabo-de-cubos.mp4" width="1280" height="720" aria-hidden="true"></video></div><div class="cartao__texto"><span class="nome">Rabo de Cubos</span><p>A cobrinha com o nosso escorpião. Cada bit vira um cubo na cauda.</p></div></a></li>
-                </ul>
             </div>
         </section>
 
         <section class="secao software" id="software" aria-labelledby="t-soft">
             <div class="quadro software__grade">
                 <div>
-                    <h2 class="titulo" id="t-soft" data-sobe>Software que a gente usa todo dia</h2>
+                    <h2 class="titulo" id="t-soft" data-sobe>Seu software, feito por quem faz jogos</h2>
                     <div data-chega="filhos">
-                        <p class="fala" style="margin-top:20px">O hub é a plataforma que construímos pra tocar o estúdio: tarefas, chamada de voz com tela compartilhada, editor de artes e controle de horas, tudo ao vivo pra equipe inteira.</p>
-                        <p class="fala" style="margin-top:14px">O mesmo time faz isso pra você.</p>
+                        <p class="fala" style="margin-top:20px">A gente projeta, programa e coloca no ar. O hub é nosso: é nele que o estúdio inteiro trabalha, com tarefas, chamada de voz e editor de artes ao vivo.</p>
                         <ul class="software__lista">
                             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h5a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 9 21H4a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 4 3zm11 0h5a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 20 13h-5a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 15 3z"/></svg><span>Sistemas e plataformas web, com login, painel e dados ao vivo</span></li>
                             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm5 16h6a1.5 1.5 0 0 1 0 3H9a1.5 1.5 0 0 1 0-3z"/></svg><span>Sites rápidos, com animação e até jogo dentro, como este</span></li>
                             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 1.5h8a2.5 2.5 0 0 1 2.5 2.5v16a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 20V4A2.5 2.5 0 0 1 8 1.5zm2 17a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2z"/></svg><span>Aplicativos pra computador e celular</span></li>
                             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 1.8 4.2 13.2a1 1 0 0 0 .8 1.6h5.4l-1.3 7.1c-.1.8.9 1.2 1.4.6l9.3-11.7a1 1 0 0 0-.8-1.6h-5.3l1.2-6.8c.1-.8-.9-1.2-1.4-.6z"/></svg><span>Automação e assistentes de IA ligados aos seus dados</span></li>
                         </ul>
-                        <div class="acoes"><a class="botao" href="contato.html?servico=software">Conte sua ideia</a><a class="elo" href="software.html">Ver o que já fizemos</a></div>
+                        <div class="acoes"><a class="botao" href="contato.html?servico=software">Pedir um orçamento</a><a class="elo" href="software.html">Ver o que já fizemos</a></div>
                     </div>
                 </div>
                 <div class="janelas">
@@ -172,7 +142,18 @@
             </div>
         </section>
 
-        <section class="secao" id="curso" aria-labelledby="t-ensina">
+        <section class="secao" style="padding-top:0" id="jogos" aria-labelledby="t-outros">
+            <div class="quadro">
+                <div class="cabeca"><h2 class="titulo" id="t-outros" data-sobe>Outros jogos nossos</h2><a class="elo" href="jogos.html">Ver todos</a></div>
+                <ul class="prateleira" data-chega="filhos">
+                    <li><a class="cartao" href="https://scorpionbits.itch.io/astrodash" target="_blank" rel="noopener"><div class="cartao__arte"><img src="assets/jogos/astrodash-voo.webp" width="1280" height="720" loading="lazy" alt="AstroDash em jogo"><video muted loop playsinline preload="none" data-src="assets/jogos/astrodash-voo.mp4" width="1280" height="720" aria-hidden="true"></video></div><div class="cartao__texto"><span class="nome">AstroDash</span><p>Pilote, desvie dos meteoros e aguente o máximo que der.</p></div></a></li>
+                    <li><a class="cartao" href="loja/"><div class="cartao__arte"><img src="assets/jogos/loja-vitrine.webp" width="1280" height="720" loading="lazy" alt="Loja do Aventureiro em jogo"></div><div class="cartao__texto"><span class="nome">Loja do Aventureiro</span><p>Você dá o preço, produz o estoque e atende quem aparecer no balcão.</p></div></a></li>
+                    <li><a class="cartao" href="jogo/"><div class="cartao__arte cartao__arte--perto"><img src="assets/jogos/idle-bits.webp" width="1280" height="720" loading="lazy" alt="Idle Bits em jogo"><video muted loop playsinline preload="none" data-src="assets/jogos/idle-bits.mp4" width="1280" height="720" aria-hidden="true"></video></div><div class="cartao__texto"><span class="nome">Idle Bits</span><p>Clique no cubo. Depois contrate gente pra clicar por você.</p></div></a></li>
+                    <li><a class="cartao" href="jogos.html#rabo-de-cubos"><div class="cartao__arte"><img src="assets/jogos/rabo-de-cubos.webp" width="1280" height="720" loading="lazy" alt="Rabo de Cubos em jogo"><video muted loop playsinline preload="none" data-src="assets/jogos/rabo-de-cubos.mp4" width="1280" height="720" aria-hidden="true"></video></div><div class="cartao__texto"><span class="nome">Rabo de Cubos</span><p>A cobrinha com o nosso escorpião. Cada bit vira um cubo na cauda.</p></div></a></li>
+                </ul>
+            </div>
+        </section>
+        <section class="secao" style="padding-top:0" id="curso" aria-labelledby="t-ensina">
             <div class="quadro duas">
                 <div class="foto" data-chega><img src="assets/game-lab-turma.jpg" width="1200" height="900" loading="lazy" alt="A turma do GameLab reunida no primeiro encontro, no SESC Araraquara"></div>
                 <div>
@@ -193,7 +174,7 @@
                 <img class="cena__fixo" src="assets/marca/escorpiao.svg" width="434" height="478" alt="">
                 <button class="cena__toque" type="button" aria-label="Cutucar o escorpião"></button>
             <div class="quadro">
-                <h2 class="gigante" id="t-fim" data-sobe>Qual é a sua ideia?</h2>
+                <h2 class="gigante" id="t-fim" data-sobe>Bora fazer o seu?</h2>
                 <p class="fala" style="margin-top:20px">Um jogo, um sistema, uma oficina. Conta do jeito que vier: a resposta chega por e-mail.</p>
                 <div class="acoes"><a class="botao" href="contato.html">Conte sua ideia</a><a class="elo" href="mailto:scorpionbits.contato@gmail.com">scorpionbits.contato@gmail.com</a></div>
             </div>
@@ -218,7 +199,7 @@
                         <li><a href="software.html">Software</a></li>
                         <li><a href="software.html#jogos">Jogos sob medida</a></li>
                         <li><a href="aulas.html#levar">Oficinas e palestras</a></li>
-                        <li><a href="contato.html">Conte sua ideia</a></li>
+                        <li><a href="contato.html">Contato</a></li>
                     </ul>
                 </div>
                 <div>

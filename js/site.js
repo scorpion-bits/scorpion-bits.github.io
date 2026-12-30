@@ -123,10 +123,9 @@
         if (lenda) {
             const frases = $$(".lenda__texto p", lenda), arte = $(".lenda__arte", lenda), motas = $(".lenda__motas", lenda), n = frases.length;
             trilho(passou(lenda), (p) => {
-                frases.forEach((f, i) => {
-                    const x = p * (n + .15) - i, entra = suave(trecho(x, i ? -.06 : -1, .2)), sai = i === n - 1 ? 0 : suave(trecho(x, .8, .98));
-                    f.style.opacity = entra * (1 - sai); f.style.transform = `translateY(${(1 - entra) * 44 - sai * 44}px)`;
-                });
+                // quem para de rolar no meio sempre encontra uma frase inteira acesa
+                const agora = Math.min(n - 1, Math.floor(p * n));
+                frases.forEach((f, i) => { f.classList.toggle("agora", i === agora); f.classList.toggle("ja", i < agora); });
                 const fogo = trecho(p, .42, .6);
                 arte.style.setProperty("--luz", .2 + trecho(p, 0, .3) * .12 + fogo * .24 + trecho(p, .68, .86) * .44);
                 arte.style.setProperty("--fogo", fogo); motas.forca = fogo;
@@ -323,10 +322,10 @@
         });
         return () => carga ??= (async () => {
             const css = document.createElement("link");
-            css.rel = "stylesheet"; css.href = "/css/game.css?v=3".replace(/^\//, document.body.dataset.base || "");
+            css.rel = "stylesheet"; css.href = "/css/game.css?v=4".replace(/^\//, document.body.dataset.base || "");
             document.head.append(css);
             await script(`${document.body.dataset.base || ""}assets/vendor/pixi.min.js?v=8.22.0`);
-            await script(`${document.body.dataset.base || ""}js/game.js?v=3`);
+            await script(`${document.body.dataset.base || ""}js/game.js?v=4`);
         })().catch((e) => { carga = null; throw e; });
     })();
     let raboAberto = false;

@@ -58,7 +58,7 @@ void main(){
 }`;
     const FRAG = `#version 300 es
 precision highp float;
-in vec2 vUv; in float vLuz, vAcende, vSome, vSombra; flat in int vFace; out vec4 cor;
+in vec2 vUv; in float vLuz, vAcende, vSome, vSombra; flat in int vFace; uniform vec2 uTopo; out vec4 cor;
 void main(){
     vec2 px = fwidth(vUv);
     float l = clamp(vLuz, 0., 1.5);
@@ -76,7 +76,8 @@ void main(){
         if (vFace == 1) c += vAcende * vec3(.03,.14,.26) * (1. - vUv.y);
     }
     c *= 1. - vSombra * .72;
-    cor = vec4(c, 1.) * vSome;
+    // no fim da página o chão nasce do escuro, sem linha de corte
+    cor = vec4(c, 1.) * vSome * (uTopo.x > 0. ? smoothstep(uTopo.y, uTopo.y - uTopo.x, gl_FragCoord.y) : 1.);
 }`;
 
     function chao(tela) {
@@ -91,16 +92,16 @@ void main(){
         gl.bindVertexArray(gl.createVertexArray());
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         const u = {};
-        for (const n of ["uTela", "uCubo", "uDono", "uMouse", "uT", "uCols", "uMouseF", "uAbre", "uSobe", "uOnda", "uSombra"]) u[n] = gl.getUniformLocation(pr, n);
+        for (const n of ["uTela", "uCubo", "uDono", "uMouse", "uT", "uCols", "uMouseF", "uAbre", "uSobe", "uOnda", "uSombra", "uTopo"]) u[n] = gl.getUniformLocation(pr, n);
         const ondas = new Float32Array(24); let prox = 0;
         let W = 0, H = 0, cx = 80, cols = 0, total = 0;
         return {
-            medir(w, h, dpr) {
+            medir(w, h, dpr, topo) {
                 W = w; H = h; tela.width = Math.round(w * dpr); tela.height = Math.round(h * dpr);
                 cx = limita(w * .062, 52, 104);
                 cols = Math.ceil(w / cx) + 2; total = cols * (Math.ceil(h / (cx * .2887)) + 12);
                 gl.viewport(0, 0, tela.width, tela.height);
-                gl.uniform2f(u.uTela, W, H); gl.uniform2f(u.uCubo, cx, cx * .57735); gl.uniform1f(u.uCols, cols);
+                gl.uniform2f(u.uTela, W, H); gl.uniform2f(u.uTopo, topo * tela.height, tela.height); gl.uniform2f(u.uCubo, cx, cx * .57735); gl.uniform1f(u.uCols, cols);
             },
             onda(x, y, t, f) { ondas.set([x, y, t, f], prox * 4); prox = (prox + 1) % 6; },
             pintar(t, dono, mouse, abre, sobe, sombra) {
@@ -227,7 +228,7 @@ void main(){
         const medir = () => {
             const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
             W = w; H = h; const cel = w < 860, dpr = Math.min(devicePixelRatio || 1, cel ? 1.5 : 1.75);
-            piso.medir(w, h, dpr);
+            piso.medir(w, h, dpr, el.matches(".fim") ? .34 : 0);
             const est = getComputedStyle(el), px = parseFloat(est.getPropertyValue("--bx")) / 100, py = parseFloat(est.getPropertyValue("--by")) / 100;
             const alt = limita(parseFloat(est.getPropertyValue("--ba")) / 100 * h, 150, w * parseFloat(est.getPropertyValue("--bl")) / 100);
             dono.x = w * px; dono.y = h * py;
