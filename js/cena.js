@@ -142,8 +142,20 @@ void main(){
     };
     const K = 2.5, LARG = 434, ALT = 478, FOLGA = 130;
     const centro = (n) => ({ x: P[n][4] + P[n][2] / K / 2, y: P[n][5] + P[n][3] / K / 2 });
-    const RABO = ["rabo1", "rabo2", "rabo3", "rabo4", "rabo5", "ferrao"];
-    const BASE = { x: 176, y: 170 }; // onde o rabo nasce, nas costas
+    /* O movimento é o da animação original do estúdio (logo-anim.webm), medido
+       quadro a quadro: um laço de 122 quadros a 60 por segundo em que o corpo
+       sobe 19,7 e volta. Cada cubo do rabo faz o mesmo, 6 quadros depois do
+       anterior; a pata da frente e a de trás giram enquanto o peso passa por
+       elas; as outras ficam no chão. Os números são quadros, unidades do
+       desenho e radianos. */
+    const LACO = 122, SOBE = 19.7;
+    const vaivem = (t, inicio) => { const x = (((t * 60 - inicio) / LACO) % 1 + 1) % 1, u = x < .5 ? x * 2 : 2 - x * 2; return u * u * (3 - 2 * u); };
+    const altura = (t, atraso = 0) => -SOBE * (1 - vaivem(t, 31 + atraso));
+    const RABO = { rabo1: 0, rabo2: 6, rabo3: 12, rabo4: 18, rabo5: 24, ferrao: 30 };
+    const GIRA = {
+        perna3: { em: [341.2, 292.6], de: .1127, ate: -.1955, inicio: 54.5 },
+        pata4: { em: [169.2, 385.2], de: .1862, ate: -.097, inicio: 115 },
+    };
     // cada pata gira em volta do pé, que fica no chão
     const PATAS = { perna1: [360, 278], perna2: [398, 312], perna3: [420, 384], pata1: [8, 366], pata2: [44, 430], pata3: [112, 456], pata4: [272, 464] };
     const ORDEM = ["perna1", "perna2", "perna3", "rabo1", "rabo2", "rabo3", "rabo4", "cabeca", "rabo5", "pata1", "pata2", "pata3", "pata4", "ferrao"];
@@ -153,17 +165,36 @@ void main(){
         const i = new Image(); i.onload = () => ok(i); i.onerror = falha; i.src = url;
     });
     const volta = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    const mola = (x) => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 
     function escorpiao(tela, img) {
         const g = tela.getContext("2d");
-        let k = 1, pisca = 2, fechado = 0;
-        const peca = (n, dx = 0, dy = 0, rot = 0, px = 0, py = 0, sx = 1, sy = 1) => {
+        let k = 1, pisca = 2.6, fechado = -9;
+        const peca = (n, dx = 0, dy = 0, rot = 0, px = 0, py = 0) => {
             const [x, y, w, h, ox, oy] = P[n];
-            g.save(); g.translate(px + dx, py + dy); if (rot) g.rotate(rot); if (sx !== 1 || sy !== 1) g.scale(sx, sy);
+            g.save(); g.translate(px + dx, py + dy); if (rot) g.rotate(rot);
             g.drawImage(img, x, y, w, h, ox - px, oy - py, w / K, h / K); g.restore();
         };
+        /* A face do rosto é isométrica: o que é horizontal nela sobe 30° na tela.
+           Os olhos andam e fecham nesse eixo; fechado, cada olho é o mesmo
+           traço da boca. */
+        const EIXO = -.57735, OLHOS = { olhoE: [253.6, 317.7], olhoD: [323.2, 277.5] };
+        const rosto = (desde, olhar) => {
+            const ox = olhar.x * 6, oy = ox * EIXO + olhar.y * 5, b = centro("boca");
+            for (const o in OLHOS) {
+                const [x, y] = OLHOS[o];
+                if (desde > .035 && desde < .15) { peca("boca", x - b.x + ox, y - b.y + oy); continue; }
+                const k = desde < .19 ? .5 : 1;
+                g.save(); g.translate(x + ox, y + oy); g.transform(1, EIXO * (1 - k), 0, k, 0, 0); g.translate(-x, -y); peca(o); g.restore();
+            }
+            peca("boca", ox * .8, oy * .8);
+        };
+        const acender = (x, y, f) => {
+            const luz = g.createRadialGradient(x, y, 4, x, y, 96);
+            luz.addColorStop(0, `rgb(200 245 255 / ${f * .8})`); luz.addColorStop(.35, `rgb(93 225 255 / ${f * .36})`); luz.addColorStop(1, "rgb(93 225 255 / 0)");
+            g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = luz; g.fillRect(x - 96, y - 96, 192, 192); g.restore();
+        };
         return {
+            piscar(t) { if (t - fechado > .4) fechado = t; },
             medir(alt, dpr) {
                 k = alt / ALT; const w = (LARG + FOLGA * 2) * k, h = (ALT + FOLGA * 2) * k;
                 tela.width = Math.round(w * dpr); tela.height = Math.round(h * dpr);
@@ -172,16 +203,13 @@ void main(){
                 g.imageSmoothingQuality = "high";
                 return { w, h, folga: FOLGA * k };
             },
-            /* e: { olhar: {x, y} de -1 a 1, pulo: 0..1 ou -1, chega: segundos desde a entrada, alegre } */
+            /* e: { olhar: {x, y} de -1 a 1, pulo e acende: 0..1 ou -1, chega: segundos desde a entrada } */
             pintar(t, e) {
                 g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, tela.width, tela.height); g.restore();
                 const cai = (i) => { // as peças chegam de cima, uma atrás da outra
                     const x = limita((e.chega - i * .05) / .62, 0, 1);
                     return { dy: -(1 - volta(x)) * 460, rot: (1 - x) * (i % 2 ? 1 : -1) * .9, some: x <= 0 };
                 };
-                // ferroada: o rabo arma pra trás, desce de uma vez e volta devagar
-                const f = e.ferroa, golpe = f < 0 ? 0 : f < .34 ? -.055 * Math.sin(f / .34 * Math.PI / 2) : f < .46 ? -.055 + .215 * volta((f - .34) / .12) : .16 * (1 - volta((f - .46) / .54));
-                const brilho = f < .34 || f > .8 ? 0 : 1 - Math.abs(f - .46) / .34;
                 let alto = 0, amassa = 0;
                 if (e.pulo >= 0) {
                     const p = e.pulo;
@@ -191,37 +219,23 @@ void main(){
                 }
                 g.save();
                 g.translate(LARG / 2, 430); g.scale(1 + amassa, 1 - amassa); g.translate(-LARG / 2, -430 - alto);
-                const ar = Math.sin(t * 1.7) * 3.2, giro = Math.sin(t * .85) * .008 + e.olhar.x * .012;
-                // rabo: cada cubo segue o anterior com atraso
-                const pos = {}; let ant = BASE, a = { x: BASE.x, y: BASE.y + ar }, soma = 0;
-                RABO.forEach((n, i) => {
-                    soma += Math.sin(t * 1.55 - i * .62) * (.022 + i * .011) + (e.alegre ? Math.sin(t * 9 - i * .8) * .05 : 0) + e.olhar.x * .012 + golpe;
-                    const c = centro(n), v = { x: c.x - ant.x, y: c.y - ant.y };
-                    a = { x: a.x + v.x * Math.cos(soma) - v.y * Math.sin(soma), y: a.y + v.x * Math.sin(soma) + v.y * Math.cos(soma) };
-                    pos[n] = { dx: a.x - c.x, dy: a.y - c.y, rot: soma, c }; ant = c;
-                });
+                const corpo = altura(t);
+                if (t > pisca) { fechado = t; pisca = t + 2.2 + Math.random() * 3.6; }
                 ORDEM.forEach((n, i) => {
                     const q = cai(n === "cabeca" ? 0 : i + 1); if (q.some) return;
-                    if (pos[n]) { const r = pos[n]; peca(n, r.dx, r.dy + q.dy, r.rot + q.rot, r.c.x, r.c.y);
-                        if (n === "ferrao" && brilho > 0) { // a ponta acende
-                            const x = r.c.x + r.dx, y = r.c.y + r.dy, luz = g.createRadialGradient(x, y, 4, x, y, 96);
-                            luz.addColorStop(0, `rgb(200 245 255 / ${brilho * .9})`); luz.addColorStop(.35, `rgb(93 225 255 / ${brilho * .4})`); luz.addColorStop(1, "rgb(93 225 255 / 0)");
-                            g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = luz; g.fillRect(x - 96, y - 96, 192, 192); g.restore();
-                        }
-                        return; }
-                    if (n === "cabeca") {
-                        const cx = 212, cy = 256; peca(n, 0, ar + q.dy, giro + q.rot * .3, cx, cy);
-                        const ox = e.olhar.x * 7, oy = e.olhar.y * 6 - e.olhar.x * 3.4;
-                        if (t > pisca) { fechado = t; pisca = t + 2.2 + Math.random() * 3.6; }
-                        const f = t - fechado < .16 ? .12 : 1;
-                        g.save(); g.translate(cx, cy + ar + q.dy); g.rotate(giro + q.rot * .3); g.translate(-cx, -cy);
-                        for (const o of ["olhoE", "olhoD"]) { const c = centro(o); peca(o, ox, oy, 0, c.x, c.y, 1, e.alegre ? .72 : f); }
-                        const b = centro("boca"); peca("boca", ox * .8, oy * .8, 0, b.x, b.y, 1, e.alegre ? 1.28 : 1);
-                        g.restore(); return;
+                    const c = centro(n);
+                    if (n in RABO) {
+                        const dy = altura(t, RABO[n]) + q.dy; peca(n, 0, dy, q.rot, c.x, c.y);
+                        if (n === "ferrao" && e.acende > 0) acender(c.x, c.y + dy, Math.sin(e.acende * Math.PI));
+                        return;
                     }
-                    const pe = PATAS[n], bate = n === "pata3" && e.bate > 0 ? Math.sin(e.bate * Math.PI) * -.16 : 0;
-                    const jeito = Math.sin(t * 1.7 + i) * .006 + bate + (alto ? Math.sin(alto / 108 * Math.PI / 2) * (i < 3 ? .2 : -.2) : 0);
-                    peca(n, 0, q.dy + (alto ? 0 : 0), jeito + q.rot, pe[0], pe[1]);
+                    if (n === "cabeca") {
+                        g.save(); g.translate(c.x, c.y + corpo + q.dy); g.rotate(q.rot * .3); g.translate(-c.x, -c.y);
+                        peca(n); rosto(t - fechado, e.olhar); g.restore(); return;
+                    }
+                    const salto = alto ? Math.sin(alto / 108 * Math.PI / 2) * (i < 3 ? .2 : -.2) : 0, gira = GIRA[n];
+                    if (gira) { peca(n, 0, corpo + 9.35 + q.dy, gira.de + (gira.ate - gira.de) * vaivem(t, gira.inicio) + salto + q.rot, gira.em[0], gira.em[1]); return; }
+                    const pe = PATAS[n]; peca(n, 0, q.dy, salto + q.rot, pe[0], pe[1]);
                 });
                 g.restore();
             },
@@ -235,7 +249,7 @@ void main(){
         if (!piso) { el.classList.add("cena--imagem"); return; }
         let bicho = null, W = 0, H = 0, m = null, vivo = false, quadro = 0, t0 = 0, nasceu = 0, ultimo = 0;
         const dono = { x: 0, y: 0 }, mouse = { x: 0, y: 0, f: 0, ax: 0, ay: 0, af: 0 }, olhar = { x: 0, y: 0 };
-        let pulo = -1, bate = -1, ferroa = -1, proxima = 2.1, vez = 0, alegreAte = 0;
+        let pulo = -1, acende = -1, proxima = 2.1;
         const estado = { abre: 0 };
         el.cena = estado;
 
@@ -254,24 +268,24 @@ void main(){
             tBicho.style.transform = `translate(${m.x}px, ${m.y}px)`;
         };
         /* movimento desligado: a mesma cena, um quadro só */
-        const quieto = () => { piso.pintar(1, dono, { x: 0, y: 0, f: 0 }, 0, 1, bicho ? 1 : 0); bicho?.pintar(1, { olhar: { x: .4, y: 0 }, pulo: -1, bate: -1, ferroa: -1, chega: 20 }); };
+        const quieto = () => { piso.pintar(1, dono, { x: 0, y: 0, f: 0 }, 0, 1, bicho ? 1 : 0); bicho?.pintar(1, { olhar: { x: 0, y: 0 }, pulo: -1, acende: -1, chega: 20 }); };
         const passo = (agora) => {
             quadro = vivo ? requestAnimationFrame(passo) : 0;
             const t = (agora - t0) / 1000, dt = Math.min(.05, t - ultimo); ultimo = t;
             const s = 1 - Math.exp(-dt * 7);
             mouse.x += (mouse.ax - mouse.x) * s; mouse.y += (mouse.ay - mouse.y) * s; mouse.f += (mouse.af - mouse.f) * s;
-            const alvoX = mouse.af ? limita((mouse.ax - dono.x) / (W * .4), -1, 1) : Math.sin(t * .5) * .5;
+            const alvoX = mouse.af ? limita((mouse.ax - dono.x) / (W * .4), -1, 1) : 0;
             const alvoY = mouse.af ? limita((mouse.ay - (dono.y - 200)) / (H * .4), -1, 1) : 0;
             olhar.x += (alvoX - olhar.x) * s * .7; olhar.y += (alvoY - olhar.y) * s * .7;
             if (pulo >= 0) { const antes = pulo; pulo += dt / .72; if (antes < .82 && pulo >= .82) { piso.onda(dono.x, dono.y, t, 1.5); el.dispatchEvent(new CustomEvent("pisou")); } if (pulo >= 1) pulo = -1; }
-            if (nasceu && t - nasceu > proxima && pulo < 0) { if (vez++ % 2) bate = 0; else ferroa = 0; proxima += 4.2 + Math.random() * 2.4; }
-            if (ferroa >= 0) { const antes = ferroa; ferroa += dt / 1.05; if (antes < .46 && ferroa >= .46) { piso.onda(dono.x + 120 * (m?.k || 1), dono.y - 30, t, 1.1); el.dispatchEvent(new CustomEvent("ferroou")); } if (ferroa >= 1) ferroa = -1; }
-            if (bate >= 0) { const antes = bate; bate += dt / .42; if (antes < .95 && bate >= .95) piso.onda(dono.x - 110 * (m?.k || 1), dono.y + 40, t, .55); if (bate >= 1) bate = -1; }
+            // de tempos em tempos o ferrão acende e o chão responde
+            if (nasceu && t - nasceu > proxima && pulo < 0) { acende = 0; proxima += 6 + Math.random() * 3; }
+            if (acende >= 0) { const antes = acende; acende += dt / 1.1; if (antes < .45 && acende >= .45) { piso.onda(dono.x, dono.y, t, 1); el.dispatchEvent(new CustomEvent("ferroou")); } if (acende >= 1) acende = -1; }
             const chega = nasceu ? t - nasceu : 0;
             if (nasceu && !estado.pousou && chega > .92) { estado.pousou = true; piso.onda(dono.x, dono.y, t, 1.25); el.dispatchEvent(new CustomEvent("pisou")); }
             piso.pintar(t, dono, mouse, estado.abre, volta(limita(t / 1.3, 0, 1)),
                 limita((chega - .35) * 1.8, 0, 1) * (pulo > .18 && pulo < .82 ? .45 : 1) * (1 - limita(estado.abre * 4, 0, 1)));
-            if (bicho) bicho.pintar(t, { olhar, pulo, bate, ferroa, chega, alegre: t < alegreAte });
+            if (bicho) bicho.pintar(t, { olhar, pulo, acende, chega });
         };
         const ligar = (sim) => {
             if (parado.matches) { if (sim) quieto(); return; }
@@ -285,9 +299,9 @@ void main(){
             if (e.target.closest("a, button:not(.cena__toque)")) return;
             const r = el.getBoundingClientRect(); piso.onda(e.clientX - r.left, e.clientY - r.top, ultimo, .9);
         });
-        if (!parado.matches) estado.pular = () => { if (pulo < 0) pulo = 0; alegreAte = ultimo + 1.6; };
+        if (!parado.matches) estado.pular = () => { if (pulo < 0) pulo = 0; };
         const toque = el.querySelector(".cena__toque");
-        toque?.addEventListener("pointerenter", () => { alegreAte = ultimo + .9; });
+        toque?.addEventListener("pointerenter", () => bicho?.piscar(ultimo));
 
         let largura = innerWidth;
         new ResizeObserver(() => { if (innerWidth < 860 && innerWidth === largura && W && Math.abs(el.clientHeight - H) < 140) return; largura = innerWidth; medir(); if (parado.matches) quieto(); }).observe(el);
