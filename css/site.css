@@ -759,3 +759,11 @@ html:not(.com-porta) .corrida__jogo > video { display: none; }
     .com-porta .corrida__fim { width: auto; right: 0; top: auto; bottom: 34px; transform: translateY(36px); }
     .com-porta .corrida__jogo.aberto .corrida__fim { transform: none; }
 }
+
+/* texto corrido (privacidade) */
+.textao { max-width: calc(46rem + 2 * var(--margem)); }
+.textao .nome { margin-top: 2.2em; }
+.textao .nome:first-child { margin-top: 0; }
+.textao p { margin-top: 14px; color: var(--suave); font-size: 1.125rem; line-height: 1.65; }
+.textao a, .rodape__fim a { color: var(--azul-claro); }
+.textao .textao__data { margin-top: 48px; color: var(--quieta); font-size: 1rem; }

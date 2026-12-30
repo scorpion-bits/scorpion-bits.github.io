@@ -420,6 +420,7 @@
     async function abrirRabo(botao) {
         if (raboAberto) return;
         raboAberto = true;
+        dispatchEvent(new CustomEvent("visita", { detail: "jogar" }));
         let audioCtx = null;
         try { // o Safari só libera o som se ele nascer dentro do clique
             const AC = window.AudioContext || window.webkitAudioContext;

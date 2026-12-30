@@ -133,6 +133,7 @@
             });
             if (!resposta.ok) throw new Error(String(resposta.status));
             sucesso();
+            dispatchEvent(new CustomEvent("visita", { detail: "orcamento" }));
         } catch (e) {
             avisar("erro", "Não foi possível enviar agora. Tente de novo ou", {
                 href: mailto(),
