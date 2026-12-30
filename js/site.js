@@ -61,6 +61,24 @@
     const passou = (el) => () => { const r = el.getBoundingClientRect(); return limita(-r.top / Math.max(1, r.height - innerHeight), 0, 1); };
     const chegando = (el, de = 1, ate = .25) => () => { const r = el.getBoundingClientRect(); return trecho(-r.top, -innerHeight * de, -innerHeight * ate); };
 
+    /* Quem para de rolar no meio não pode ficar olhando uma cena pela metade.
+       O disparo é uma ação que a rolagem começa e o tempo termina: `quando`
+       diz se já é hora, `fazer` recebe de 0 a 1. Com `volta`, desfaz igual. */
+    const disparo = (quando, dura, fazer, volta = false) => {
+        let v = 0, alvo = 0, id = 0, antes = 0;
+        const passo = (t) => {
+            v = limita(v + (alvo ? 1 : -1) * Math.min(.05, (t - antes) / 1000) / dura, 0, 1); antes = t; fazer(v);
+            id = v === alvo ? 0 : requestAnimationFrame(passo);
+        };
+        fazer(0);
+        trilhos.push({ p: null, feito: null, fazer() {}, ler() {
+            const novo = quando() || (alvo && !volta) ? 1 : 0;
+            if (novo !== alvo) { alvo = novo; if (!id) { antes = performance.now(); id = requestAnimationFrame(passo); } }
+            return alvo;
+        } });
+    };
+    const chegou = (el, altura) => () => el.getBoundingClientRect().top < innerHeight * altura;
+
     /* brasas: cada uma tem uma distância da câmera (z). As de perto são grandes,
        desfocadas e correm mais; as de longe são pontos. Só rodam na tela */
     const sorte = (a, b) => a + Math.random() * (b - a);
@@ -153,7 +171,7 @@
         $$(".tela--cresce").forEach((t) => trilho(chegando(t, 1, .3), (p) => t.style.setProperty("--cresce", .82 + suave(p) * .18)));
         /* o sistema chega desmontado, em camadas, e se monta com a rolagem */
         const largo = matchMedia("(min-width: 1100px) and (min-height: 700px)");
-        $$(".monta").forEach((s) => { const grade = $(".software__grade", s); trilho(() => largo.matches ? passou(s)() : 1, (p) => { const m = trecho(p, .06, .72); grade.style.setProperty("--m", m); grade.classList.toggle("solto", m < 1); }); });
+        $$(".monta").forEach((s) => { const grade = $(".software__grade", s); if (!largo.matches) return; disparo(chegou(s, .3), 1.9, (v) => { grade.style.setProperty("--m", v); grade.classList.toggle("solto", v < 1); }, true); });
         /* na página pra empresas a janela já está na abertura: monta sozinha */
         $$(".abre--software .software__grade").forEach((grade) => {
             if (!largo.matches) return; const t0 = performance.now(); grade.style.setProperty("--m", 0);
@@ -162,30 +180,56 @@
         /* os jogos saem de um monte, como cartas na mesa */
         $$(".prateleira").forEach((ul) => {
             const cartas = [...ul.children];
-            trilho(chegando(ul, 1, .42), (p) => {
+            disparo(chegou(ul, .74), 1.25, (p) => {
                 const c = ul.getBoundingClientRect(); cartas.forEach((li, i) => {
                     const e = 1 - suave(trecho(p, i * .07, .72 + i * .09));
                     li.style.translate = `${(c.width / 2 - (li.offsetLeft - ul.offsetLeft + li.offsetWidth / 2)) * e}px ${(c.height / 2 - (li.offsetTop - ul.offsetTop + li.offsetHeight / 2)) * e + 90 * e}px`; li.style.rotate = `${(i - (cartas.length - 1) / 2) * 9 * e}deg`; li.style.zIndex = e > 0 ? cartas.length - i : "";
                 });
             });
         });
-        /* o parágrafo acende palavra por palavra, no ritmo de quem rola */
+        /* o parágrafo acende palavra por palavra: começa quando chega na tela e
+           termina sozinho, no ritmo de leitura */
+        const leitura = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => { if (isIntersecting) { leitura.unobserve(target); target.classList.add("acesa"); } }), { rootMargin: "0px 0px -14% 0px" });
         $$(":is(.secao, .fim, .leva) .fala").forEach((el) => {
-            const partes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nos = []; while (w.nextNode()) nos.push(w.currentNode);
-            nos.forEach((no) => no.replaceWith(...no.data.replace(/\s+/g, " ").split(/( )/).filter(Boolean).map((x) => { if (x === " ") return x; const s = document.createElement("span"); s.className = "pal"; s.textContent = x; partes.push(s); return s; })));
-            const n = partes.length, acesas = new Array(n).fill(-1);
-            trilho(() => {
-                // perto do fim da página não sobra rolagem: o parágrafo acende antes
-                const r = el.getBoundingClientRect(), sobra = document.documentElement.scrollHeight - innerHeight - scrollY, ate = Math.min(innerHeight * .52, (innerHeight - r.top + sobra) * .94);
-                return trecho(innerHeight - r.top, Math.min(innerHeight * .1, ate * .4), ate);
-            }, (p) => partes.forEach((s, i) => { const v = Math.round(limita(p * (n + 7) - i, 0, 7) / 7 * 20) / 20; if (acesas[i] !== v) { acesas[i] = v; s.style.opacity = .16 + v * .84; } }));
+            let n = 0; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nos = []; while (w.nextNode()) nos.push(w.currentNode);
+            nos.forEach((no) => no.replaceWith(...no.data.replace(/\s+/g, " ").split(/( )/).filter(Boolean).map((x) => { if (x === " ") return x; const s = document.createElement("span"); s.className = "pal"; s.textContent = x; s.style.setProperty("--w", n++); return s; })));
+            leitura.observe(el);
         });
         /* foto: a moldura abre enquanto a imagem anda por dentro dela */
-        $$(".foto").forEach((f) => { const img = $("img", f); if (img.matches(".pixel")) return; trilho(() => { const r = f.getBoundingClientRect(); return trecho(innerHeight - r.top, 0, innerHeight + r.height); }, (p) => { const e = suave(trecho(p, 0, .42)); f.style.clipPath = `inset(${(1 - e) * 16}% ${(1 - e) * 12}% round 22px)`; img.style.transform = `translateY(${(p - .5) * -9}%) scale(${1.34 - e * .2})`; }); });
+        $$(".foto").forEach((f) => {
+            const img = $("img", f); if (img.matches(".pixel")) return; let e = 0, p = 0;
+            const por = () => { f.style.clipPath = `inset(${(1 - e) * 16}% ${(1 - e) * 12}% round 22px)`; img.style.transform = `translateY(${(p - .5) * -9}%) scale(${1.34 - e * .2})`; };
+            disparo(chegou(f, .82), 1.05, (v) => { e = suave(v); por(); });
+            trilho(() => { const r = f.getBoundingClientRect(); return trecho(innerHeight - r.top, 0, innerHeight + r.height); }, (v) => { p = v; por(); });
+        });
         /* do rascunho à capa: a cor entra sozinha, até a pessoa pegar a alça */
         $$(".compara").forEach((c) => { const i = $("input", c); let pegou = false; i.addEventListener("pointerdown", () => { pegou = true; }); i.addEventListener("keydown", () => { pegou = true; }); trilho(chegando(c, .55, -.12), (p) => { if (!pegou) { c.style.setProperty("--x", `${96 - suave(p) * 90}%`); i.value = 96 - suave(p) * 90; } }); });
         /* no fim o chão se forma cubo a cubo e o escorpião pousa nele */
-        $$(".fim.cena3d").forEach((f) => trilho(chegando(f, .95, .1), (p) => { if (f.cena) f.cena.sobe = p; }));
+        $$(".fim.cena3d").forEach((f) => disparo(chegou(f, .66), 1.7, (v) => { if (f.cena) f.cena.sobe = v; }));
+        /* Ímã: entre uma cena de tela cheia e outra não há lugar bom pra parar.
+           Se a pessoa para ali, a página termina a passagem na direção em que ela
+           ia. Qualquer toque, roda ou tecla solta na hora. */
+        const cenas = [[".porta", (e, t) => [e, e + t * .9]], [".porta + .corrida", (e) => [e - innerHeight, e]], [".corrida + .monta", (e) => [e - innerHeight, e]], [".lenda", (e) => [e - innerHeight, e]]];
+        const vaos = cenas.map(([s, f]) => { const el = $(s); return el && (() => { const r = el.getBoundingClientRect(); return f(r.top + scrollY, r.height - innerHeight); }); }).filter(Boolean);
+        if (vaos.length) {
+            let espera = 0, anda = 0, ultimo = scrollY, sentido = 1, dedo = false, mexeu = 0;
+            const solta = () => { clearTimeout(espera); cancelAnimationFrame(anda); anda = 0; };
+            const assenta = () => {
+                if (dedo || anda || performance.now() - mexeu > 4000 || raiz.classList.contains("menu-aberto") || document.body.style.overflow === "hidden") return;
+                const y = scrollY, vao = vaos.map((v) => v()).find((v) => v && y > v[0] + 6 && y < v[1] - 6); if (!vao) return;
+                const ate = sentido > 0 ? vao[1] : vao[0], dura = limita(Math.abs(ate - y) * .85, 480, 1500), t0 = performance.now();
+                const passo = (t) => { const x = limita((t - t0) / dura, 0, 1); scrollTo({ top: y + (ate - y) * (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2), behavior: "instant" }); anda = x < 1 ? requestAnimationFrame(passo) : 0; };
+                anda = requestAnimationFrame(passo);
+            };
+            // só vale pra quem está rolando: clique, barra de rolagem e Tab soltam o ímã e não o chamam
+            const TECLAS = /^(PageUp|PageDown|ArrowUp|ArrowDown| )$/;
+            for (const e of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(e, (ev) => { mexeu = e === "pointerdown" || (e === "keydown" && !TECLAS.test(ev.key)) ? -1e9 : performance.now(); solta(); if (e === "touchstart") dedo = true; }, { passive: true });
+            for (const e of ["touchend", "touchcancel"]) addEventListener(e, () => { dedo = false; mexeu = performance.now(); clearTimeout(espera); espera = setTimeout(assenta, 170); }, { passive: true });
+            // o navegador novo avisa quando a rolagem acabou de verdade; nos outros, 170 ms de silêncio
+            const avisa = "onscrollend" in window;
+            addEventListener("scroll", () => { if (anda) { ultimo = scrollY; return; } if (scrollY !== ultimo) sentido = scrollY > ultimo ? 1 : -1; ultimo = scrollY; clearTimeout(espera); if (!avisa) espera = setTimeout(assenta, 170); }, { passive: true });
+            if (avisa) addEventListener("scrollend", () => { if (anda) return; clearTimeout(espera); espera = setTimeout(assenta, 130); });
+        }
         if (trilhos.length) {
             addEventListener("scroll", pedir, { passive: true }); addEventListener("resize", pedir); addEventListener("load", pedir); pedir();
         }

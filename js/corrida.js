@@ -1,8 +1,9 @@
 /* ScorpionBits: a corrida da Aurora, jogada pela rolagem.
 
-   Um palco em pixel art com a arte do Tirania: a rolagem é o controle. Cada
-   coisa na tela (passo da corrida, golpe, porta, o Rei) é uma conta da posição
-   p, de 0 a 1, então rolar pra trás desfaz tudo. O desenho é feito no tamanho
+   Um palco em pixel art com a arte do Tirania: a rolagem é o controle. A
+   posição p, de 0 a 1, leva a Aurora e a câmera; o que é ação (golpe, porta,
+   fala, a entrada no Rei) começa num ponto do caminho e termina no tempo dela,
+   pra quem para de rolar nunca ver um gesto congelado. Voltar desfaz. O desenho é feito no tamanho
    do jogo (um pixel da arte = um pixel do canvas) e o CSS amplia, por isso
    custa pouco até no celular. */
 (() => {
@@ -27,7 +28,7 @@
     const TOCHAS = [700, 890, 1035, 1180, 1390, 1500, 1610, 1800];
     const GENTE = [["musaranho", 236, 9, 130], ["bisao", 420, 1, 1], ["ayla", 566, 1, 1]];
 
-    let w = 0, h = 0, q = 3, CHAO = 74, meio = [], alvo = 0, p = 0, antes = 0, lado = 1, parada = 0, id = 0, visivel = false, pronta = false;
+    let w = 0, h = 0, q = 3, CHAO = 74, meio = [], alvo = 0, p = 0, antes = 0, lado = 1, parada = 0, porta = 0, entra = 0, golpeou = -9, id = 0, visivel = false, pronta = false;
 
     const medir = () => {
         const W = palco.clientWidth, H = palco.clientHeight;
@@ -58,10 +59,12 @@
         g.fillStyle = d; g.fillRect(x - r, y - r, r * 2, r * 2);
     };
 
-    const pintar = (t) => {
-        const anda = trecho(p, .05, .8), base = h - CHAO, fica = w < 260 ? .2 : .3;
-        // ela entra pela esquerda, corre com a câmera e para na frente do Rei
-        const mundo = -46 + anda * (TRONO - 72 + 46), segue = limita(mundo - w * fica, 0, FIM - w + 40), cam = segue + suave(trecho(anda, .76, .94)) * Math.max(0, TRONO + 76 - w - segue), ela = mundo - cam;
+    const caidos = CAPUZES.map(() => 0); // quanto cada encapuzado já virou brasa
+    const rumo = (v, sim, dt, dura) => limita(v + (sim ? dt : -dt) / dura, 0, 1);
+    const pintar = (t, dt) => {
+        const anda = trecho(p, .025, .8), base = h - CHAO, fica = w < 260 ? .2 : .3;
+        // ela espera na vila, corre com a câmera e para na frente do Rei
+        const sai = Math.round(w * .1), mundo = sai + anda * (TRONO - 72 - sai), segue = limita(mundo - w * fica, 0, FIM - w + 40), cam = segue + suave(trecho(anda, .76, .94)) * Math.max(0, TRONO + 76 - w - segue), ela = mundo - cam;
         g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 
         // céu, lua e o bosque ao longe, que andam devagar
@@ -96,28 +99,31 @@
         g.globalCompositeOperation = "source-over";
 
         // a porta abre quando ela chega perto
-        const perto = trecho(mundo, PORTAO - 96, PORTAO - 34);
-        g.save(); g.translate(Math.round(PORTAO - 40 - cam), base - 70); poe("porta", 0, 0, Math.min(3, Math.floor(perto * 4)), 80); g.restore();
+        porta = rumo(porta, mundo > PORTAO - 104, dt, .38);
+        g.save(); g.translate(Math.round(PORTAO - 40 - cam), base - 70); poe("porta", 0, 0, Math.min(3, Math.floor(porta * 4)), 80); g.restore();
 
         GENTE.forEach(([n, x, qs, ms]) => { const l = F[n][2] / qs; poe(n, x - cam, base + PISA - F[n][3], Math.floor(t * 1000 / ms) % qs, l); });
 
-        // os encapuzados: o golpe é uma conta da distância
-        let golpe = -1;
+        // os encapuzados: ela chega perto, golpeia, e ele vira brasa
         CAPUZES.forEach((x, i) => {
-            const d = x - mundo, s = x - cam;
-            if (d < 54 && d > -14) golpe = limita(Math.floor((54 - d) / 11.4), 0, 5);
-            if (d > 26) poe("capuz", s, base + PISA - 32 + Math.round(Math.sin(t * 3 + i) * 1.5), 0, 32, true);
-            else if (d > -60) { // vira brasa
-                const f = (26 - d) / 86;
-                for (let k = 0; k < 26; k++) { const a = k * 2.4 + i, r = f * (26 + (k % 5) * 9); g.globalAlpha = Math.max(0, 1 - f * 1.15); g.fillStyle = ["#ffd089", "#ff9446", "#ff5f45", "#8d3a86"][k % 4]; const z = k % 3 ? 2 : 3; g.fillRect(Math.round(s + 14 + Math.cos(a) * r), Math.round(base + PISA - 16 + Math.sin(a) * r * .8 - f * 26), z, z); }
+            const caiu = mundo > x - 48; if (caiu && caidos[i] === 0 && lado > 0) golpeou = t;
+            caidos[i] = caiu ? limita(caidos[i] + dt / 1.05, 0, 1) : limita(caidos[i] - dt / .4, 0, 1);
+            const s = x - cam, f = caidos[i];
+            if (f < .2 || !caiu) { g.globalAlpha = caiu ? 1 : 1 - f; poe("capuz", s, base + PISA - 32 + Math.round(Math.sin(t * 3 + i) * 1.5), 0, 32, true); g.globalAlpha = 1; }
+            else if (f < 1) {
+                const v = (f - .2) / .8, abre = 1 - (1 - v) * (1 - v);
+                for (let k = 0; k < 34; k++) { const a = k * 2.4 + i, r = abre * (24 + (k % 6) * 9); g.globalAlpha = Math.max(0, 1 - v * 1.05); g.fillStyle = ["#ffd089", "#ff9446", "#ff5f45", "#8d3a86"][k % 4]; const z = k % 3 ? 2 : 3; g.fillRect(Math.round(s + 14 + Math.cos(a) * r), Math.round(base + PISA - 16 + Math.sin(a) * r * .8 - v * 30), z, z); }
                 g.globalAlpha = 1;
             }
         });
+        const golpe = t - golpeou < .46 ? Math.floor((t - golpeou) / .46 * 6) : -1;
 
         // o Rei no trono, soltando fogo em círculo
         const rx = TRONO - cam; poe("trono", rx - 24, base + 4 - 76);
         const ciclo = (t % 2.1) / 2.1; poe("rei", rx, base + PISA - 47, Math.floor(limita(ciclo * 9, 0, 5)), 48);
-        if (rx < w + 40) for (let k = 0; k < 12; k++) { const f = (ciclo + .55) % 1, a = k / 12 * 6.283 + Math.floor(t / 2.1) * .26, r = 14 + f * 150; g.globalAlpha = Math.min(1, (1 - f) * 2.4); g.save(); g.translate(Math.round(rx + 24 + Math.cos(a) * r), Math.round(base + 4 + Math.sin(a) * r * .62)); g.scale(.6, .6); poeSolto("bola"); g.restore(); }
+        // cada anel nasce no gesto dele e guarda o próprio giro até sumir
+        const anel = t / 2.1 + .55;
+        if (rx < w + 40) for (let k = 0; k < 12; k++) { const f = anel % 1, a = k / 12 * 6.283 + Math.floor(anel) * .26, r = 14 + f * 150; g.globalAlpha = Math.min(1, (1 - f) * 2.4); g.save(); g.translate(Math.round(rx + 24 + Math.cos(a) * r), Math.round(base + 4 + Math.sin(a) * r * .62)); g.scale(.6, .6); poeSolto("bola"); g.restore(); }
         g.globalAlpha = 1;
 
         // ela: corre pelo quanto a página andou, golpeia, ou espera parada
@@ -132,14 +138,15 @@
         for (let i = 0; i < 90; i++) { const s = Math.round(i * 23.7 - cam * 1.5); if (s < -8 || s > w || i * 23.7 / 1.5 > PORTAO - 60) continue; const a = 7 + (i * 7) % 13; for (let k = 0; k < 4; k++) g.fillRect(s + k * 3 + Math.round(Math.sin(t * 1.4 + i) * (k % 2)), h - a - (k * 5) % 7, 2, a + 8); }
 
         // letreiro da seção e falas acompanham o mundo
-        const some = trecho(p, .1, .2); fala.style.opacity = 1 - some; fala.style.transform = `translateX(${-some * 90}px)`; fala.style.visibility = some >= 1 ? "hidden" : "";
-        baloes.forEach((b, i) => { const [n, x, qs] = GENTE[i], cx = (x + F[n][2] / qs / 2 - cam) * q, d = Math.abs(x - mundo - 18), v = suave(trecho(104 - d, 0, 40)); b.style.opacity = v; b.style.transform = `translate(${limita(cx, meio[i], palco.clientWidth - meio[i])}px, ${(base + PISA - F[n][3] - 12) * q}px) translate(-50%, -100%) scale(${.8 + v * .2})`; });
+        fala.classList.toggle("foi", p > .07);
+        baloes.forEach((b, i) => { const [n, x, qs] = GENTE[i], cx = (x + F[n][2] / qs / 2 - cam) * q; b.classList.toggle("fala-agora", Math.abs(x - mundo - 18) < 86); b.style.transform = `translate(${limita(cx, meio[i], palco.clientWidth - meio[i])}px, ${(base + PISA - F[n][3] - 12) * q}px) translate(-50%, -100%)`; });
 
         // a câmera entra no Rei e vira a gravação do jogo
-        const z = suave(trecho(p, .79, .93)), ox = (rx + 24) * q, oy = (base + PISA - 24) * q;
+        entra = rumo(entra, p > (entra > 0 ? .8 : .825), dt, 1.35);
+        const z = suave(trecho(entra, 0, .85)), ox = (rx + 24) * q, oy = (base + PISA - 24) * q;
         tela.style.transformOrigin = `${ox}px ${oy}px`; tela.style.transform = z ? `scale(${1 + z * 2.6})` : "";
-        const abre = suave(trecho(p, .83, .95)), raio = Math.hypot(Math.max(ox, palco.clientWidth - ox), Math.max(oy, palco.clientHeight - oy)) * abre;
-        jogo.style.visibility = abre ? "visible" : "hidden"; jogo.style.clipPath = abre < 1 ? `circle(${raio}px at ${ox}px ${oy}px)` : "none"; jogo.classList.toggle("aberto", abre > .8);
+        const abre = suave(trecho(entra, .3, 1)), raio = Math.hypot(Math.max(ox, palco.clientWidth - ox), Math.max(oy, palco.clientHeight - oy)) * abre;
+        jogo.style.visibility = abre ? "visible" : "hidden"; jogo.style.clipPath = abre < 1 ? `circle(${raio}px at ${ox}px ${oy}px)` : "none"; jogo.classList.toggle("aberto", abre > .7);
         if (video) { if (abre > .02 && visivel) { if (video.paused) { if (!video.src) video.src = video.dataset.src; video.play().catch(() => {}); } } else if (!video.paused) video.pause(); }
     };
     const poeSolto = (nome) => { const [x, y, l, a] = F[nome]; g.drawImage(folha, x, y, l, a, -l / 2, -a / 2, l, a); };
@@ -148,9 +155,9 @@
         id = visivel ? requestAnimationFrame(passo) : 0;
         const t = agora / 1000, dt = Math.min(.05, t - antes); antes = t;
         const r = secao.getBoundingClientRect(); alvo = limita(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
-        const era = p; p += (alvo - p) * (1 - Math.exp(-dt * 11)); if (Math.abs(alvo - p) < .0002) p = alvo;
+        const era = p; p += (alvo - p) * (1 - Math.exp(-dt * 8)); if (Math.abs(alvo - p) < .0002) p = alvo;
         if (Math.abs(p - era) > .00012) { parada = t; lado = p > era ? 1 : -1; }
-        if (pronta) pintar(t);
+        if (pronta) pintar(t, dt);
     };
     new ResizeObserver(medir).observe(palco); medir();
     new IntersectionObserver(([e]) => {
