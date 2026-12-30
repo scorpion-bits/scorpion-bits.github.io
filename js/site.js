@@ -169,6 +169,17 @@
                 });
             });
         });
+        /* o parágrafo acende palavra por palavra, no ritmo de quem rola */
+        $$(":is(.secao, .fim, .leva) .fala").forEach((el) => {
+            const partes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nos = []; while (w.nextNode()) nos.push(w.currentNode);
+            nos.forEach((no) => no.replaceWith(...no.data.replace(/\s+/g, " ").split(/( )/).filter(Boolean).map((x) => { if (x === " ") return x; const s = document.createElement("span"); s.className = "pal"; s.textContent = x; partes.push(s); return s; })));
+            const n = partes.length, acesas = new Array(n).fill(-1);
+            trilho(() => {
+                // perto do fim da página não sobra rolagem: o parágrafo acende antes
+                const r = el.getBoundingClientRect(), sobra = document.documentElement.scrollHeight - innerHeight - scrollY, ate = Math.min(innerHeight * .52, (innerHeight - r.top + sobra) * .94);
+                return trecho(innerHeight - r.top, Math.min(innerHeight * .1, ate * .4), ate);
+            }, (p) => partes.forEach((s, i) => { const v = Math.round(limita(p * (n + 7) - i, 0, 7) / 7 * 20) / 20; if (acesas[i] !== v) { acesas[i] = v; s.style.opacity = .16 + v * .84; } }));
+        });
         /* foto: a moldura abre enquanto a imagem anda por dentro dela */
         $$(".foto").forEach((f) => { const img = $("img", f); if (img.matches(".pixel")) return; trilho(() => { const r = f.getBoundingClientRect(); return trecho(innerHeight - r.top, 0, innerHeight + r.height); }, (p) => { const e = suave(trecho(p, 0, .42)); f.style.clipPath = `inset(${(1 - e) * 16}% ${(1 - e) * 12}% round 22px)`; img.style.transform = `translateY(${(p - .5) * -9}%) scale(${1.34 - e * .2})`; }); });
         /* do rascunho à capa: a cor entra sozinha, até a pessoa pegar a alça */
@@ -439,7 +450,7 @@
         };
         const CLARO = "#5de1ff";
         const subir = (el) => {
-            if (el.matches(".gigante")) { montar(emPecas(el)); return; }
+            if (el.matches(".gigante, .titulo")) { montar(emPecas(el), 0, el.matches(".gigante") ? 28 : 20); return; }
             palavras(el).forEach((s, i) => {
                 s.animate([{ transform: "translateY(112%) rotate(5deg)" }, { transform: "none" }], { duration: 900, delay: i * 70, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
                 s.animate([{ color: CLARO }, { color: CLARO, offset: .35 }, {}], { duration: 1300, delay: i * 90, fill: "backwards" });
@@ -463,8 +474,8 @@
             const letras = $$(".letra", h); if (mira.matches) levantar(h, letras);
             return letras;
         };
-        const montar = (letras, atraso = 0) => letras.forEach((l, i) => {
-            const d = atraso + i * 28;
+        const montar = (letras, atraso = 0, passo = 28) => letras.forEach((l, i) => {
+            const d = atraso + i * passo;
             l.animate([{ transform: `translateY(-.85em) rotate(${i % 2 ? 16 : -16}deg)`, opacity: 0, easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: "none", opacity: 1, offset: .5, easing: "ease-out" }, { transform: "translateY(-.09em)", offset: .7, easing: "ease-in" }, { transform: "none" }], { duration: 620, delay: d, fill: "backwards" });
             l.animate([{ color: CLARO }, { color: CLARO, offset: .4 }, {}], { duration: 1200, delay: d, fill: "backwards" });
         });
@@ -509,7 +520,7 @@
         $$("[data-chega]").forEach((el) => {
             const filhos = el.dataset.chega === "filhos" ? [...el.children] : [el];
             filhos.forEach((f, i) => {
-                if (f.getBoundingClientRect().top < innerHeight) return;
+                if (f.matches(".fala") || f.getBoundingClientRect().top < innerHeight) return;
                 f.style.setProperty("--i", i % 6); f.classList.add("espera"); olho.observe(f);
             });
         });

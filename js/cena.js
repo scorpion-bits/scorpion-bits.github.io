@@ -162,6 +162,11 @@ void main(){
     const vaivem = (t, inicio) => { const x = (((t * 60 - inicio) / LACO) % 1 + 1) % 1, u = x < .5 ? x * 2 : 2 - x * 2; return u * u * (3 - 2 * u); };
     const altura = (t, atraso = 0) => -SOBE * (1 - vaivem(t, 31 + atraso));
     const RABO = { rabo1: 0, rabo2: 6, rabo3: 12, rabo4: 18, rabo5: 24, ferrao: 30 };
+    /* a chegada: cai só o cubo, ele treme, e o resto nasce de dentro dele.
+       Pra cada pata: o ponto em que ela sai do corpo, a vez e pra que lado abre */
+    const SAI = { pata4: [166, 380, 0, 1], perna3: [338, 290, 1, 1], pata2: [140, 342, 2, -1], pata3: [203, 366, 3, -1], pata1: [104, 314, 4, -1], perna2: [328, 262, 5, 1], perna1: [300, 236, 6, 1] };
+    const POUSA = .46, NASCE = 1.3, SENTADO = 46;
+    const mola = (x) => { x = limita(x, 0, 1) - 1; return 1 + 2.9 * x * x * x + 1.9 * x * x; };
     const GIRA = {
         perna3: { em: [341.2, 292.6], de: .1127, ate: -.1955, inicio: 54.5 },
         pata4: { em: [169.2, 385.2], de: .1862, ate: -.097, inicio: 115 },
@@ -174,7 +179,6 @@ void main(){
     const carregar = (url) => folha ??= new Promise((ok, falha) => {
         const i = new Image(); i.onload = () => ok(i); i.onerror = falha; i.src = url;
     });
-    const volta = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
     function escorpiao(tela, img) {
         const g = tela.getContext("2d");
@@ -216,10 +220,10 @@ void main(){
             /* e: { pulo e acende: 0..1 ou -1, chega: segundos desde a entrada } */
             pintar(t, e) {
                 g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, tela.width, tela.height); g.restore();
-                const cai = (i) => { // as peças chegam de cima, uma atrás da outra
-                    const x = limita((e.chega - i * .05) / .62, 0, 1);
-                    return { dy: -(1 - volta(x)) * 460, rot: (1 - x) * (i % 2 ? 1 : -1) * .9, some: x <= 0 };
-                };
+                const c0 = e.chega; if (c0 <= 0) return;
+                // duas tremidas: uma curta, de aviso, e a que solta as patas
+                const treme = c0 > POUSA + .24 && c0 < POUSA + .42 ? .45 : c0 > POUSA + .54 && c0 < NASCE + .06 ? 1 : 0;
+                const ergue = mola((c0 - NASCE - .04) / .55), assento = SENTADO * (1 - ergue);
                 let alto = 0, amassa = 0;
                 if (e.pulo >= 0) {
                     const p = e.pulo;
@@ -227,25 +231,31 @@ void main(){
                     else if (p < .82) { const q = (p - .18) / .64; alto = Math.sin(q * Math.PI) * 108; amassa = -.05 * Math.sin(q * Math.PI); }
                     else amassa = Math.sin((1 - (p - .82) / .18) * Math.PI) * .1;
                 }
+                if (c0 > POUSA && c0 < POUSA + .24) amassa = Math.sin((c0 - POUSA) / .24 * Math.PI) * .17;
                 g.save();
                 g.translate(LARG / 2, 430); g.scale(1 + amassa, 1 - amassa); g.translate(-LARG / 2, -430 - alto);
-                const corpo = altura(t);
+                const queda = limita(c0 / POUSA, 0, 1), corpo = altura(t) * limita(ergue, 0, 1) + assento - 620 * (1 - queda * queda);
                 if (t > pisca) { fechado = t; pisca = t + 2.2 + Math.random() * 3.6; }
                 ORDEM.forEach((n, i) => {
-                    const q = cai(n === "cabeca" ? 0 : i + 1); if (q.some) return;
                     const c = centro(n);
-                    if (n in RABO) {
-                        const dy = altura(t, RABO[n]) + q.dy; peca(n, 0, dy, q.rot, c.x, c.y);
+                    if (n in RABO) { // cada cubo do rabo sai de dentro do anterior
+                        const j = RABO[n] / 6, x = (c0 - NASCE - .42 - j * .085) / .36; if (x <= 0) return;
+                        const de = j ? centro(Object.keys(RABO)[j - 1]) : { x: 176, y: 196 }, f = 1 - limita(x * 1.5, 0, 1), dy = altura(t, RABO[n]) * limita(ergue, 0, 1) + assento;
+                        g.save(); g.translate(c.x + (de.x - c.x) * f, c.y + (de.y - c.y) * f + dy); g.scale(mola(x), mola(x)); g.translate(-c.x, -c.y); peca(n); g.restore();
                         if (n === "ferrao" && e.acende > 0) acender(c.x, c.y + dy, Math.sin(e.acende * Math.PI));
                         return;
                     }
                     if (n === "cabeca") {
-                        g.save(); g.translate(c.x, c.y + corpo + q.dy); g.rotate(q.rot * .3); g.translate(-c.x, -c.y);
-                        peca(n); rosto(t - fechado); g.restore(); return;
+                        g.save(); g.translate(c.x + Math.sin(c0 * 96) * 3.6 * treme, c.y + corpo); g.rotate(Math.sin(c0 * 77) * .034 * treme + (1 - queda) * .5); g.translate(-c.x, -c.y);
+                        peca(n); rosto(treme === 1 ? .1 : t - fechado); g.restore(); return;
                     }
-                    const salto = alto ? Math.sin(alto / 108 * Math.PI / 2) * (i < 3 ? .2 : -.2) : 0, gira = GIRA[n];
-                    if (gira) { peca(n, 0, corpo + 9.35 + q.dy, gira.de + (gira.ate - gira.de) * vaivem(t, gira.inicio) + salto + q.rot, gira.em[0], gira.em[1]); return; }
-                    const pe = PATAS[n]; peca(n, 0, q.dy, salto + q.rot, pe[0], pe[1]);
+                    const [rx, ry, vez, abre] = SAI[n], x = (c0 - NASCE - vez * .07) / .38; if (x <= 0) return;
+                    const salto = alto ? Math.sin(alto / 108 * Math.PI / 2) * (i < 3 ? .2 : -.2) : 0, gira = GIRA[n], s = mola(x);
+                    g.save();
+                    if (x < 1) { g.translate(rx, ry); g.rotate((1 - x) * (1 - x) * 1.25 * abre); g.scale(s, s); g.translate(-rx, -ry); }
+                    if (gira) peca(n, 0, (altura(t) + 9.35) * limita(ergue, 0, 1) + assento, gira.de + (gira.ate - gira.de) * vaivem(t, gira.inicio) + salto, gira.em[0], gira.em[1]);
+                    else { const pe = PATAS[n]; peca(n, 0, assento, salto, pe[0], pe[1]); }
+                    g.restore();
                 });
                 g.restore();
             },
@@ -259,7 +269,7 @@ void main(){
         if (!piso) { el.classList.add("cena--imagem"); return; }
         let bicho = null, W = 0, H = 0, m = null, vivo = false, quadro = 0, t0 = 0, nasceu = 0, ultimo = 0;
         const dono = { x: 0, y: 0 }, mouse = { x: 0, y: 0, f: 0, ax: 0, ay: 0, af: 0 };
-        let pulo = -1, acende = -1, proxima = 2.1;
+        let pulo = -1, acende = -1, proxima = 2.4;
         const estado = { abre: 0 };
         el.cena = estado;
 
@@ -285,12 +295,13 @@ void main(){
             const s = 1 - Math.exp(-dt * 7);
             mouse.x += (mouse.ax - mouse.x) * s; mouse.y += (mouse.ay - mouse.y) * s; mouse.f += (mouse.af - mouse.f) * s;
             if (pulo >= 0) { const antes = pulo; pulo += dt / .72; if (antes < .82 && pulo >= .82) { piso.onda(dono.x, dono.y, t, 1.5); el.dispatchEvent(new CustomEvent("pisou")); } if (pulo >= 1) pulo = -1; }
-            // de tempos em tempos o ferrão acende e o chão responde
-            if (nasceu && t - nasceu > proxima && pulo < 0) { acende = 0; proxima += 6 + Math.random() * 3; }
-            if (acende >= 0) { const antes = acende; acende += dt / 1.1; if (antes < .45 && acende >= .45) { piso.onda(dono.x, dono.y, t, 1); el.dispatchEvent(new CustomEvent("ferroou")); } if (acende >= 1) acende = -1; }
             if (nasceu && !estado.pousou && estado.sobe < .55) nasceu = t; // no fim da página ele espera o chão
             const chega = nasceu ? t - nasceu : 0;
-            if (nasceu && !estado.pousou && chega > .92) { estado.pousou = true; piso.onda(dono.x, dono.y, t, 1.25); el.dispatchEvent(new CustomEvent("pisou")); }
+            // de tempos em tempos o ferrão acende e o chão responde
+            if (chega > NASCE && !estado.patas) { estado.patas = true; piso.onda(dono.x, dono.y, t, .8); }
+            if (nasceu && t - nasceu > proxima && pulo < 0) { acende = 0; proxima += 6 + Math.random() * 3; }
+            if (acende >= 0) { const antes = acende; acende += dt / 1.1; if (antes < .45 && acende >= .45) { piso.onda(dono.x, dono.y, t, 1); el.dispatchEvent(new CustomEvent("ferroou")); } if (acende >= 1) acende = -1; }
+            if (nasceu && !estado.pousou && chega > POUSA) { estado.pousou = true; piso.onda(dono.x, dono.y, t, 1.25); el.dispatchEvent(new CustomEvent("pisou")); }
             piso.pintar(t, dono, mouse, estado.abre, estado.sobe ?? limita(t / 1.5, 0, 1),
                 limita((chega - .35) * 1.8, 0, 1) * (pulo > .18 && pulo < .82 ? .45 : 1) * (1 - limita(estado.abre * 4, 0, 1)));
             if (bicho) bicho.pintar(t, { pulo, acende, chega });
